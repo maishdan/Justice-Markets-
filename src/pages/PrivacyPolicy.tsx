@@ -122,7 +122,7 @@ const PrivacyPolicy = () => {
             <h2 className="text-2xl font-bold mb-4 text-foreground">10. Contact Us</h2>
             <p className="leading-relaxed">
               If you have any questions about this Privacy Policy or our data practices, please contact us at:<br />
-              Email: support@justiceultimateautomobiles.com<br />
+              Email: support@ultimateplatinumcarsltd.com<br />
               Phone: +254 722 827 458<br />
               Address: Mpesi Lane 11, Westlands, Nairobi, Kenya
             </p>
@@ -131,7 +131,7 @@ const PrivacyPolicy = () => {
           <div className="mt-8 pt-8 border-t border-border">
             <p className="text-sm text-muted-foreground">
               Last Updated: January 2025<br />
-              © 2025 Justice Ultimate Automobiles. All rights reserved.
+              © 2025 Ultimate Platinum Cars Ltd. All rights reserved.
             </p>
           </div>
         </div>

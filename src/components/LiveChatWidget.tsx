@@ -17,7 +17,7 @@ export const LiveChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: 'Hello! Welcome to Justice Ultimate Automobiles. How can I help you today?',
+      text: 'Hello! Welcome to Ultimate Platinum Cars Ltd. How can I help you today?',
       sender: 'agent',
       timestamp: new Date()
     }
@@ -134,7 +134,7 @@ export const LiveChatWidget = () => {
                   variant="ghost"
                   size="sm"
                   className="text-xs"
-                  onClick={() => window.open('https://wa.me/254722827458', '_blank')}
+                  onClick={() => window.open('https://wa.me/254736464646', '_blank')}
                 >
                   <MessageCircle className="h-3 w-3 mr-1" />
                   WhatsApp

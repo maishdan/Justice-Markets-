@@ -180,7 +180,7 @@ export const TOTPSetup = ({ onComplete }: TOTPSetupProps) => {
   };
 
   const downloadBackupCodes = () => {
-    const content = `Justice Ultimate Automobiles - Backup Codes\n\n${backupCodes.join('\n')}\n\nKeep these codes safe. Each can be used once if you lose access to your authenticator app.`;
+    const content = `Ultimate Platinum Cars Ltd - Backup Codes\n\n${backupCodes.join('\n')}\n\nKeep these codes safe. Each can be used once if you lose access to your authenticator app.`;
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

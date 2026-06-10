@@ -235,7 +235,7 @@ const Orders = () => {
       doc.setFontSize(22);
       doc.setFont("helvetica", "bold");
       doc.setTextColor(...brandRed);
-      doc.text("JUSTICE ULTIMATE AUTOMOBILES", 55, 18);
+      doc.text("ULTIMATE PLATINUM CARS LTD", 55, 18);
       
       // Subtitle
       doc.setFontSize(14);
@@ -300,7 +300,7 @@ const Orders = () => {
         doc.setFontSize(55);
         doc.setTextColor(240, 240, 240);
         doc.setFont("helvetica", "bold");
-        doc.text("JUSTICE ULTIMATE AUTOMOBILES", pageWidth / 2, pageHeight / 2, {
+        doc.text("ULTIMATE PLATINUM CARS LTD", pageWidth / 2, pageHeight / 2, {
           align: "center",
           angle: 45,
         });
@@ -314,9 +314,9 @@ const Orders = () => {
         doc.setFontSize(8);
         doc.setFont("helvetica", "normal");
         doc.setTextColor(100, 100, 100);
-        doc.text("Justice Ultimate Automobiles | Premier Car Dealership in Kenya", 14, pageHeight - 20);
-        doc.text("Phone: 0722 827 458 | 0701 460 110", 14, pageHeight - 15);
-        doc.text("Email: info@justiceultimateautomobiles.com | Web: www.justiceultimateautomobiles.com", 14, pageHeight - 10);
+        doc.text("Ultimate Platinum Cars Ltd | Premier Car Dealership in Kenya", 14, pageHeight - 20);
+        doc.text("Phone: 0736 464 646 | 0736 464 646", 14, pageHeight - 15);
+        doc.text("Email: info@ultimateplatinumcarsltd.com | Web: www.ultimateplatinumcarsltd.com", 14, pageHeight - 10);
         
         // Page number
         doc.setFontSize(9);
@@ -324,7 +324,7 @@ const Orders = () => {
         doc.text(`Page ${i} of ${pageCount}`, pageWidth - 30, pageHeight - 10);
       }
 
-      doc.save(`JUA-Orders-Report-${new Date().toISOString().split('T')[0]}.pdf`);
+      doc.save(`UPC-Orders-Report-${new Date().toISOString().split('T')[0]}.pdf`);
       toast.success("PDF exported successfully!");
     } catch (error) {
       console.error("Error exporting PDF:", error);
@@ -624,7 +624,7 @@ const Orders = () => {
                   <iframe 
                     width="100%" 
                     height="100%" 
-                    src="https://store.pesapal.com/embed-code?pageUrl=https://store.pesapal.com/justiceultimateautomobile" 
+                    src="https://store.pesapal.com/embed-code?pageUrl=https://store.pesapal.com/ultimateplatinumcarsltd"
                     frameBorder="0" 
                     allowFullScreen
                     className="rounded-lg"

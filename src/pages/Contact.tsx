@@ -64,136 +64,142 @@ const Contact = () => {
   const contactCards = [
     {
       icon: Phone,
-      title: "Main Sales Line",
-      value: "0751 555 544",
-      href: "tel:+254751555544",
-      gradient: "from-blue-500/20 to-cyan-500/20",
+      title: "Direct Hotline",
+      value: "0736 464 646",
+      href: "tel:+254736464646",
+      gradient: "from-red-500/20 to-orange-500/20",
     },
     {
-      icon: User,
-      title: "Justice Vincent — CEO",
-      value: "0722 827 458",
-      href: "tel:+254722827458",
-      gradient: "from-amber-500/20 to-orange-500/20",
+      icon: MessageCircle,
+      title: "WhatsApp Support",
+      value: "0736 464 646",
+      href: "https://wa.me/254736464646",
+      gradient: "from-green-500/20 to-emerald-500/20",
     },
     {
       icon: Headphones,
-      title: "Daniel Maina — System Admin",
-      value: "0701 460 110",
-      href: "tel:+254701460110",
-      gradient: "from-purple-500/20 to-pink-500/20",
+      title: "24/7 Concierge",
+      value: "0736 464 646",
+      href: "tel:+254736464646",
+      gradient: "from-blue-500/20 to-purple-500/20",
     },
   ];
 
   const departments = [
-    { icon: Mail, label: "General Inquiries", email: "info@justiceultimateautomobiles.com", color: "text-blue-500" },
-    { icon: Headphones, label: "Customer Support", email: "support@justiceultimateautomobiles.com", color: "text-green-500" },
-    { icon: ShoppingBag, label: "Sales Department", email: "sales@justiceultimateautomobiles.com", color: "text-amber-500" },
+    { icon: Mail, label: "General Inquiries", email: "info@ultimateplatinumcarsltd.com", color: "text-blue-500" },
+    { icon: Headphones, label: "Customer Support", email: "support@ultimateplatinumcarsltd.com", color: "text-green-500" },
+    { icon: ShoppingBag, label: "Sales Department", email: "sales@ultimateplatinumcarsltd.com", color: "text-amber-500" },
     
   ];
 
   return (
-    <div className="contact-page container mx-auto px-4 py-12 space-y-12">
+    <div className="container mx-auto px-4 py-20 space-y-20">
       {/* Hero Header */}
-      <section className="relative">
-        <div className="glass-strong rounded-3xl p-8 md:p-12 max-w-5xl mx-auto text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 pointer-events-none" />
-          <div className="relative">
-            <div className="inline-block bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-sm md:text-base px-5 py-2 rounded-full mb-4 animate-pulse shadow-lg">
-              {sale.banner}
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
-              Get in Touch with Justice Ultimate Automobiles
-            </h1>
-            <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-              Kenya's most trusted car dealership. Up to 90% asset financing with 3-day approvals. Reach our team for sales,
-              rentals, trade-ins, and inquiries — based in Westlands, Nairobi.
-            </p>
-          </div>
-        </div>
+      <section className="text-center max-w-4xl mx-auto space-y-6">
+        <Badge variant="outline" className="text-red-600 border-red-600 bg-red-50 dark:bg-red-950/20 px-4 py-1.5 uppercase tracking-widest text-xs font-bold rounded-none">
+          {sale.badge}
+        </Badge>
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+          Establish <span className="text-red-600">Direct Contact</span>
+        </h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          Our acquisitions and financing specialists are standing by to assist with your next automotive investment.
+          Visit our Westlands showroom or reach out via our digital channels.
+        </p>
       </section>
 
       {/* Quick Contact Cards */}
-      <section className="grid md:grid-cols-3 gap-5">
+      <section className="grid md:grid-cols-3 gap-6">
         {contactCards.map((card) => (
           <a
             key={card.title}
             href={card.href}
-            className={`group relative overflow-hidden glass-strong rounded-2xl p-6 hover:scale-[1.02] transition-all duration-300 hover:shadow-2xl`}
+            className="business-card p-8 flex flex-col items-center text-center group"
           >
-            <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-50 group-hover:opacity-80 transition-opacity`} />
-            <div className="relative flex items-start gap-4">
-              <div className="h-12 w-12 rounded-xl bg-background/60 backdrop-blur-sm flex items-center justify-center shadow-sm">
-                <card.icon className="h-6 w-6 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground font-semibold mb-1">{card.title}</p>
-                <p className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">{card.value}</p>
-              </div>
+            <div className="w-16 h-16 bg-red-50 dark:bg-red-950/20 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <card.icon className="w-8 h-8 text-red-600" />
             </div>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-2">{card.title}</p>
+            <p className="text-xl font-bold text-foreground group-hover:text-red-600 transition-colors">{card.value}</p>
           </a>
         ))}
       </section>
 
       {/* Main Grid: Form + Info */}
-      <div className="grid lg:grid-cols-5 gap-8">
+      <div className="grid lg:grid-cols-5 gap-12">
         {/* Contact Form (3 cols) */}
         <div className="lg:col-span-3">
-          <div className="glass-strong rounded-3xl p-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 h-40 w-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-white dark:bg-zinc-900 border border-border p-8 md:p-12 shadow-sm relative overflow-hidden">
             <div className="relative">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center">
-                  <Send className="h-5 w-5 text-primary" />
+              <div className="flex items-center gap-4 mb-8">
+                <div className="h-12 w-12 bg-red-600/10 flex items-center justify-center rounded">
+                  <Send className="h-6 w-6 text-red-600" />
                 </div>
-                <h2 className="text-2xl font-bold">Send us a Message</h2>
+                <div>
+                  <h2 className="text-3xl font-bold tracking-tight">Direct Inquiry</h2>
+                  <p className="text-sm text-muted-foreground">Standard response window: <span className="text-red-600 font-bold">60 Minutes</span></p>
+                </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-6">We typically respond within 1 hour during business hours.</p>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    placeholder="Full Name *"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase font-bold text-muted-foreground">Full Name</Label>
+                    <Input
+                      placeholder="e.g. John Doe"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required
+                      className="h-12 bg-zinc-50 dark:bg-zinc-800"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase font-bold text-muted-foreground">Email Address</Label>
+                    <Input
+                      type="email"
+                      placeholder="name@company.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      required
+                      className="h-12 bg-zinc-50 dark:bg-zinc-800"
+                    />
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase font-bold text-muted-foreground">Phone Number</Label>
+                    <Input
+                      type="tel"
+                      placeholder="07XX XXX XXX"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="h-12 bg-zinc-50 dark:bg-zinc-800"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase font-bold text-muted-foreground">Inquiry Subject</Label>
+                    <Input
+                      placeholder="Vehicle Sourcing / Financing"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      required
+                      className="h-12 bg-zinc-50 dark:bg-zinc-800"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs uppercase font-bold text-muted-foreground">Your Message</Label>
+                  <Textarea
+                    placeholder="Provide details about the vehicle or service you are interested in..."
+                    rows={6}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     required
-                    className="bg-background/60 backdrop-blur-sm"
-                  />
-                  <Input
-                    type="email"
-                    placeholder="Email Address *"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                    className="bg-background/60 backdrop-blur-sm"
+                    className="bg-zinc-50 dark:bg-zinc-800 resize-none"
                   />
                 </div>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Input
-                    type="tel"
-                    placeholder="Phone Number"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="bg-background/60 backdrop-blur-sm"
-                  />
-                  <Input
-                    placeholder="Subject *"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    required
-                    className="bg-background/60 backdrop-blur-sm"
-                  />
-                </div>
-                <Textarea
-                  placeholder="Your Message *"
-                  rows={6}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  required
-                  className="bg-background/60 backdrop-blur-sm resize-none"
-                />
-                <Button className="w-full gap-2" size="lg" type="submit" disabled={submitting}>
-                  {submitting ? "Sending..." : <>Send Message <Send className="h-4 w-4" /></>}
+                <Button className="w-full h-14 bg-red-600 hover:bg-red-700 text-white font-bold text-lg rounded-none shadow-lg" type="submit" disabled={submitting}>
+                  {submitting ? "Processing..." : "Transmit Message"}
                 </Button>
               </form>
             </div>
@@ -201,57 +207,63 @@ const Contact = () => {
         </div>
 
         {/* Right Column (2 cols) */}
-        <div className="lg:col-span-2 space-y-5">
+        <div className="lg:col-span-2 space-y-8">
           {/* Location */}
-          <a
-            href="https://maps.app.goo.gl/spVusF8WkEfe7pZx5"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block glass-strong rounded-2xl p-6 hover:scale-[1.02] transition-all duration-300 group"
-          >
+          <div className="business-card p-8">
             <div className="flex items-start gap-4">
-              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/20 flex items-center justify-center flex-shrink-0">
-                <MapPin className="h-6 w-6 text-red-500" />
+              <div className="h-12 w-12 bg-red-600/10 flex items-center justify-center rounded">
+                <MapPin className="h-6 w-6 text-red-600" />
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold mb-1">Headquarters</h3>
-                <p className="text-sm text-muted-foreground">Muthithi Road, Westlands<br />Nairobi, Kenya</p>
-                <p className="text-xs text-primary mt-2 group-hover:underline">View on Google Maps →</p>
+              <div>
+                <h3 className="text-xl font-bold mb-1">Corporate HQ</h3>
+                <p className="text-muted-foreground mb-4">Muthithi Rd, Westlands<br />Nairobi, Kenya</p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="font-bold text-xs uppercase tracking-widest rounded-none border-red-600/20 text-red-600 hover:bg-red-50"
+                  onClick={() => window.open("https://maps.app.goo.gl/NjCJ26T5KXCEZVrM9", "_blank")}
+                >
+                  Open Navigation Map
+                </Button>
               </div>
             </div>
-          </a>
+          </div>
 
           {/* Quick Reach */}
-          <div className="glass-strong rounded-2xl p-6 space-y-4">
-            <h3 className="text-lg font-bold flex items-center gap-2">
-              <MessageCircle className="h-5 w-5 text-primary" /> Quick Reach
-            </h3>
-            <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-lg bg-green-500/10 hover:bg-green-500/20 transition-colors">
-              <MessageCircle className="h-5 w-5 text-green-600" />
-              <div className="flex-1 min-w-0">
-                <p className="text-xs text-muted-foreground">WhatsApp</p>
-                <p className="font-semibold">+254 722 827 458</p>
+          <div className="bg-zinc-950 text-white p-8 space-y-6">
+            <h3 className="text-xl font-bold uppercase tracking-tight">Rapid Communications</h3>
+            <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+              <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">WhatsApp Console</p>
+                <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 736 464 646</p>
               </div>
             </a>
-            <a href="tel:+254722827458" className="flex items-center gap-3 p-3 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 transition-colors">
-              <Phone className="h-5 w-5 text-blue-600" />
-              <div className="flex-1 min-w-0">
-                <p className="text-xs text-muted-foreground">Phone / SMS</p>
-                <p className="font-semibold">+254 722 827 458</p>
+            <a href="tel:+254736464646" className="flex items-center gap-4 group">
+              <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Voice Terminal</p>
+                <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 736 464 646</p>
               </div>
             </a>
           </div>
 
           {/* Office Hours */}
-          <div className="glass-strong rounded-2xl p-6">
+          <div className="bg-white dark:bg-zinc-900 border border-border p-8">
             <div className="flex items-start gap-4">
-              <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center flex-shrink-0">
-                <Clock className="h-6 w-6 text-purple-500" />
+              <div className="h-12 w-12 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center rounded">
+                <Clock className="h-6 w-6 text-muted-foreground" />
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold mb-2">Office Hours</h3>
-                <p className="text-sm text-muted-foreground">⏰ Nairobi (EAT): 8AM – 6PM, Mon–Sat</p>
-                <p className="text-sm text-muted-foreground">⏰ London (GMT): 7AM – 5PM, Mon–Fri</p>
+              <div>
+                <h3 className="text-xl font-bold mb-4 uppercase tracking-tight">Hours of Operation</h3>
+                <div className="space-y-2 text-sm">
+                   <p className="flex justify-between gap-8"><span className="text-muted-foreground">Mon — Sat</span> <span className="font-bold">08:00 – 18:00</span></p>
+                   <p className="flex justify-between gap-8"><span className="text-muted-foreground">Sun & Holidays</span> <span className="font-bold">09:00 – 17:00</span></p>
+                </div>
               </div>
             </div>
           </div>
@@ -259,29 +271,25 @@ const Contact = () => {
       </div>
 
       {/* Departments Section */}
-      <section className="glass-strong rounded-3xl p-8 md:p-12">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-3 mb-2">
-            <Building2 className="h-7 w-7 text-primary" />
-            <h2 className="text-3xl font-bold">Departments</h2>
-          </div>
-          <p className="text-muted-foreground">Reach the right team directly via email</p>
+      <section className="bg-zinc-50 dark:bg-zinc-900/30 p-8 md:p-16 border border-border">
+        <div className="text-center mb-12">
+          <Badge className="bg-red-600 text-white mb-4 border-none rounded-none uppercase font-bold text-[10px] tracking-widest">Team Channels</Badge>
+          <h2 className="text-3xl font-bold tracking-tight">Specialized Team Contacts</h2>
+          <p className="text-muted-foreground mt-2">Direct routing for faster request processing.</p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {departments.map((dept) => (
             <a
               key={dept.email}
               href={`mailto:${dept.email}`}
-              className="group glass rounded-xl p-5 flex items-center gap-4 hover:scale-[1.02] transition-all duration-300 hover:shadow-lg"
+              className="bg-white dark:bg-zinc-900 border border-border p-8 flex flex-col items-center text-center hover:border-red-600/30 transition-all shadow-sm"
             >
-              <div className="h-12 w-12 rounded-xl bg-background/60 backdrop-blur-sm flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 bg-zinc-50 dark:bg-zinc-800 rounded flex items-center justify-center mb-6">
                 <dept.icon className={`h-6 w-6 ${dept.color}`} />
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold mb-0.5">{dept.label}</p>
-                <p className="text-sm text-muted-foreground break-all group-hover:text-primary transition-colors">{dept.email}</p>
-              </div>
+              <p className="font-bold text-sm uppercase tracking-tight mb-2">{dept.label}</p>
+              <p className="text-xs text-muted-foreground break-all hover:text-red-600 transition-colors">{dept.email}</p>
             </a>
           ))}
         </div>

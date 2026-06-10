@@ -160,8 +160,8 @@ const CustomerDashboard = () => {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <img src={logo} alt="Justice Ultimate Automobiles" className="h-10 w-auto" />
-                <h1 className="text-xl font-bold">Justice Ultimate Automobiles Customer Dashboard</h1>
+                <img src={logo} alt="Ultimate Platinum Cars Ltd" className="h-10 w-auto" />
+                <h1 className="text-xl font-bold">Ultimate Platinum Cars Ltd Customer Dashboard</h1>
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="ghost" size="icon" onClick={() => navigate("/")} title="Home">

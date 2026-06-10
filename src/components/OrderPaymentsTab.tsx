@@ -168,7 +168,7 @@ export const OrderPaymentsTab = ({ orders }: OrderPaymentsTabProps) => {
               <iframe 
                 width="100%" 
                 height="100%" 
-                src="https://store.pesapal.com/embed-code?pageUrl=https://store.pesapal.com/justiceultimateautomobile" 
+                src="https://store.pesapal.com/embed-code?pageUrl=https://store.pesapal.com/ultimateplatinumcarsltd"
                 frameBorder="0" 
                 allowFullScreen
                 className="rounded-lg"

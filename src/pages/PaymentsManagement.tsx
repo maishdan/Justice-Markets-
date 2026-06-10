@@ -96,7 +96,7 @@ const generateIPNLogsPdf = (logs: IPNLog[]) => {
   pdf.setTextColor(255, 255, 255);
   pdf.setFontSize(20);
   pdf.setFont('helvetica', 'bold');
-  pdf.text('Justice Ultimate Automobiles', 105, 15, { align: 'center' });
+  pdf.text('Ultimate Platinum Cars Ltd', 105, 15, { align: 'center' });
   pdf.setFontSize(12);
   pdf.setFont('helvetica', 'normal');
   pdf.text('IPN Notification Logs Report', 105, 25, { align: 'center' });
@@ -146,11 +146,11 @@ const generateIPNLogsPdf = (logs: IPNLog[]) => {
     pdf.setFontSize(9);
     pdf.setTextColor(100, 100, 100);
     pdf.text(
-      'Justice Ultimate Automobiles | Premier Car Dealership in Kenya',
+      'Ultimate Platinum Cars Ltd | Premier Car Dealership in Kenya',
       105, 285, { align: 'center' }
     );
     pdf.text(
-      'Phone: 0722 827 458 | 0751555544 | Email: info@justiceultimateautomobiles.com',
+      'Phone: 0736 464 646 | 0736464646 | Email: info@ultimateplatinumcarsltd.com',
       105, 290, { align: 'center' }
     );
     pdf.text(`Page ${i} of ${pageCount}`, 195, 290, { align: 'right' });

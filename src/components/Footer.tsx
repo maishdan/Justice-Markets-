@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone } from "lucide-react";
+import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone, Music2, Star, Heart } from "lucide-react";
 import BrandMarquee from "./BrandMarquee";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -41,346 +41,126 @@ const Footer = () => {
 
   return (
     <TooltipProvider>
-    <footer className="bg-secondary/50 backdrop-blur-sm border-t border-border">
-      {/* Quick Search */}
-      <div className="container mx-auto px-4 pt-8">
-        <form onSubmit={handleFooterSearch} className="max-w-2xl mx-auto flex gap-2 relative">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+    <footer className="bg-zinc-50 dark:bg-zinc-950 border-t border-border pt-16 pb-8">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          {/* Brand & Mission */}
+          <div className="space-y-6">
+            <h4 className="text-xl font-bold tracking-tight text-red-600">ULTIMATE PLATINUM</h4>
+            <p className="text-muted-foreground leading-relaxed">
+              Driving excellence across Africa and beyond. We provide premium automotive acquisition solutions,
+              global sourcing, and strategic asset financing for the discerning client.
+            </p>
+            <div className="flex gap-4">
+              <a href="https://www.facebook.com/UCM.LTD" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a href="https://www.tiktok.com/@ultimateplatinumcars?_r=1&_t=ZS-976ZdS3k0y0" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
+                <Music2 className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Explore Archive</h4>
+            <ul className="grid grid-cols-1 gap-3">
+              <li><Link to="/catalogue" className="text-muted-foreground hover:text-red-600 transition-colors">Vehicle Inventory</Link></li>
+              <li><Link to="/trade-in" className="text-muted-foreground hover:text-red-600 transition-colors">Trade-In Service</Link></li>
+              <li><Link to="/asset-finance" className="text-muted-foreground hover:text-red-600 transition-colors">Asset Financing</Link></li>
+              <li><Link to="/rental-catalogue" className="text-muted-foreground hover:text-red-600 transition-colors">Premium Rentals</Link></li>
+              <li><Link to="/blogs" className="text-muted-foreground hover:text-red-600 transition-colors">News & Reviews</Link></li>
+              <li><Link to="/contact" className="text-muted-foreground hover:text-red-600 transition-colors">Direct Contact</Link></li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Client Support</h4>
+            <ul className="grid grid-cols-1 gap-3">
+              <li><Link to="/faqs" className="text-muted-foreground hover:text-red-600 transition-colors">General FAQs</Link></li>
+              <li><Link to="/help-support" className="text-muted-foreground hover:text-red-600 transition-colors">Technical Help</Link></li>
+              <li><Link to="/terms-of-use" className="text-muted-foreground hover:text-red-600 transition-colors">Terms of Use</Link></li>
+              <li><Link to="/privacy-policy" className="text-muted-foreground hover:text-red-600 transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/cookie-policy" className="text-muted-foreground hover:text-red-600 transition-colors">Cookie Management</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact Business Card */}
+          <div className="bg-white dark:bg-zinc-900 p-6 shadow-sm border border-border space-y-4">
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-2">Primary Reach</h4>
+            <button
+              onClick={() => window.open("https://maps.app.goo.gl/NjCJ26T5KXCEZVrM9", "_blank")}
+              className="flex items-start gap-3 text-left w-full hover:text-red-600 transition-colors group"
+            >
+              <MapPin className="w-5 h-5 text-red-600 mt-1" />
+              <div>
+                <p className="font-bold">Headquarters</p>
+                <p className="text-xs text-muted-foreground group-hover:text-red-600">Muthithi Rd, Westlands<br/>Nairobi, Kenya</p>
+              </div>
+            </button>
+            <a href="tel:+254736464646" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
+              <Phone className="w-5 h-5 text-red-600" />
+              <div>
+                <p className="font-bold">Hotline</p>
+                <p className="text-xs text-muted-foreground group-hover:text-red-600">0736 464 646</p>
+              </div>
+            </a>
+            <a href="mailto:support@ultimateplatinumcarsltd.com" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
+              <Mail className="w-5 h-5 text-red-600" />
+              <div>
+                <p className="font-bold">Email</p>
+                <p className="text-xs text-muted-foreground group-hover:text-red-600 truncate">support@ultimateplatinumcarsltd.com</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        {/* Social Proof & Footer Search */}
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex gap-8 items-center">
+            <div className="flex items-center gap-3">
+              <div className="flex gap-0.5">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />)}
+              </div>
+              <p className="text-lg font-bold">5.0</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Heart className="w-5 h-5 text-red-600 fill-red-600" />
+              <p className="text-lg font-bold">60K+ LIKES</p>
+            </div>
+            <div className="flex items-center gap-3 border-l border-border pl-8">
+              <Headphones className="h-6 w-6 text-red-600" />
+              <div>
+                <p className="font-bold text-xs">24/7 SUPPORT</p>
+                <p className="text-[10px] text-muted-foreground">+254 736 464 646</p>
+              </div>
+            </div>
+          </div>
+
+          <form onSubmit={handleFooterSearch} className="relative w-full max-w-sm">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              type="search"
-              placeholder="Search any car — make, model, year, colour, fuel, stock ID..."
+              placeholder="Search Inventory..."
               value={footerSearch}
               onChange={(e) => setFooterSearch(e.target.value)}
-              onFocus={() => setShowRecent(true)}
-              onBlur={() => setTimeout(() => setShowRecent(false), 150)}
-              className="pl-9"
-              aria-label="Search vehicles"
+              className="pl-10 h-11 bg-white dark:bg-zinc-900 border-border"
             />
-            {showRecent && recent.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border rounded-md shadow-lg z-50 max-h-72 overflow-y-auto text-left">
-                <div className="flex items-center justify-between px-3 py-2 border-b border-border text-xs text-muted-foreground">
-                  <span>Recent searches on this device</span>
-                  <button
-                    type="button"
-                    className="hover:text-foreground"
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      clearRecentSearches("catalogue");
-                      setRecent([]);
-                    }}
-                  >
-                    Clear all
-                  </button>
-                </div>
-                {recent.map((term) => (
-                  <div
-                    key={term}
-                    className="flex items-center justify-between px-3 py-2 hover:bg-accent/40 cursor-pointer text-sm"
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      submitSearch(term);
-                    }}
-                  >
-                    <div className="flex items-center gap-2 truncate">
-                      <Clock className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
-                      <span className="truncate">{term}</span>
-                    </div>
-                    <button
-                      type="button"
-                      aria-label={`Remove ${term}`}
-                      className="text-muted-foreground hover:text-destructive ml-2"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        removeRecentSearch(term, "catalogue");
-                        setRecent(getRecentSearches("catalogue"));
-                      }}
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-          <Button type="submit">Search</Button>
-        </form>
-      </div>
-
-      {/* Brand Marquee */}
-      <div className="container mx-auto px-4 py-8">
-        <h3 className="text-xl font-semibold text-center mb-4 text-foreground">Our Trusted Partners</h3>
-        <BrandMarquee />
-      </div>
-
-      {/* Main Footer Content */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* About Company */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">About Company</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/about" className="text-muted-foreground hover:text-accent transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-muted-foreground hover:text-accent transition-colors">
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/videos" className="text-muted-foreground hover:text-accent transition-colors">
-                  Videos
-                </Link>
-              </li>
-              <li>
-                <Link to="/motorbikes" className="text-muted-foreground hover:text-accent transition-colors">
-                  Motorbikes
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Car By Brands */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">Car By Brands</h4>
-            <ul className="space-y-2">
-              {["Toyota", "BMW", "Mercedes", "Land Rover", "Nissan"].map((b) => (
-                <li key={b}>
-                  <Link
-                    to={`/catalogue?brand=${encodeURIComponent(b)}`}
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    {b}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Car By Location - County SEO */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">Car By Location</h4>
-            <ul className="space-y-2">
-              {["Nairobi", "Nyeri", "Kisii", "Kiambu", "Mombasa", "Eldoret"].map((loc) => (
-                <li key={loc}>
-                  <Link
-                    to={`/catalogue?location=${encodeURIComponent(loc)}`}
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    {loc} Cars
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Customer Support */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">Customer Support</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link 
-                  to="/faqs" 
-                  className="text-muted-foreground hover:text-accent transition-colors"
-                >
-                  FAQs
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/help-support" 
-                  className="text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Help & Support
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/terms-of-use" 
-                  className="text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Terms of Use
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/privacy-policy" 
-                  className="text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/cookie-policy" 
-                  className="text-muted-foreground hover:text-accent transition-colors"
-                >
-                  Cookie Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Connect With Us */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">Connect With Us</h4>
-            <div className="flex gap-4 mb-6">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href="https://www.facebook.com/justiceultimatemotors"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                    aria-label="Facebook"
-                  >
-                    <Facebook className="h-6 w-6" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Follow us on Facebook</p>
-                </TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href="https://twitter.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                    aria-label="Twitter"
-                  >
-                    <Twitter className="h-6 w-6" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Follow us on Twitter</p>
-                </TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                    aria-label="Instagram"
-                  >
-                    <Instagram className="h-6 w-6" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Follow us on Instagram</p>
-                </TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href="https://youtube.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                    aria-label="YouTube"
-                  >
-                    <Youtube className="h-6 w-6" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Subscribe on YouTube</p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <div className="space-y-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full justify-start"
-                onClick={() => window.open("https://maps.app.goo.gl/sruXcwwRpCAZrg6i8", "_blank")}
-              >
-                <MapPin className="h-4 w-4 mr-2" />
-                <div className="text-left text-xs">
-                  <div>Mpesi Lane 11, Westlands</div>
-                  <div>Nairobi, Kenya</div>
-                </div>
-              </Button>
-              
-              {/* Personal Brand SEO - Justice Vincent */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full justify-start"
-                    onClick={() => window.open("tel:+254722827458")}
-                  >
-                    <Phone className="h-4 w-4 mr-2" />
-                    <div className="text-left text-xs">
-                      <div className="font-semibold">Justice Vincent - CEO</div>
-                      <div>0722 827 458</div>
-                    </div>
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>CEO - Luxury Car Imports Kenya</p>
-                </TooltipContent>
-              </Tooltip>
-
-              {/* Personal Brand SEO - Daniel Maina W. */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full justify-start"
-                    onClick={() => window.open("tel:+254701460110")}
-                  >
-                    <Phone className="h-4 w-4 mr-2" />
-                    <div className="text-left text-xs">
-                      <div className="font-semibold">Daniel Maina W. - DevOps</div>
-                      <div>0701 460 110</div>
-                    </div>
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>DevOps Engineer - Systems & Infrastructure</p>
-                </TooltipContent>
-              </Tooltip>
-              
-              <p className="text-xs italic mt-3 opacity-70">Powered By Daniwest Tech Sol</p>
-            </div>
-          </div>
+          </form>
         </div>
 
-        {/* Mobile App + 24/7 Support strip */}
-        <div className="mt-10 pt-8 border-t border-border grid md:grid-cols-2 gap-6 items-center">
-          <div>
-            <h4 className="text-lg font-bold mb-3 inline-flex items-center gap-2 text-foreground">
-              <Smartphone className="h-5 w-5 text-primary" /> Get the Justice Ultimate App
-            </h4>
-            <p className="text-xs text-muted-foreground mb-3">
-              Download the Android APK now. Google Play release coming soon.
-            </p>
-            <div className="max-w-sm">
-              <MobileAppDownload variant="compact" />
-            </div>
-          </div>
-          <div className="md:text-right">
-            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-green-500/10 border border-green-500/30">
-              <Headphones className="h-6 w-6 text-green-600 flex-shrink-0" />
-              <div className="text-left">
-                <div className="font-bold text-sm text-foreground">24/7 Customer Support</div>
-                <div className="text-xs text-muted-foreground">International · Always available · +254 722 827 458</div>
-              </div>
-            </div>
-          </div>
+        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
+          <p>© 2026 Ultimate Platinum Cars Ltd | Driving Excellence Across Africa & Beyond</p>
+          <p>Powered by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600">Daniwest Technologies</a></p>
         </div>
       </div>
+    </footer>
 
 
       {/* Bottom Bar */}
@@ -388,7 +168,7 @@ const Footer = () => {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p className="text-center md:text-left">
-              © 2026 Justice Ultimate Automobiles | Driving Excellence Across Africa & Beyond{" "}
+              © 2026 Ultimate Platinum Cars Ltd | Driving Excellence Across Africa & Beyond{" "}
               <span className="text-xs italic opacity-70">V. 2.1.0.0</span>
             </p>
             <p className="text-center md:text-right">

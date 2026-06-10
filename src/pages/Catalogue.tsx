@@ -350,7 +350,7 @@ const Catalogue = () => {
       <div className="sr-only" aria-hidden="true">
         <h2>Popular Cars in Kenya 2026</h2>
         <p>Toyota Land Cruiser Prado, Toyota Land Cruiser V8, Toyota Harrier, Toyota RAV4, Toyota Vanguard, Toyota Hilux, Toyota Fortuner, Toyota Premio, Toyota Allion, Toyota Axio, Mazda CX-5, Mazda CX-8, Nissan X-Trail, Nissan Note, Nissan Juke, Subaru Forester, Subaru Outback, Subaru XV, Mercedes-Benz C-Class, Mercedes-Benz E-Class, BMW X3, BMW X5, Lexus RX 350, Lexus NX, Honda CR-V, Mitsubishi Outlander</p>
-        <p>Car dealers in Nairobi, best car dealership in Kenya, asset financing Kenya, buy car on loan Kenya, car financing Nairobi, Westlands car yard, used cars for sale Kenya, import cars Kenya, Toyota cars for sale Nairobi, Mazda CX-5 Kenya, Nissan X-Trail Kenya, Subaru Forester Kenya, Lexus RX 350 Kenya, BMW X5 Kenya, Mercedes Benz cars Kenya, buy SUV in Kenya, affordable cars Kenya, Japanese cars Kenya, bank car financing Kenya, hire purchase cars Kenya, car loan Kenya 2026, Nairobi motor dealers, top car dealers Westlands, Justice Ultimate Automobiles, used SUVs Nairobi, family cars Kenya, luxury cars Kenya, car yard Westlands Nairobi, fast car financing Kenya, trusted car dealers Kenya</p>
+        <p>Car dealers in Nairobi, best car dealership in Kenya, asset financing Kenya, buy car on loan Kenya, car financing Nairobi, Westlands car yard, used cars for sale Kenya, import cars Kenya, Toyota cars for sale Nairobi, Mazda CX-5 Kenya, Nissan X-Trail Kenya, Subaru Forester Kenya, Lexus RX 350 Kenya, BMW X5 Kenya, Mercedes Benz cars Kenya, buy SUV in Kenya, affordable cars Kenya, Japanese cars Kenya, bank car financing Kenya, hire purchase cars Kenya, car loan Kenya 2026, Nairobi motor dealers, top car dealers Westlands, Ultimate Platinum Cars Ltd, used SUVs Nairobi, family cars Kenya, luxury cars Kenya, car yard Westlands Nairobi, fast car financing Kenya, trusted car dealers Kenya</p>
       </div>
 
       {/* Hero Banner Section */}
@@ -406,13 +406,13 @@ const Catalogue = () => {
             
             {/* Contact Buttons */}
             <div className="flex flex-wrap justify-center gap-3 mb-4">
-              <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer">
-                <Button size="default" className="gap-2 bg-green-600 hover:bg-green-700">
+              <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer">
+                <Button size="default" className="gap-2 bg-red-600 hover:bg-red-700">
                   <MessageCircle className="h-4 w-4" />
-                  WhatsApp: 0722 827 458
+                  WhatsApp: 0736 464 646
                 </Button>
               </a>
-              <a href="tel:+254722827458">
+              <a href="tel:+254736464646">
                 <Button size="default" variant="outline" className="gap-2">
                   <Phone className="h-4 w-4" />
                   Call Now
@@ -429,12 +429,12 @@ const Catalogue = () => {
                   <p className="text-xs text-muted-foreground">100% Quality Assured</p>
                 </div>
               </div>
-              <a href="https://maps.app.goo.gl/92DgyWn62UNSR26p8" target="_blank" rel="noopener noreferrer" className="block">
-                <div className="glass-strong rounded-lg p-2 flex items-center gap-2 hover:scale-105 transition-transform cursor-pointer">
-                  <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
+            <a href="https://maps.app.goo.gl/92DgyWn62UNSR26p8" target="_blank" rel="noopener noreferrer" className="block">
+                <div className="bg-white dark:bg-zinc-900 border border-border p-3 flex items-center gap-3 hover:shadow-md transition-all cursor-pointer">
+                  <MapPin className="h-6 w-6 text-red-600 flex-shrink-0" />
                   <div className="text-left">
-                    <p className="font-semibold text-xs">Visit Our Yard</p>
-                    <p className="text-xs text-muted-foreground">Mpesi Lane, Westlands</p>
+                    <p className="font-bold text-xs uppercase tracking-tight">Showroom Location</p>
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold">Muthithi Rd, Westlands</p>
                   </div>
                 </div>
               </a>
@@ -463,187 +463,69 @@ const Catalogue = () => {
       <div className="container mx-auto px-4 pb-8">
 
         {/* Search and Filters */}
-        <div className="glass-strong rounded-lg p-4 mb-6">
-          {/* Stock Status Filter Buttons */}
-          <div className="flex gap-3 mb-6">
-            <Button
-              variant={stockFilter === "all" ? "default" : "outline"}
-              onClick={() => setStockFilter("all")}
-              className="flex-1"
-            >
-              All Vehicles
-            </Button>
-            <Button
-              variant={stockFilter === "in-stock" ? "default" : "outline"}
-              onClick={() => setStockFilter("in-stock")}
-              className={`flex-1 ${
-                stockFilter === "in-stock"
-                  ? "bg-green-600 hover:bg-green-700 text-white border-green-600"
-                  : "border-green-600 text-green-600 hover:bg-green-50 dark:hover:bg-green-950"
-              }`}
-            >
-              In Stock
-            </Button>
-            <Button
-              variant={stockFilter === "sold-out" ? "default" : "outline"}
-              onClick={() => setStockFilter("sold-out")}
-              className={`flex-1 ${
-                stockFilter === "sold-out"
-                  ? "bg-red-600 hover:bg-red-700 text-white border-red-600"
-                  : "border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-950"
-              }`}
-            >
-              Sold Out
-            </Button>
-          </div>
-
+        <div className="bg-white dark:bg-zinc-900 border border-border p-6 mb-12 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
-            <div className="lg:col-span-2">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
-                <Input
-                  placeholder="Search any car — make, model, year, colour, fuel, transmission or stock ID..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onFocus={() => setShowRecent(true)}
-                  onBlur={() => setTimeout(() => setShowRecent(false), 150)}
-                  className="pl-10"
-                />
-                {showRecent && recentSearches.length > 0 && (
-                  <div className="absolute top-full left-0 right-0 mt-1 bg-popover border border-border rounded-md shadow-lg z-50 max-h-72 overflow-y-auto">
-                    <div className="flex items-center justify-between px-3 py-2 border-b border-border text-xs text-muted-foreground">
-                      <span>Recent searches on this device</span>
-                      <button
-                        type="button"
-                        className="hover:text-foreground"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          clearRecentSearches("catalogue");
-                          setRecentSearches([]);
-                        }}
-                      >
-                        Clear all
-                      </button>
-                    </div>
-                    {recentSearches.map((term) => (
-                      <div
-                        key={term}
-                        className="flex items-center justify-between px-3 py-2 hover:bg-accent/40 cursor-pointer text-sm"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          setSearchQuery(term);
-                          setShowRecent(false);
-                        }}
-                      >
-                        <div className="flex items-center gap-2 truncate">
-                          <ClockIcon className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
-                          <span className="truncate">{term}</span>
-                        </div>
-                        <button
-                          type="button"
-                          aria-label={`Remove ${term}`}
-                          className="text-muted-foreground hover:text-destructive ml-2"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            removeRecentSearch(term, "catalogue");
-                            setRecentSearches(getRecentSearches("catalogue"));
-                          }}
-                        >
-                          <XIcon className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+            <div className="lg:col-span-2 relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground z-10" />
+              <Input
+                placeholder="Search Inventory..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 h-11 bg-zinc-50 dark:bg-zinc-800 border-border"
+              />
             </div>
 
-            <Select value={filters.brand} onValueChange={(value) => setFilters({ ...filters, brand: value })}>
-              <SelectTrigger>
-                <SelectValue placeholder="All Brands" />
+            <Select value={filters.brand} onValueChange={(v) => setFilters({ ...filters, brand: v })}>
+              <SelectTrigger className="h-11 bg-zinc-50 dark:bg-zinc-800 border-border">
+                <SelectValue placeholder="Manufacturer" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Brands</SelectItem>
-                {uniqueMakes.map((make) => (
-                  <SelectItem key={make} value={make}>
-                    {make}
-                  </SelectItem>
-                ))}
+                <SelectItem value="all">All Manufacturers</SelectItem>
+                {uniqueMakes.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
               </SelectContent>
             </Select>
 
-            <Select value={filters.year} onValueChange={(value) => setFilters({ ...filters, year: value })}>
-              <SelectTrigger>
-                <SelectValue placeholder="All Years" />
+            <Select value={filters.year} onValueChange={(v) => setFilters({ ...filters, year: v })}>
+              <SelectTrigger className="h-11 bg-zinc-50 dark:bg-zinc-800 border-border">
+                <SelectValue placeholder="Model Year" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Years</SelectItem>
-                {uniqueYears.map((year) => (
-                  <SelectItem key={year} value={year.toString()}>
-                    {year}
-                  </SelectItem>
-                ))}
+                {uniqueYears.map((y) => <SelectItem key={y} value={y.toString()}>{y}</SelectItem>)}
               </SelectContent>
             </Select>
 
-            <Select value={filters.fuelType} onValueChange={(value) => setFilters({ ...filters, fuelType: value })}>
-              <SelectTrigger>
+            <Select value={filters.fuelType} onValueChange={(v) => setFilters({ ...filters, fuelType: v })}>
+              <SelectTrigger className="h-11 bg-zinc-50 dark:bg-zinc-800 border-border">
                 <SelectValue placeholder="Fuel Type" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Fuel Types</SelectItem>
-                {uniqueFuelTypes.map((type) => (
-                  <SelectItem key={type} value={type!}>
-                    {type}
-                  </SelectItem>
-                ))}
+                {uniqueFuelTypes.map((t) => <SelectItem key={t} value={t!}>{t}</SelectItem>)}
               </SelectContent>
             </Select>
 
-            <Select value={filters.priceRange} onValueChange={(value) => setFilters({ ...filters, priceRange: value })}>
-              <SelectTrigger>
-                <SelectValue placeholder="Price Range" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Prices</SelectItem>
-                <SelectItem value="0-1000000">Under 1M</SelectItem>
-                <SelectItem value="1000000-3000000">1M - 3M</SelectItem>
-                <SelectItem value="3000000-5000000">3M - 5M</SelectItem>
-                <SelectItem value="5000000-10000000">5M - 10M</SelectItem>
-                <SelectItem value="10000000">10M+</SelectItem>
-              </SelectContent>
-            </Select>
+            <Button onClick={clearFilters} variant="outline" className="h-11 font-bold border-red-600/20 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20">
+              Reset Filters
+            </Button>
           </div>
-
-          {(searchQuery || filters.brand !== "all" || filters.year !== "all" || filters.fuelType !== "all" || filters.priceRange !== "all" || stockFilter !== "all") && (
-            <div className="mt-4 flex items-center justify-between">
-              <p className="text-sm text-muted-foreground">
-                Showing {carsData?.total || 0} vehicles
-              </p>
-              <Button variant="ghost" size="sm" onClick={clearFilters}>
-                Clear Filters
-              </Button>
-            </div>
-          )}
         </div>
 
         {/* Cars Grid */}
         {cars.length === 0 ? (
-          <div className="glass-strong rounded-lg p-12 text-center">
-            <Car className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-            <h3 className="text-xl font-semibold mb-2">We couldn't find a match{searchQuery ? ` for "${searchQuery}"` : ""}</h3>
-            <p className="text-muted-foreground mb-2">
-              Sorry, that vehicle isn't in our current stock. Our inventory updates daily — please try a different make, model, year, colour or stock ID.
+          <div className="bg-zinc-50 dark:bg-zinc-900 border border-border p-20 text-center">
+            <Car className="h-16 w-16 mx-auto mb-6 text-zinc-300" />
+            <h3 className="text-2xl font-bold mb-2">No Matches Found</h3>
+            <p className="text-muted-foreground mb-8 max-w-md mx-auto">
+              Our specialists can source any vehicle for you. Connect with us via WhatsApp for a personalized quote.
             </p>
-            <p className="text-muted-foreground mb-6">
-              Need help finding the perfect car? Call us on <a href="tel:+254722827458" className="text-primary font-semibold">0722 827 458</a> and our team will source it for you.
-            </p>
-            <Button onClick={clearFilters}>Clear All Filters</Button>
+            <Button onClick={clearFilters} className="bg-red-600 hover:bg-red-700 text-white font-bold px-10 h-12 rounded-none">
+              View All Inventory
+            </Button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
               {cars.map((car) => {
                 const images = getImages(car);
                 const brandLogo = getBrandLogo(car.make);
@@ -651,174 +533,101 @@ const Catalogue = () => {
                 return (
                   <div
                     key={car.id}
-                    className="group glass-strong rounded-xl overflow-hidden flex flex-col border border-primary/20 hover:border-primary/60 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 christmas-card relative"
+                    className="business-card group flex flex-col relative"
                   >
-                    {/* Tech corner accents */}
-                    <span className="pointer-events-none absolute top-0 left-0 h-8 w-px bg-gradient-to-b from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <span className="pointer-events-none absolute top-0 left-0 h-px w-8 bg-gradient-to-r from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <span className="pointer-events-none absolute bottom-0 right-0 h-8 w-px bg-gradient-to-t from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <span className="pointer-events-none absolute bottom-0 right-0 h-px w-8 bg-gradient-to-l from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                    <Link to={`/car/${car.id}`} className="block">
-                      <div className="relative aspect-[4/3] overflow-hidden">
-                        {/* Christmas Offer Badge - Top Left */}
-                        <div className="absolute top-3 left-3 z-20 flex items-center">
-                          <img src={specialOffer} alt="Special Offer" className="w-16 h-auto offer-badge" />
-                        </div>
-                        
-                        <img
-                          src={images[0] || "/placeholder.svg"}
-                          alt={`${car.make} ${car.model}`}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
-                        {/* Hover overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                        
-                        {/* Year Badge - Center */}
-                        <Badge className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary/90 shadow-2xl text-xl px-6 py-2 font-bold">
-                          {car.year}
-                        </Badge>
-                        
-                        {/* Stock Status Badge - Top Right */}
-                        <div className="absolute top-3 right-3 z-10">
-                          {car.status === "sold" ? (
-                            <Badge className="bg-red-600 hover:bg-red-600 text-white px-3 py-1 shadow-lg">
-                              SOLD OUT
-                            </Badge>
-                          ) : (
-                            <Badge className="bg-green-600 hover:bg-green-600 text-white px-3 py-1 shadow-lg">
-                              ✓ IN STOCK
-                            </Badge>
-                          )}
-                        </div>
-
-                        {/* Fullscreen button */}
-                        <Button
-                          size="icon"
-                          variant="secondary"
-                          title="View fullscreen"
-                          className="absolute bottom-3 right-14 z-10 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            const imgs = images.length ? images : ["/placeholder.svg"];
-                            setFullscreen({ images: imgs, title: `${car.make} ${car.model} ${car.year}` });
-                          }}
-                        >
-                          <Maximize2 className="h-4 w-4" />
-                        </Button>
-
-                        <Button
-                          size="icon"
-                          variant="secondary"
-                          className="absolute bottom-3 right-3 z-10 shadow-lg"
-                          onClick={(e) => toggleWishlist(e, car.id)}
-                        >
-                          <Heart
-                            className={`h-4 w-4 ${
-                              wishlist.includes(car.id) ? "fill-red-500 text-red-500" : ""
-                            }`}
-                          />
-                        </Button>
-                        {brandLogo && (
-                          <div className="absolute bottom-3 left-3 bg-white/90 rounded p-1.5 shadow-lg">
-                            <img src={brandLogo} alt={car.make} className="h-6 w-auto object-contain" />
-                          </div>
+                    <Link to={`/car/${car.id}`} className="block relative aspect-[16/11] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+                      <img
+                        src={images[0] || "/placeholder.svg"}
+                        alt={car.model}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute top-4 right-4 z-10">
+                        {car.status === "sold" ? (
+                          <Badge className="bg-zinc-900 text-white border-none rounded-none px-4 py-1 font-bold tracking-widest text-[10px]">SOLD OUT</Badge>
+                        ) : (
+                          <Badge className="bg-red-600 text-white border-none rounded-none px-4 py-1 font-bold tracking-widest text-[10px]">IN STOCK</Badge>
                         )}
                       </div>
+                      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <div className="flex justify-between items-end">
+                           <p className="text-white font-black text-xl tracking-tight">KSH {car.price?.toLocaleString()}</p>
+                           <p className="text-white/80 text-xs font-bold uppercase tracking-widest">{car.year}</p>
+                        </div>
+                      </div>
                     </Link>
-                    
-                    
-                    <div className="p-5 flex-1 flex flex-col">
-                      <Link to={`/car/${car.id}`}>
-                        <h3 className="font-bold text-xl mb-2 line-clamp-1 hover:text-primary transition-colors">
-                          {car.make} {car.model}
-                        </h3>
-                      </Link>
-                      <p className="text-sm text-muted-foreground mb-1">
-                        Stock ID: <span className="font-mono font-semibold">{car.stock_id || "N/A"}</span>
-                      </p>
-                      <TooltipProvider>
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2 cursor-help w-fit">
-                              <MapPin className="h-3.5 w-3.5 text-primary" />
-                              <span className="truncate max-w-[180px]">{car.yard_location || "Westlands, Nairobi"}</span>
-                            </div>
-                          </TooltipTrigger>
-                          <TooltipContent side="top">
-                            <p className="text-xs">Yard location: {car.yard_location || "Westlands, Nairobi"}</p>
-                          </TooltipContent>
-                        </Tooltip>
-                      </TooltipProvider>
-                      {car.created_at && (
-                        <p className="text-xs text-muted-foreground mb-3 flex items-center gap-1">
-                          <Clock className="h-3 w-3 text-primary" />
-                          Added: {new Date(car.created_at).toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })} at {new Date(car.created_at).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
-                        </p>
-                      )}
-                      
-                      <div className="grid grid-cols-2 gap-2 text-sm mb-4">
-                        <div className="flex items-center gap-1.5 text-muted-foreground">
-                          <Gauge className="h-4 w-4 text-primary" />
-                          <span>{car.mileage || "N/A"}</span>
+
+                    <div className="p-6 flex-1 flex flex-col">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h3 className="font-bold text-xl uppercase tracking-tight group-hover:text-red-600 transition-colors">
+                            {car.make} {car.model}
+                          </h3>
+                          <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1">
+                            <MapPin className="w-3 h-3 text-red-600" />
+                            {car.yard_location || "Muthithi Rd, Westlands"}
+                          </div>
                         </div>
-                        <div className="flex items-center gap-1.5 text-muted-foreground">
-                          <SettingsIcon className="h-4 w-4 text-primary" />
-                          <span>{car.transmission || "N/A"}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-muted-foreground">
-                          <Fuel className="h-4 w-4 text-primary" />
-                          <span className="uppercase font-medium">{car.fuel_type || "N/A"}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-muted-foreground col-span-2">
-                          <ColorBall colorName={car.color} size="md" />
-                        </div>
-                      </div>
-                      
-                      <div className="border-t border-primary/10 pt-3 mb-4">
-                        <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1.5">Price</p>
-                        <div className="relative inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500/15 via-green-500/20 to-emerald-500/15 border border-emerald-400/40 shadow-[0_0_20px_-5px_rgba(16,185,129,0.6)] backdrop-blur-sm overflow-hidden">
-                          <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-emerald-400 to-green-600 animate-pulse" />
-                          <span className="text-emerald-400 font-mono text-sm font-bold">KSh</span>
-                          <span className="text-2xl font-extrabold font-mono tabular-nums text-emerald-300 drop-shadow-[0_0_8px_rgba(16,185,129,0.7)]">
-                            {car.price.toLocaleString()}
-                          </span>
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-2">Negotiable • Payment Plans Available</p>
-                      </div>
-                      
-                      {/* Rating */}
-                      <div className="border-t border-border pt-2 mb-1">
-                        <CarRating carId={car.id} />
-                      </div>
-                      
-                      {/* Like/Dislike */}
-                      <div className="flex items-center justify-between pt-1 mb-2">
-                        <CarLikeButton carId={car.id} />
+                        {brandLogo && <img src={brandLogo} alt={car.make} className="h-6 w-auto grayscale opacity-50" />}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 mt-auto">
-                        <Link to={`/car/${car.id}`} className="block">
-                          <Button variant="outline" className="w-full text-xs h-9">
-                            View Details
-                          </Button>
-                        </Link>
+                      <div className="grid grid-cols-2 gap-4 border-y border-border py-4 mb-6">
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-red-50 dark:bg-red-950/20 rounded">
+                            <TrendingUp className="w-4 h-4 text-red-600" />
+                          </div>
+                          <div>
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Mileage</p>
+                            <p className="text-xs font-bold">{car.mileage || "N/A"}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-red-50 dark:bg-red-950/20 rounded">
+                            <SettingsIcon className="w-4 h-4 text-red-600" />
+                          </div>
+                          <div>
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Gearbox</p>
+                            <p className="text-xs font-bold uppercase">{car.transmission || "N/A"}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-red-50 dark:bg-red-950/20 rounded">
+                            <Fuel className="w-4 h-4 text-red-600" />
+                          </div>
+                          <div>
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Energy</p>
+                            <p className="text-xs font-bold uppercase">{car.fuel_type || "N/A"}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-red-50 dark:bg-red-950/20 rounded">
+                             <div className="w-4 h-4 rounded-full border border-border" style={{ backgroundColor: car.color?.toLowerCase() || 'transparent' }} />
+                          </div>
+                          <div>
+                            <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-tighter">Exterior</p>
+                            <p className="text-xs font-bold uppercase">{car.color || "N/A"}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3 mt-auto">
+                        <Button
+                          variant="outline"
+                          className="h-11 font-bold text-xs uppercase tracking-widest border-border hover:bg-zinc-50 rounded-none"
+                          onClick={() => navigate(`/car/${car.id}`)}
+                        >
+                          Details
+                        </Button>
                         <a 
-                          href={`https://wa.me/254722827458?text=Hi, I'm interested in ${car.year} ${car.make} ${car.model} (Stock ID: ${car.stock_id || car.id})`}
+                          href={`https://wa.me/254736464646?text=Interested in ${car.year} ${car.make} ${car.model}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
+                          className="block"
                         >
-                          <Button className="w-full gap-1.5 bg-green-600 hover:bg-green-700 text-xs h-9">
-                            <MessageCircle className="h-3.5 w-3.5" />
+                          <Button className="w-full h-11 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest rounded-none">
                             WhatsApp
                           </Button>
                         </a>
                       </div>
-
-                      {/* Comments */}
-                      <CarCommentSection carId={car.id} />
                     </div>
                   </div>
                 );
@@ -871,9 +680,9 @@ const Catalogue = () => {
         )}
 
         {/* Popular Car Categories SEO Section */}
-        <div className="glass-strong rounded-xl p-8 mt-12 border border-primary/20">
-          <h2 className="text-2xl font-bold mb-6 text-center">Popular Cars in Kenya 2026</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        <div className="bg-white dark:bg-zinc-900 border border-border p-12 mt-20 shadow-sm">
+          <h2 className="text-2xl font-bold mb-8 text-center uppercase tracking-tight">Popular Inventory Segments</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {[
               "Toyota Land Cruiser Prado", "Toyota Land Cruiser V8", "Toyota Harrier", 
               "Toyota RAV4", "Toyota Hilux", "Toyota Fortuner",
@@ -888,7 +697,7 @@ const Catalogue = () => {
                 key={car}
                 variant="outline"
                 size="sm"
-                className="text-xs h-auto py-2 px-3 whitespace-normal text-center"
+                className="text-[10px] font-bold uppercase h-auto py-3 px-4 border-zinc-200 dark:border-zinc-800 hover:text-red-600 transition-colors"
                 onClick={() => setSearchQuery(car.split(" ").slice(0, 2).join(" "))}
               >
                 {car}
@@ -898,106 +707,72 @@ const Catalogue = () => {
         </div>
 
         {/* Asset Finance CTA Section */}
-        <div className="glass-strong rounded-xl p-8 mt-8 border-2 border-primary/30 bg-gradient-to-r from-primary/5 to-secondary/5">
-          <div className="max-w-3xl mx-auto text-center">
-            <CreditCard className="h-12 w-12 mx-auto mb-4 text-primary" />
-            <h2 className="text-3xl font-bold mb-3">Car Asset Financing in Kenya – 2026</h2>
-            <p className="text-muted-foreground mb-6 text-lg">
-              Up to 90% financing for salaried individuals • Up to 80% for business owners
+        <div className="bg-zinc-950 text-white p-12 md:p-20 mt-12 border border-white/5 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-red-600/10 rounded-full -mr-32 -mt-32 blur-3xl" />
+          <div className="max-w-4xl mx-auto text-center relative z-10">
+            <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-8">
+              <CreditCard className="h-8 w-8 text-white" />
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tighter">Strategic Asset Financing</h2>
+            <p className="text-zinc-400 mb-12 text-lg max-w-2xl mx-auto">
+              Unlock your next acquisition with up to 90% leverage and professional credit structuring.
             </p>
             
-            <div className="grid md:grid-cols-2 gap-6 mb-8 text-left">
-              <div className="bg-background/50 rounded-lg p-4">
-                <h3 className="font-semibold mb-3 text-primary">Salaried Individuals</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>✓ 6 months bank statements</li>
-                  <li>✓ 3 recent payslips</li>
-                  <li>✓ National ID copy</li>
-                  <li>✓ KRA PIN certificate</li>
+            <div className="grid md:grid-cols-2 gap-8 mb-12 text-left">
+              <div className="bg-white/5 border border-white/10 p-8">
+                <h3 className="font-bold mb-4 uppercase tracking-widest text-red-500 text-sm">Salaried Professional</h3>
+                <ul className="space-y-3 text-sm text-zinc-300">
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-600" /> 06 Months Bank Ledger</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-600" /> 03 Recent Remuneration Slips</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-600" /> Valid Identification & KRA</li>
                 </ul>
               </div>
-              <div className="bg-background/50 rounded-lg p-4">
-                <h3 className="font-semibold mb-3 text-primary">Business Owners</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>✓ 1 year bank statements</li>
-                  <li>✓ 1 year M-Pesa statements</li>
-                  <li>✓ National ID copy</li>
-                  <li>✓ KRA PIN certificate</li>
+              <div className="bg-white/5 border border-white/10 p-8">
+                <h3 className="font-bold mb-4 uppercase tracking-widest text-red-500 text-sm">Enterprise Owner</h3>
+                <ul className="space-y-3 text-sm text-zinc-300">
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-600" /> 12 Months Corporate Ledger</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-600" /> Mobile Money Business Record</li>
+                  <li className="flex items-center gap-2"><div className="w-1 h-1 bg-red-600" /> Statutory Compliance Documents</li>
                 </ul>
               </div>
             </div>
-            
-            <p className="text-sm text-green-600 font-semibold mb-6">
-              ⏱️ Processing Time: Maximum 3 Working Days
-            </p>
-            
+
             <Button 
               size="lg" 
-              className="gap-2"
+              className="bg-red-600 hover:bg-red-700 text-white font-bold px-12 h-14 rounded-none shadow-xl"
               onClick={() => navigate('/asset-finance')}
             >
-              <CreditCard className="h-5 w-5" />
-              Apply for Asset Finance Now
+              Initialize Application
             </Button>
+            <p className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 mt-6">Decision Window: 72 Working Hours</p>
           </div>
         </div>
 
         {/* Contact CTA */}
-        <div className="glass-strong rounded-xl p-10 mt-8 border-2 border-primary/30">
-          <div className="max-w-2xl mx-auto text-center">
-            <Shield className="h-12 w-12 mx-auto mb-4 text-primary" />
-            <h2 className="text-3xl font-bold mb-3">Can't Find What You're Looking For?</h2>
-            <p className="text-muted-foreground mb-2 text-lg">
-              Visit our showroom or call us today for professional car buying and financing assistance
-            </p>
-            <p className="text-sm text-muted-foreground mb-8">
-              ⚠️ <strong>IMPORTANT:</strong> We DO NOT accept online payments. All customers MUST visit our yard physically at <strong>Mpesi Lane 11, Westlands, Nairobi</strong>
+        <div className="bg-white dark:bg-zinc-900 border border-border p-12 md:p-20 mt-12 text-center">
+          <div className="max-w-3xl mx-auto space-y-8">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Custom Unit <span className="text-red-600">Sourcing</span></h2>
+            <p className="text-muted-foreground text-lg">
+              Can't find your specific requirement in our live archive? Our international sourcing team can identify and import your preferred unit.
             </p>
             
-            <div className="flex flex-wrap justify-center gap-4 mb-6">
-              <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="gap-2 bg-green-600 hover:bg-green-700">
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp: 0722 827 458
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white font-bold px-10 h-14 rounded-none">
+                  WhatsApp Specialist
                 </Button>
               </a>
-              <a href="tel:+254751555544">
-                <Button size="lg" variant="outline" className="gap-2">
-                  <Phone className="h-5 w-5" />
-                  Call: 0751 555 544
-                </Button>
-              </a>
-              <a href="mailto:sales@justiceultimateautomobiles.com">
-                <Button size="lg" variant="outline" className="gap-2">
-                  <Mail className="h-5 w-5" />
-                  sales@justiceultimateautomobiles.com
+              <a href="tel:+254736464646">
+                <Button size="lg" variant="outline" className="border-border font-bold px-10 h-14 rounded-none">
+                  Call Main Office
                 </Button>
               </a>
             </div>
 
-            {/* Department Emails */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 text-sm">
-              <a href="mailto:info@justiceultimateautomobiles.com" className="flex items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                <Mail className="h-4 w-4" />
-                info@justiceultimateautomobiles.com
-              </a>
-              <a href="mailto:support@justiceultimateautomobiles.com" className="flex items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                <Mail className="h-4 w-4" />
-                support@justiceultimateautomobiles.com
-              </a>
-              <a href="mailto:sales@justiceultimateautomobiles.com" className="flex items-center justify-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                <Mail className="h-4 w-4" />
-                sales@justiceultimateautomobiles.com
-              </a>
-            </div>
-
-            <div className="pt-6 border-t border-primary/20">
-              <p className="text-xs text-muted-foreground">
-                📍 Muthithi Road, Westlands, Nairobi • 🗺️ <a href="https://maps.app.goo.gl/92DgyWn62UNSR26p8" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">View on Map</a>
-              </p>
-              <p className="text-xs text-muted-foreground mt-2">
-                © 2026 Justice Ultimate Automobiles. All Rights Reserved. • <a href="https://www.justiceultimateautomobiles.com" className="text-primary hover:underline">www.justiceultimateautomobiles.com</a>
-              </p>
+            <div className="pt-12 border-t border-border flex flex-col md:flex-row justify-center gap-12 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+               <div className="flex items-center gap-2"><MapPin className="w-4 h-4 text-red-600" /> Muthithi Rd, Westlands</div>
+               <div className="flex items-center gap-2"><Mail className="w-4 h-4 text-red-600" /> support@ultimateplatinumcarsltd.com</div>
+               <div className="flex items-center gap-2"><Shield className="w-4 h-4 text-red-600" /> Verified Dealership</div>
             </div>
           </div>
         </div>

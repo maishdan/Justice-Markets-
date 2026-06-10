@@ -141,7 +141,7 @@ serve(async (req: Request) => {
     const barcodeBase64 = btoa(unescape(encodeURIComponent(barcodeSVG)));
 
     // Company logo URL
-    const logoUrl = "https://preview--jua-auto-dealership.lovable.app/images/company-logo.png";
+    const logoUrl = "https://www.ultimateplatinumcarsltd.com/images/company-logo.png";
 
     // Generate items rows
     const itemsRows = data.items.map((item, index) => `

@@ -23,7 +23,7 @@ export const PaymentMethodsModal = ({ open, onOpenChange }: PaymentMethodsModalP
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const whatsappMessage = `*Lipa Mdogo Mdogo Inquiry*%0A%0AName: ${formData.name}%0APhone: ${formData.phone}%0AEmail: ${formData.email}%0AMessage: ${formData.message}`;
-    window.open(`https://wa.me/254722827458?text=${whatsappMessage}`, '_blank');
+    window.open(`https://wa.me/254736464646?text=${whatsappMessage}`, '_blank');
     toast.success("Redirecting to WhatsApp...");
     setFormData({ name: "", phone: "", email: "", message: "" });
   };
@@ -266,7 +266,7 @@ export const PaymentMethodsModal = ({ open, onOpenChange }: PaymentMethodsModalP
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary mt-0.5" />
                   <div>
-                    <p className="font-semibold">Justice Ultimate Automobiles</p>
+                    <p className="font-semibold">Ultimate Platinum Cars Ltd</p>
                     <p className="text-sm text-muted-foreground">Mpesi Lane 11, Westlands, Nairobi</p>
                     <a 
                       href="https://maps.app.goo.gl/92DgyWn62UNSR26p8" 
@@ -280,23 +280,23 @@ export const PaymentMethodsModal = ({ open, onOpenChange }: PaymentMethodsModalP
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-primary" />
-                  <a href="tel:0722827458" className="text-sm hover:text-primary">0722 827 458</a>
+                  <a href="tel:0736464646" className="text-sm hover:text-primary">0736 464 646</a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-primary" />
-                  <a href="mailto:support@justiceultimateautomobiles.com" className="text-sm hover:text-primary">
-                    support@justiceultimateautomobiles.com
+                  <a href="mailto:support@ultimateplatinumcarsltd.com" className="text-sm hover:text-primary">
+                    support@ultimateplatinumcarsltd.com
                   </a>
                 </div>
               </div>
 
               <div className="mt-4 pt-4 border-t border-primary/20">
                 <Button 
-                  onClick={() => window.open('https://wa.me/254722827458?text=I%20want%20to%20visit%20your%20yard', '_blank')}
+                  onClick={() => window.open('https://wa.me/254736464646?text=I%20want%20to%20visit%20your%20yard', '_blank')}
                   className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800"
                 >
                   <Phone className="mr-2 h-4 w-4" />
-                  WhatsApp: 0722 827 458
+                  WhatsApp: 0736 464 646
                 </Button>
               </div>
             </div>

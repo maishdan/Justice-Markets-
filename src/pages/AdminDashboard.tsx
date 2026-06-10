@@ -229,7 +229,7 @@ const AdminDashboard = () => {
       label: "Content Management",
       items: [
         { title: "Videos", icon: Video, path: "/admin/videos" },
-        { title: "Blogs", icon: BookOpen, path: "/admin/blogs" },
+        { title: "News & Reviews", icon: BookOpen, path: "/admin/blogs" },
         { title: "Notes", icon: FileText, path: "/admin/notes" },
         { title: "Social Engagement", icon: ThumbsUp, path: "/admin/social-engagement" },
       ]
@@ -335,8 +335,8 @@ const AdminDashboard = () => {
             <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
               <div className="flex items-center gap-2 sm:gap-4 min-w-0">
                 <SidebarTrigger />
-                <img src={logo} alt="Justice Ultimate Automobiles" className="h-8 sm:h-10 w-auto shrink-0" />
-                <h1 className="text-sm sm:text-xl font-bold truncate hidden sm:block">Justice Ultimate Automobiles Admin Dashboard</h1>
+                <img src={logo} alt="Ultimate Platinum Cars Ltd" className="h-8 sm:h-10 w-auto shrink-0" />
+                <h1 className="text-sm sm:text-xl font-bold truncate hidden sm:block">Ultimate Platinum Cars Ltd Admin Dashboard</h1>
                 <h1 className="text-sm font-bold truncate sm:hidden">Admin Dashboard</h1>
               </div>
               <div className="flex items-center gap-1 sm:gap-2 flex-wrap">

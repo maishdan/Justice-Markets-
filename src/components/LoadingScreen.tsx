@@ -15,7 +15,7 @@ const LoadingScreen = () => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-primary via-primary/90 to-primary/80">
       <div className="text-center">
         <div className="mb-8 flex items-center justify-center gap-2">
-          <h1 className="text-5xl font-bold text-white">Justice</h1>
+          <h1 className="text-5xl font-bold text-white">Ultimate Platinum</h1>
           <span className="inline-block w-24 text-left text-5xl font-bold text-white">
             {dots}
           </span>

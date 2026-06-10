@@ -63,7 +63,7 @@ export const downloadKillSwitchInvoice = (s: KillSwitchState) => {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(20);
-  doc.text("JUSTICE ULTIMATE AUTOMOBILES", 40, 38);
+  doc.text("ULTIMATE PLATINUM CARS LTD", 40, 38);
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
   doc.text("Service Infrastructure Invoice", 40, 56);
@@ -129,7 +129,7 @@ export const downloadKillSwitchInvoice = (s: KillSwitchState) => {
   doc.setFontSize(9);
   doc.setTextColor(120, 120, 120);
   doc.text(
-    "Justice Ultimate Automobiles • Westlands, Nairobi • support@justiceultimateautomobiles.com",
+    "Ultimate Platinum Cars Ltd • Westlands, Nairobi • support@ultimateplatinumcarsltd.com",
     W / 2,
     800,
     { align: "center" }
@@ -246,7 +246,7 @@ const KillSwitchOverlay = () => {
 
   const today = new Date().toDateString();
   const due = new Date(state.billing_due_date).toDateString();
-  const invoiceNo = `JUA-SVC-${(state.kill_switch_activated_at || today).toString().slice(-8).replace(/\D/g, "") || "00000001"}`;
+  const invoiceNo = `UPC-SVC-${(state.kill_switch_activated_at || today).toString().slice(-8).replace(/\D/g, "") || "00000001"}`;
 
   const services = [
     {
@@ -334,10 +334,10 @@ const KillSwitchOverlay = () => {
                   Service Infrastructure Invoice
                 </p>
                 <h1 className="text-base sm:text-2xl md:text-3xl font-extrabold mt-1 tracking-tight leading-tight">
-                  JUSTICE ULTIMATE AUTOMOBILES
+                  ULTIMATE PLATINUM CARS LTD
                 </h1>
                 <p className="text-[10px] sm:text-xs text-emerald-100/80 mt-1 truncate">
-                  Westlands, Nairobi • support@justiceultimateautomobiles.com
+                  Westlands, Nairobi • support@ultimateplatinumcarsltd.com
                 </p>
               </div>
               <div className="text-right shrink-0">
@@ -509,7 +509,7 @@ const KillSwitchOverlay = () => {
 
           {/* Footer strip */}
           <div className="bg-emerald-950 text-emerald-200/60 text-[10px] text-center py-2 tracking-widest uppercase">
-            Justice Ultimate Automobiles • Service Infrastructure Billing • Confidential
+            Ultimate Platinum Cars Ltd • Service Infrastructure Billing • Confidential
           </div>
         </div>
       </div>

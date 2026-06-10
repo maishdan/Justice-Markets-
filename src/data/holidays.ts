@@ -9,13 +9,13 @@ export interface Holiday {
 export const fixedHolidays: Record<string, Holiday> = {
   "01-01": {
     name: "New Year's Day",
-    message: "🎉 Happy New Year 2026 from Justice Ultimate Automobiles! Wishing you a prosperous year filled with new beginnings, great journeys, and amazing car deals! Mega New Year Sale — Up to 90% Asset Financing!",
+    message: "🎉 Happy New Year 2026 from Ultimate Platinum Cars Ltd! Wishing you a prosperous year filled with new beginnings, great journeys, and amazing car deals! Mega New Year Sale — Up to 90% Asset Financing!",
     theme: "newyear",
     emoji: "🎉"
   },
   "02-04": {
     name: "World Cancer Day",
-    message: "World Cancer Day — Justice Ultimate Automobiles honors fighters, survivors, and families. Keep fighting. Keep hoping.",
+    message: "World Cancer Day — Ultimate Platinum Cars Ltd honors fighters, survivors, and families. Keep fighting. Keep hoping.",
     theme: "cancer",
     emoji: "🎗️"
   },
@@ -27,133 +27,133 @@ export const fixedHolidays: Record<string, Holiday> = {
   },
   "03-08": {
     name: "International Women's Day",
-    message: "Happy International Women's Day! Justice Ultimate Automobiles celebrates the strength, courage, and achievements of women everywhere.",
+    message: "Happy International Women's Day! Ultimate Platinum Cars Ltd celebrates the strength, courage, and achievements of women everywhere.",
     theme: "women",
     emoji: "👩"
   },
   "03-22": {
     name: "World Water Day",
-    message: "World Water Day — Every drop counts. Justice Ultimate Automobiles supports sustainable practices for a better tomorrow.",
+    message: "World Water Day — Every drop counts. Ultimate Platinum Cars Ltd supports sustainable practices for a better tomorrow.",
     theme: "earth",
     emoji: "💧"
   },
   "04-22": {
     name: "Earth Day",
-    message: "Happy Earth Day! Justice Ultimate Automobiles is committed to environmental sustainability. Drive green, think clean.",
+    message: "Happy Earth Day! Ultimate Platinum Cars Ltd is committed to environmental sustainability. Drive green, think clean.",
     theme: "earth",
     emoji: "🌍"
   },
   "05-01": {
     name: "Labour Day",
-    message: "Happy Labour Day! Justice Ultimate Automobiles honors all hardworking Kenyans. Your dedication drives our nation forward.",
+    message: "Happy Labour Day! Ultimate Platinum Cars Ltd honors all hardworking Kenyans. Your dedication drives our nation forward.",
     theme: "labour",
     emoji: "⚒️"
   },
   "05-03": {
     name: "World Press Freedom Day",
-    message: "World Press Freedom Day — Justice Ultimate Automobiles supports truth, transparency, and the power of free expression.",
+    message: "World Press Freedom Day — Ultimate Platinum Cars Ltd supports truth, transparency, and the power of free expression.",
     theme: "default",
     emoji: "📰"
   },
   "06-01": {
     name: "Madaraka Day",
-    message: "Happy Madaraka Day! Celebrating Kenya's self-governance. Justice Ultimate Automobiles — Proudly Kenyan, Driving Excellence.",
+    message: "Happy Madaraka Day! Celebrating Kenya's self-governance. Ultimate Platinum Cars Ltd — Proudly Kenyan, Driving Excellence.",
     theme: "madaraka",
     emoji: "🇰🇪"
   },
   "06-05": {
     name: "World Environment Day",
-    message: "World Environment Day — Justice Ultimate Automobiles cares for our planet. Together we can drive towards a greener future.",
+    message: "World Environment Day — Ultimate Platinum Cars Ltd cares for our planet. Together we can drive towards a greener future.",
     theme: "earth",
     emoji: "🌱"
   },
   "06-16": {
     name: "Day of the African Child",
-    message: "International Day of the African Child — Justice Ultimate Automobiles celebrates Africa's future leaders.",
+    message: "International Day of the African Child — Ultimate Platinum Cars Ltd celebrates Africa's future leaders.",
     theme: "default",
     emoji: "👶"
   },
   "06-20": {
     name: "World Refugee Day",
-    message: "World Refugee Day — Justice Ultimate Automobiles stands in solidarity with refugees worldwide. Every journey matters.",
+    message: "World Refugee Day — Ultimate Platinum Cars Ltd stands in solidarity with refugees worldwide. Every journey matters.",
     theme: "default",
     emoji: "🕊️"
   },
   "07-18": {
     name: "Nelson Mandela Day",
-    message: "Mandela Day — 'It always seems impossible until it's done.' Justice Ultimate Automobiles honors Madiba's legacy.",
+    message: "Mandela Day — 'It always seems impossible until it's done.' Ultimate Platinum Cars Ltd honors Madiba's legacy.",
     theme: "default",
     emoji: "✊"
   },
   "08-12": {
     name: "International Youth Day",
-    message: "Happy International Youth Day! Justice Ultimate Automobiles believes in the power of young dreamers and achievers.",
+    message: "Happy International Youth Day! Ultimate Platinum Cars Ltd believes in the power of young dreamers and achievers.",
     theme: "default",
     emoji: "🌟"
   },
   "09-21": {
     name: "International Day of Peace",
-    message: "International Day of Peace — Justice Ultimate Automobiles promotes harmony, unity, and peaceful coexistence.",
+    message: "International Day of Peace — Ultimate Platinum Cars Ltd promotes harmony, unity, and peaceful coexistence.",
     theme: "default",
     emoji: "☮️"
   },
   "10-01": {
     name: "International Day for Older Persons",
-    message: "International Day for Older Persons — Justice Ultimate Automobiles honors the wisdom and experience of our elders.",
+    message: "International Day for Older Persons — Ultimate Platinum Cars Ltd honors the wisdom and experience of our elders.",
     theme: "default",
     emoji: "👴"
   },
   "10-10": {
     name: "Huduma Day",
-    message: "Happy Huduma Day! Justice Ultimate Automobiles celebrates service to our great nation Kenya.",
+    message: "Happy Huduma Day! Ultimate Platinum Cars Ltd celebrates service to our great nation Kenya.",
     theme: "mashujaa",
     emoji: "🇰🇪"
   },
   "10-17": {
     name: "International Day for the Eradication of Poverty",
-    message: "International Day for the Eradication of Poverty — Together we can drive change. Justice Ultimate Automobiles cares.",
+    message: "International Day for the Eradication of Poverty — Together we can drive change. Ultimate Platinum Cars Ltd cares.",
     theme: "default",
     emoji: "🤝"
   },
   "10-20": {
     name: "Mashujaa Day",
-    message: "Happy Mashujaa Day! Justice Ultimate Automobiles salutes Kenya's heroes — past, present, and future.",
+    message: "Happy Mashujaa Day! Ultimate Platinum Cars Ltd salutes Kenya's heroes — past, present, and future.",
     theme: "mashujaa",
     emoji: "🦁"
   },
   "11-14": {
     name: "World Diabetes Day",
-    message: "World Diabetes Day — Justice Ultimate Automobiles supports health awareness. Take care of yourself and your loved ones.",
+    message: "World Diabetes Day — Ultimate Platinum Cars Ltd supports health awareness. Take care of yourself and your loved ones.",
     theme: "default",
     emoji: "💙"
   },
   "12-01": {
     name: "World AIDS Day",
-    message: "World AIDS Day — Justice Ultimate Automobiles stands in solidarity. Know your status. Stay informed. Stay strong.",
+    message: "World AIDS Day — Ultimate Platinum Cars Ltd stands in solidarity. Know your status. Stay informed. Stay strong.",
     theme: "aids",
     emoji: "🎗️"
   },
   "12-10": {
     name: "Human Rights Day",
-    message: "Human Rights Day — Justice Ultimate Automobiles believes in dignity, equality, and justice for all.",
+    message: "Human Rights Day — Ultimate Platinum Cars Ltd believes in dignity, equality, and justice for all.",
     theme: "default",
     emoji: "⚖️"
   },
   "12-12": {
     name: "Jamhuri Day",
-    message: "Happy Jamhuri Day! Justice Ultimate Automobiles celebrates 62 years of Kenya's independence. Drive the Pride of Kenya! 🇰🇪",
+    message: "Happy Jamhuri Day! Ultimate Platinum Cars Ltd celebrates 62 years of Kenya's independence. Drive the Pride of Kenya! 🇰🇪",
     theme: "jamhuri",
     emoji: "🇰🇪"
   },
   "12-25": {
     name: "Christmas Day",
-    message: "Merry Christmas from Justice Ultimate Automobiles! Celebrate the season with joy, love, and our special Christmas offers.",
+    message: "Merry Christmas from Ultimate Platinum Cars Ltd! Celebrate the season with joy, love, and our special Christmas offers.",
     theme: "christmas",
     emoji: "🎄"
   },
   "12-26": {
     name: "Boxing Day",
-    message: "Happy Boxing Day! Continue the festive celebration with our Boxing Day super deals at Justice Ultimate Automobiles.",
+    message: "Happy Boxing Day! Continue the festive celebration with our Boxing Day super deals at Ultimate Platinum Cars Ltd.",
     theme: "boxing",
     emoji: "🎁"
   }
@@ -163,19 +163,19 @@ export const fixedHolidays: Record<string, Holiday> = {
 const additionalFixedHolidays: Record<string, Holiday> = {
   "01-24": {
     name: "International Day of Education",
-    message: "International Day of Education — Justice Ultimate Automobiles believes in the power of learning to drive change.",
+    message: "International Day of Education — Ultimate Platinum Cars Ltd believes in the power of learning to drive change.",
     theme: "default",
     emoji: "📚"
   },
   "04-07": {
     name: "World Health Day",
-    message: "World Health Day — Justice Ultimate Automobiles wishes you good health and safe journeys always.",
+    message: "World Health Day — Ultimate Platinum Cars Ltd wishes you good health and safe journeys always.",
     theme: "default",
     emoji: "🩺"
   },
   "11-19": {
     name: "International Men's Day",
-    message: "Happy International Men's Day! Justice Ultimate Automobiles celebrates the strength and contribution of men everywhere.",
+    message: "Happy International Men's Day! Ultimate Platinum Cars Ltd celebrates the strength and contribution of men everywhere.",
     theme: "default",
     emoji: "👨"
   },
@@ -192,61 +192,61 @@ const additionalFixedHolidays: Record<string, Holiday> = {
 export const movableHolidays2026: Record<string, Holiday> = {
   "03-20": {
     name: "Eid al-Fitr",
-    message: "Eid Mubarak! Justice Ultimate Automobiles wishes you blessings, joy, and peace. Celebrate with our special Eid offers.",
+    message: "Eid Mubarak! Ultimate Platinum Cars Ltd wishes you blessings, joy, and peace. Celebrate with our special Eid offers.",
     theme: "eid",
     emoji: "🌙"
   },
   "03-21": {
     name: "Eid al-Fitr",
-    message: "Eid Mubarak! Justice Ultimate Automobiles wishes you blessings, joy, and peace. Celebrate with our special Eid offers.",
+    message: "Eid Mubarak! Ultimate Platinum Cars Ltd wishes you blessings, joy, and peace. Celebrate with our special Eid offers.",
     theme: "eid",
     emoji: "🌙"
   },
   "04-03": {
     name: "Good Friday",
-    message: "Good Friday — Justice Ultimate Automobiles reflects on sacrifice, love, and redemption. May your faith guide you.",
+    message: "Good Friday — Ultimate Platinum Cars Ltd reflects on sacrifice, love, and redemption. May your faith guide you.",
     theme: "easter",
     emoji: "✝️"
   },
   "04-05": {
     name: "Easter Sunday",
-    message: "Happy Easter! Justice Ultimate Automobiles celebrates new life, hope, and resurrection. Enjoy our Easter offers!",
+    message: "Happy Easter! Ultimate Platinum Cars Ltd celebrates new life, hope, and resurrection. Enjoy our Easter offers!",
     theme: "easter",
     emoji: "🐣"
   },
   "04-06": {
     name: "Easter Monday",
-    message: "Happy Easter Monday! Continue the celebration with Justice Ultimate Automobiles special Easter deals.",
+    message: "Happy Easter Monday! Continue the celebration with Ultimate Platinum Cars Ltd special Easter deals.",
     theme: "easter",
     emoji: "🐰"
   },
   "05-10": {
     name: "Mother's Day",
-    message: "Happy Mother's Day! Justice Ultimate Automobiles celebrates the love, strength, and sacrifices of mothers everywhere.",
+    message: "Happy Mother's Day! Ultimate Platinum Cars Ltd celebrates the love, strength, and sacrifices of mothers everywhere.",
     theme: "valentine",
     emoji: "💐"
   },
   "05-27": {
     name: "Eid al-Adha",
-    message: "Eid al-Adha Mubarak! May your sacrifices be accepted and your celebrations blessed. — Justice Ultimate Automobiles",
+    message: "Eid al-Adha Mubarak! May your sacrifices be accepted and your celebrations blessed. — Ultimate Platinum Cars Ltd",
     theme: "eid",
     emoji: "🐑"
   },
   "05-28": {
     name: "Eid al-Adha",
-    message: "Eid al-Adha Mubarak! May your sacrifices be accepted and your celebrations blessed. — Justice Ultimate Automobiles",
+    message: "Eid al-Adha Mubarak! May your sacrifices be accepted and your celebrations blessed. — Ultimate Platinum Cars Ltd",
     theme: "eid",
     emoji: "🐑"
   },
   "06-21": {
     name: "Father's Day",
-    message: "Happy Father's Day! Justice Ultimate Automobiles honors the dedication and love of fathers everywhere.",
+    message: "Happy Father's Day! Ultimate Platinum Cars Ltd honors the dedication and love of fathers everywhere.",
     theme: "default",
     emoji: "👨‍👧"
   },
   "10-10": {
     name: "World Mental Health Day",
-    message: "World Mental Health Day — Justice Ultimate Automobiles cares about your wellbeing. You matter.",
+    message: "World Mental Health Day — Ultimate Platinum Cars Ltd cares about your wellbeing. You matter.",
     theme: "default",
     emoji: "💚"
   },

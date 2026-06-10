@@ -1,6 +1,6 @@
 /**
  * Add watermark to images before download
- * Protects copyright for Justice Ultimate Automobiles
+ * Protects copyright for Ultimate Platinum Cars Ltd
  */
 
 export const addWatermarkToImage = async (
@@ -35,7 +35,7 @@ export const addWatermarkToImage = async (
       ctx.font = 'bold 36px system-ui, -apple-system, sans-serif';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
       ctx.textAlign = 'center';
-      ctx.fillText('JUSTICE ULTIMATE AUTOMOBILES', canvas.width / 2, canvas.height - 70);
+      ctx.fillText('ULTIMATE PLATINUM CARS LTD', canvas.width / 2, canvas.height - 70);
       
       // Add car info
       ctx.font = '24px system-ui, -apple-system, sans-serif';
@@ -49,14 +49,14 @@ export const addWatermarkToImage = async (
       ctx.font = 'bold 48px system-ui, -apple-system, sans-serif';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
       ctx.textAlign = 'center';
-      ctx.fillText('JUSTICE ULTIMATE AUTOMOBILES', 0, 0);
+      ctx.fillText('ULTIMATE PLATINUM CARS LTD', 0, 0);
       ctx.restore();
       
       // Add copyright symbol in corner
       ctx.font = '18px system-ui, -apple-system, sans-serif';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.textAlign = 'right';
-      ctx.fillText('© Justice Ultimate Automobiles', canvas.width - 20, 30);
+      ctx.fillText('© Ultimate Platinum Cars Ltd', canvas.width - 20, 30);
       
       // Convert to blob
       canvas.toBlob((blob) => {

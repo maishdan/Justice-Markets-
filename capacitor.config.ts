@@ -1,12 +1,12 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.justice.ultimateautomobiles',
-  appName: 'Justice Ultimate Automobiles',
+  appId: 'com.ultimateplatinum.carsltd',
+  appName: 'Ultimate Platinum Cars Ltd',
   webDir: 'dist',
   plugins: {
     DeepLinks: {
-      schemes: ['com.justice.ultimateautomobiles']
+      schemes: ['com.ultimateplatinum.carsltd']
     }
   }
 };

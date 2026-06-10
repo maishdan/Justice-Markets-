@@ -425,7 +425,7 @@ export const PesapalPaymentModal = ({
 
             {/* Footer */}
             <div className="mt-4 pt-3 border-t border-border/30 flex items-center justify-between text-xs text-muted-foreground">
-              <p>© Justice Ultimate Automobiles</p>
+              <p>© Ultimate Platinum Cars Ltd</p>
               <div className="flex items-center gap-2">
                 <Shield className="w-3 h-3 text-green-500" />
                 <span>PCI DSS Compliant</span>

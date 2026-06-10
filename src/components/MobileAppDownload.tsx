@@ -111,7 +111,7 @@ const MobileAppDownload = ({ variant = "full" }: Props) => {
   const [release, setRelease] = useState<Release | null>(null);
   const [links, setLinks] = useState<StoreLinks>({
     google_play_url: null,
-    app_center_url: "https://loadly.io/justice-auto-app",
+    app_center_url: "https://loadly.io/ultimate-platinum-app",
     app_store_url: null,
   });
   const [progress, setProgress] = useState(0);
@@ -170,7 +170,7 @@ const MobileAppDownload = ({ variant = "full" }: Props) => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `JusticeUltimate-v${release.version}.apk`;
+      a.download = `UltimatePlatinum-v${release.version}.apk`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -296,7 +296,7 @@ const MobileAppDownload = ({ variant = "full" }: Props) => {
           <Smartphone className="h-6 w-6 text-primary" />
           <h3 className="text-2xl font-bold">Get Our Mobile App</h3>
           <span className="ml-auto inline-flex items-center gap-1 text-xs bg-green-500/15 text-green-700 dark:text-green-400 px-2 py-1 rounded-full">
-            <ShieldCheck className="h-3 w-3" /> Verified by Justice Ultimate
+            <ShieldCheck className="h-3 w-3" /> Verified by Ultimate Platinum
           </span>
         </div>
         <p className="text-muted-foreground mb-6 max-w-2xl">

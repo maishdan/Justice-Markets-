@@ -207,10 +207,10 @@ const AdminProjects = () => {
         try { doc.addImage(logoData, "PNG", 24, 12, 46, 46); } catch {}
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold"); doc.setFontSize(15);
-        doc.text("JUSTICE ULTIMATE AUTOMOBILES", 82, 32);
+        doc.text("ULTIMATE PLATINUM CARS LTD", 82, 32);
         doc.setFont("helvetica", "normal"); doc.setFontSize(9);
         doc.text("Trusted. Reliable. With you every step of the way.", 82, 46);
-        doc.text("Mpesi Lane 11, Westlands, Nairobi · 0722 827 458 / 0751 555 544", 82, 58);
+        doc.text("Mpesi Lane 11, Westlands, Nairobi · 0736 464 646 / 0736 464 646", 82, 58);
         doc.setTextColor(255, 215, 100);
         doc.text("CONFIDENTIAL · PROJECT WORK REPORT", W - 24, 32, { align: "right" });
         doc.setTextColor(255, 255, 255);
@@ -223,8 +223,8 @@ const AdminProjects = () => {
         doc.setDrawColor(...GOLD); doc.setLineWidth(0.6);
         doc.line(24, H - 50, W - 24, H - 50);
         doc.setTextColor(80, 80, 80); doc.setFontSize(8);
-        doc.text("© " + new Date().getFullYear() + " Justice Ultimate Automobiles · Justice Ultimate System v2", W / 2, H - 34, { align: "center" });
-        doc.text("www.justiceultimateautomobiles.com · info@justiceultimateautomobiles.com", W / 2, H - 22, { align: "center" });
+        doc.text("© " + new Date().getFullYear() + " Ultimate Platinum Cars Ltd · Ultimate Platinum System v2", W / 2, H - 34, { align: "center" });
+        doc.text("www.ultimateplatinumcarsltd.com · info@ultimateplatinumcarsltd.com", W / 2, H - 22, { align: "center" });
       };
 
       // Watermark
@@ -232,7 +232,7 @@ const AdminProjects = () => {
         doc.saveGraphicsState?.();
         doc.setTextColor(220, 220, 220);
         doc.setFontSize(72);
-        doc.text("JUSTICE ULTIMATE", W / 2, H / 2 + 30, { align: "center", angle: 30 });
+        doc.text("ULTIMATE PLATINUM", W / 2, H / 2 + 30, { align: "center", angle: 30 });
         doc.restoreGraphicsState?.();
       };
 
@@ -395,7 +395,7 @@ const AdminProjects = () => {
       doc.text(`• Total system worth: KSh ${TOTAL_SYSTEM_WORTH.toLocaleString()}`, 36, 458);
       drawFooter();
 
-      doc.save(`Justice-Project-Report-${reportId}.pdf`);
+      doc.save(`Ultimate-Platinum-Project-Report-${reportId}.pdf`);
       toast({ title: "Report downloaded", description: `Report #${reportId} generated successfully.` });
     } catch (e: any) {
       toast({ title: "PDF generation failed", description: e.message, variant: "destructive" });

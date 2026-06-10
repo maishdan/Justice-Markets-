@@ -149,7 +149,7 @@ const ActivityAnalytics = () => {
 
     // Header
     doc.setFontSize(20);
-    doc.text("Justice Ultimate Automobiles", 105, 20, { align: "center" });
+    doc.text("Ultimate Platinum Cars Ltd", 105, 20, { align: "center" });
     
     doc.setFontSize(16);
     doc.text("Staff Activity Report", 105, 30, { align: "center" });

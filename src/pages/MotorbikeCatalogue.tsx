@@ -228,7 +228,7 @@ const MotorbikeCatalogue = () => {
                     <Button
                       variant="outline"
                       className="flex-1"
-                      onClick={(e) => { e.stopPropagation(); window.open(`https://wa.me/254722827458?text=Hi, I'm interested in ${b.make} ${b.model} ${b.year} (${b.stock_id || b.id})`, "_blank"); }}
+                      onClick={(e) => { e.stopPropagation(); window.open(`https://wa.me/254736464646?text=Hi, I'm interested in ${b.make} ${b.model} ${b.year} (${b.stock_id || b.id})`, "_blank"); }}
                     >
                       Enquire
                     </Button>

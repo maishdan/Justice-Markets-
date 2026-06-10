@@ -1,4 +1,9 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -17,11 +22,11 @@ const FAQs = () => {
         <Accordion type="single" collapsible className="space-y-4">
           <AccordionItem value="certified" className="border border-border rounded-lg px-6">
             <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Is Justice Ultimate Automobiles a certified dealership?
+              Is Ultimate Platinum Cars Ltd a certified dealership?
             </AccordionTrigger>
             <AccordionContent className="text-foreground/80 pt-4">
               <p className="mb-4">
-                Yes! Justice Ultimate Automobiles is a fully certified automotive dealer in Kenya, operating with officially recognized business credentials. We are registered and compliant with all regulatory requirements.
+                Yes! Ultimate Platinum Cars Ltd is a fully certified automotive dealer in Kenya, operating with officially recognized business credentials. We are registered and compliant with all regulatory requirements.
               </p>
               <Button
                 onClick={() => setShowCertificate(true)}
@@ -35,7 +40,7 @@ const FAQs = () => {
 
           <AccordionItem value="buying-process" className="border border-border rounded-lg px-6">
             <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              How do I buy a car from Justice Ultimate Automobiles?
+              How do I buy a car from Ultimate Platinum Cars Ltd?
             </AccordionTrigger>
             <AccordionContent className="text-foreground/80 pt-4">
               <ol className="list-decimal list-inside space-y-2">
@@ -70,7 +75,7 @@ const FAQs = () => {
               Can I inspect the vehicle before purchasing?
             </AccordionTrigger>
             <AccordionContent className="text-foreground/80 pt-4">
-              Absolutely! We highly recommend physical inspections. You can visit our showroom at Mpesi Lane 11, Westlands, Nairobi to view and test drive vehicles. Schedule an appointment by calling +254 722 827 458 or emailing support@justiceultimateautomobiles.com.
+              Absolutely! We highly recommend physical inspections. You can visit our showroom at Mpesi Lane 11, Westlands, Nairobi to view and test drive vehicles. Schedule an appointment by calling +254 722 827 458 or emailing support@ultimateplatinumcarsltd.com.
             </AccordionContent>
           </AccordionItem>
 
@@ -154,7 +159,7 @@ const FAQs = () => {
               <p className="mb-3">We offer multiple support channels:</p>
               <ul className="list-disc list-inside space-y-1">
                 <li><strong>Phone:</strong> +254 722 827 458</li>
-                <li><strong>Email:</strong> support@justiceultimateautomobiles.com</li>
+                <li><strong>Email:</strong> support@ultimateplatinumcarsltd.com</li>
                 <li><strong>WhatsApp:</strong> Available on request</li>
                 <li><strong>Live Chat:</strong> Available on our website during business hours</li>
                 <li><strong>In-Person:</strong> Visit our office at Mpesi Lane 11, Westlands</li>

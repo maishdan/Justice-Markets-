@@ -213,7 +213,7 @@ const CookieManagement = () => {
 
     // Add logo (you would need to convert image to base64 or load it)
     doc.setFontSize(18);
-    doc.text("Justice Ultimate Automobiles", 14, 20);
+    doc.text("Ultimate Platinum Cars Ltd", 14, 20);
     doc.setFontSize(12);
     doc.text("Cookie Consent Logs Report", 14, 28);
     doc.setFontSize(10);

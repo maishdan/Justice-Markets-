@@ -364,7 +364,7 @@ const AssetFinanceApplication = () => {
                         <FormItem>
                           <FormLabel>Phone Number *</FormLabel>
                           <FormControl>
-                            <Input placeholder="0751 555 544" {...field} />
+                            <Input placeholder="0736 464 646" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -827,7 +827,7 @@ const AssetFinanceApplication = () => {
                           </FormControl>
                           <div className="space-y-1 leading-none">
                             <FormLabel>
-                              I authorize Justice Ultimate Automobiles to verify my information with relevant 
+                              I authorize Ultimate Platinum Cars Ltd to verify my information with relevant
                               financial institutions and credit bureaus for the purpose of this application.
                             </FormLabel>
                             <FormMessage />
@@ -965,21 +965,21 @@ const AssetFinanceApplication = () => {
                 <div className="space-y-2 text-sm">
                   <p className="flex items-center gap-2">
                     <Phone className="h-4 w-4 text-primary" />
-                    <a href="tel:0751555544" className="hover:underline">0751 555 544</a>
+                    <a href="tel:0736464646" className="hover:underline">0736 464 646</a>
                   </p>
                   <div className="space-y-1.5 mt-3">
                     <p className="text-xs font-medium text-muted-foreground">Departments:</p>
                     <p className="flex items-center gap-2">
                       <Mail className="h-4 w-4 text-primary" />
-                      <a href="mailto:info@justiceultimateautomobiles.com" className="hover:underline text-xs">info@justiceultimateautomobiles.com</a>
+                      <a href="mailto:info@ultimateplatinumcarsltd.com" className="hover:underline text-xs">info@ultimateplatinumcarsltd.com</a>
                     </p>
                     <p className="flex items-center gap-2">
                       <Mail className="h-4 w-4 text-blue-500" />
-                      <a href="mailto:support@justiceultimateautomobiles.com" className="hover:underline text-xs">support@justiceultimateautomobiles.com</a>
+                      <a href="mailto:support@ultimateplatinumcarsltd.com" className="hover:underline text-xs">support@ultimateplatinumcarsltd.com</a>
                     </p>
                     <p className="flex items-center gap-2">
                       <Mail className="h-4 w-4 text-green-500" />
-                      <a href="mailto:sales@justiceultimateautomobiles.com" className="hover:underline text-xs">sales@justiceultimateautomobiles.com</a>
+                      <a href="mailto:sales@ultimateplatinumcarsltd.com" className="hover:underline text-xs">sales@ultimateplatinumcarsltd.com</a>
                     </p>
                   </div>
                   <p className="flex items-center gap-2 mt-3">

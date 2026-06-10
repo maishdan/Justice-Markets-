@@ -82,10 +82,10 @@ const Services = () => {
           {sale.badge}
         </div>
         <h1 className="text-5xl font-bold mb-4">
-          <span className="bg-gradient-accent bg-clip-text text-transparent">Car Services & Asset Finance Kenya | Justice Ultimate Automobiles</span>
+          <span className="bg-gradient-accent bg-clip-text text-transparent">Car Services & Asset Finance Kenya | Ultimate Platinum Cars Ltd</span>
         </h1>
         <p className="text-xl text-muted-foreground mb-8">
-          🚘 Up to 90% Asset Financing with Fast 3-Day Approval! From Nairobi to Japan — Justice Ultimate Automobiles 
+          🚘 Up to 90% Asset Financing with Fast 3-Day Approval! From Nairobi to Japan — Ultimate Platinum Cars Ltd
           delivers world-class car services, asset financing, international sourcing, export, import, and global logistics.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
@@ -143,9 +143,9 @@ const Services = () => {
                 Apply for Asset Finance
               </Button>
             </Link>
-            <a href="tel:+254751555544">
+            <a href="tel:+254736464646">
               <Button size="lg" variant="outline">
-                📞 Call: 0751 555 544
+                📞 Call: 0736 464 646
               </Button>
             </a>
           </div>
@@ -216,7 +216,7 @@ const Services = () => {
       <section className="glass-strong rounded-3xl p-12 text-center">
         <h2 className="text-4xl font-bold mb-6">Ready for Global Automotive Excellence?</h2>
         <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-          Join thousands of clients who trust Justice Ultimate Automobiles for reliable, world-class automotive services worldwide.
+          Join thousands of clients who trust Ultimate Platinum Cars Ltd for reliable, world-class automotive services worldwide.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
           <Link to="/auth">

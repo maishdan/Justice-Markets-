@@ -164,8 +164,10 @@ const Header = () => {
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/catalogue", label: "CATALOGUE" },
+    { to: "/trade-in", label: "Trade In" },
+    { to: "/asset-finance", label: "Financing" },
     { to: "/videos", label: "Videos" },
-    { to: "/about", label: "About" },
+    { to: "/blogs", label: "News & Reviews" },
     { to: "/contact", label: "Contact" },
   ];
 
@@ -175,17 +177,17 @@ const Header = () => {
   return (
     <TooltipProvider>
     <>
-    <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-white/10">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
             <div className="relative h-12 w-12">
-              <img src={logo} alt="Justice Ultimate Automobiles" className="h-12 w-12 object-contain" />
+              <img src={logo} alt="Ultimate Platinum Cars Ltd" className="h-12 w-12 object-contain" />
               <ChristmasHat hatImage={christmasHat} />
             </div>
-            <span className="text-xl font-bold bg-gradient-accent bg-clip-text text-transparent hidden sm:block">
-              JUSTICE ULTIMATE AUTOMOBILES
+            <span className="text-sm sm:text-xl font-bold bg-gradient-accent bg-clip-text text-transparent">
+              ULTIMATE PLATINUM CARS LTD
             </span>
           </Link>
 
@@ -195,16 +197,13 @@ const Header = () => {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`relative px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 overflow-hidden group shadow-[0_4px_8px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_12px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 ${
+                className={`relative px-2 py-2 rounded-md text-[11px] font-bold uppercase whitespace-nowrap transition-all duration-300 ${
                   location.pathname === link.to
-                    ? "text-primary bg-primary/10 shadow-[0_0_15px_rgba(var(--primary),0.3)] border border-primary/20"
-                    : "text-foreground/90 hover:bg-white/5 hover:text-primary border border-border/50"
+                    ? "text-primary bg-primary/5"
+                    : "text-foreground/80 hover:text-primary hover:bg-secondary"
                 }`}
               >
-                {location.pathname === link.to && (
-                  <span className="absolute inset-0 animate-[pulse_2s_ease-in-out_infinite] bg-primary/20 rounded-md" />
-                )}
-                <span className="relative z-10">{link.label}</span>
+                {link.label}
               </Link>
             ))}
           </nav>
@@ -214,27 +213,8 @@ const Header = () => {
             {/* Business Hours */}
             <BusinessHours />
             
-            {/* Home Icon - Always visible */}
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  asChild
-                  aria-label="Home"
-                  className="border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
-                >
-                  <Link to="/">
-                    <HomeIcon className="h-5 w-5" />
-                  </Link>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Home</p>
-              </TooltipContent>
-            </Tooltip>
-
             {/* Whitelist Icon - Always visible */}
+            <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -242,7 +222,7 @@ const Header = () => {
                   size="icon"
                   asChild
                   aria-label="Whitelist"
-                  className="relative border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
+                  className="relative hover:bg-secondary"
                 >
                   <Link to="/wishlist">
                     <Heart className="h-5 w-5" />
@@ -269,7 +249,7 @@ const Header = () => {
                       size="icon"
                       asChild
                       aria-label="Notifications"
-                      className="relative border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
+                      className="relative hover:bg-secondary"
                     >
                       <Link to="/customer/notifications">
                         <Bell className="h-5 w-5" />
@@ -292,7 +272,7 @@ const Header = () => {
                       size="icon"
                       asChild
                       aria-label="Messages"
-                      className="relative border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
+                      className="relative hover:bg-secondary"
                     >
                       <Link to="/customer/messages">
                         <Mail className="h-5 w-5" />
@@ -320,7 +300,7 @@ const Header = () => {
                     size="icon"
                     asChild
                     aria-label="Dashboard"
-                    className="border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
+                    className="hover:bg-secondary"
                   >
                     <Link to={dashboardPath}>
                       <LayoutDashboard className="h-5 w-5" />
@@ -342,7 +322,7 @@ const Header = () => {
                     size="icon"
                     onClick={initiateLogout}
                     aria-label="Sign Out"
-                    className="border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
+                    className="hover:bg-secondary"
                   >
                     <LogOut className="h-5 w-5" />
                   </Button>
@@ -353,9 +333,10 @@ const Header = () => {
               </Tooltip>
             ) : (
               <Link to="/auth" className="hidden sm:block">
+                <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" size="sm" className="gap-2 border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]">
+                    <Button variant="ghost" size="sm" className="gap-2 hover:bg-secondary">
                       <User className="h-4 w-4" />
                       Sign In
                     </Button>
@@ -364,6 +345,7 @@ const Header = () => {
                     <p>Sign In</p>
                   </TooltipContent>
                 </Tooltip>
+                </TooltipProvider>
               </Link>
             )}
 
@@ -374,7 +356,7 @@ const Header = () => {
                   size="icon"
                   onClick={toggleDarkMode}
                   aria-label="Toggle dark mode"
-                  className="border border-green-500/50 shadow-[0_0_10px_rgba(34,197,94,0.5)] hover:shadow-[0_0_15px_rgba(34,197,94,0.7)]"
+                  className="hover:bg-secondary"
                 >
                   {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                 </Button>
@@ -383,6 +365,7 @@ const Header = () => {
                 <p>{darkMode ? "Light Mode" : "Dark Mode"}</p>
               </TooltipContent>
             </Tooltip>
+            </TooltipProvider>
 
             <Button
               variant="ghost"
@@ -400,7 +383,7 @@ const Header = () => {
 
       {/* Mobile Drawer Menu */}
       <Drawer open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-        <DrawerContent ref={drawerRef} className="h-[80vh] max-w-[280px] shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
+        <DrawerContent ref={drawerRef} className="h-[80vh] max-w-[280px]">
           <DrawerHeader className="border-b border-border">
             <div className="flex items-center justify-between">
               <DrawerTitle className="text-lg font-semibold">Menu</DrawerTitle>
@@ -418,16 +401,13 @@ const Header = () => {
                 key={link.to}
                 to={link.to}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`relative block px-4 py-3 rounded-md text-sm font-medium transition-all duration-300 overflow-hidden shadow-[0_4px_8px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_12px_rgba(0,0,0,0.25)] hover:-translate-y-0.5 ${
+                className={`block px-4 py-3 rounded-md text-sm font-semibold transition-all duration-300 ${
                   location.pathname === link.to
-                    ? "text-primary bg-primary/10 shadow-[0_0_15px_rgba(var(--primary),0.3)] border border-primary/20"
-                    : "text-foreground/90 hover:bg-accent hover:text-accent-foreground border border-border/50"
+                    ? "text-primary bg-primary/10"
+                    : "text-foreground/90 hover:bg-secondary hover:text-primary"
                 }`}
               >
-                {location.pathname === link.to && (
-                  <span className="absolute inset-0 animate-[pulse_2s_ease-in-out_infinite] bg-primary/20 rounded-md" />
-                )}
-                <span className="relative z-10">{link.label}</span>
+                {link.label}
               </Link>
             ))}
             

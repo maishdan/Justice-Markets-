@@ -160,7 +160,7 @@ const CarDetails = () => {
       
       toast({
         title: "Image Downloaded",
-        description: "Image saved with Justice Ultimate Automobiles watermark",
+        description: "Image saved with Ultimate Platinum Cars Ltd watermark",
       });
     } catch (error) {
       toast({
@@ -299,28 +299,28 @@ const CarDetails = () => {
 
             {/* Contact Buttons */}
             <div className="space-y-3">
-              <a href="tel:+254722827458" className="block">
+              <a href="tel:+254736464646" className="block">
                 <Button className="w-full bg-green-600 hover:bg-green-700" size="lg">
                   <Phone className="mr-2 h-5 w-5" />
-                  +254 722 827 458
+                  +254 736 464 646
                 </Button>
               </a>
               
-              <a href="mailto:support@justiceultimateautomobiles.com" className="block">
+              <a href="mailto:support@ultimateplatinumcarsltd.com" className="block">
                 <Button variant="outline" className="w-full" size="lg">
                   <Mail className="mr-2 h-5 w-5" />
-                  support@justiceultimateautomobiles.com
+                  support@ultimateplatinumcarsltd.com
                 </Button>
               </a>
               
-              <a href={`https://wa.me/254722827458?text=${encodeURIComponent(`Hi, I'm interested in the ${car.year} ${car.make} ${car.model}`)}`} target="_blank" rel="noopener noreferrer" className="block">
+              <a href={`https://wa.me/254736464646?text=${encodeURIComponent(`Hi, I'm interested in the ${car.year} ${car.make} ${car.model}`)}`} target="_blank" rel="noopener noreferrer" className="block">
                 <Button className="w-full bg-green-500 hover:bg-green-600" size="lg">
                   <MessageCircle className="mr-2 h-5 w-5" />
                   WhatsApp
                 </Button>
               </a>
               
-              <a href={`sms:+254722827458?body=${encodeURIComponent(`Hi, I'm interested in the ${car.year} ${car.make} ${car.model}`)}`} className="block">
+              <a href={`sms:+254736464646?body=${encodeURIComponent(`Hi, I'm interested in the ${car.year} ${car.make} ${car.model}`)}`} className="block">
                 <Button variant="outline" className="w-full" size="lg">
                   SMS
                 </Button>

@@ -39,7 +39,7 @@ serve(async (req) => {
       .insert({
         generated_by: admin_id,
         type: "report",
-        title: "Justice Ultimate Automobiles - System Report",
+        title: "Ultimate Platinum Cars Ltd - System Report",
         description: "Comprehensive system behavior and status report",
         version: "v2.0",
         pages: 25,
@@ -150,7 +150,7 @@ async function gatherSystemData(supabase: any) {
       end: now.toISOString()
     },
     systemInfo: {
-      name: "Justice Ultimate Automobiles",
+      name: "Ultimate Platinum Cars Ltd",
       version: "v2.0",
       environment: "Production",
       developer: "Daniwest Tech Sol",
@@ -191,7 +191,7 @@ async function gatherSystemData(supabase: any) {
         : "100"
     },
     company: {
-      name: "Justice Ultimate Automobiles",
+      name: "Ultimate Platinum Cars Ltd",
       website: "www.justiceultimateautomobiles.com",
       phone: "0722827458",
       manager: "Justice Vincent",
@@ -533,7 +533,7 @@ function generateReportHTML(content: string, data: any): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>System Report - Justice Ultimate Automobiles</title>
+  <title>System Report - Ultimate Platinum Cars Ltd</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
@@ -552,7 +552,7 @@ function generateReportHTML(content: string, data: any): string {
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+      background: linear-gradient(135deg, #000000 0%, #ff0000 50%, #990000 100%);
       color: white;
       text-align: center;
       padding: 40px;
@@ -562,7 +562,7 @@ function generateReportHTML(content: string, data: any): string {
     }
     
     .cover-page::before {
-      content: "SYSTEM REPORT";
+      content: "ULTIMATE PLATINUM REPORT";
       position: absolute;
       font-size: 150px;
       font-weight: 700;
@@ -593,7 +593,7 @@ function generateReportHTML(content: string, data: any): string {
     .stat-card .label { font-size: 14px; opacity: 0.8; }
     
     .header {
-      background: #1e40af;
+      background: #ff0000;
       color: white;
       padding: 15px 40px;
       display: flex;
@@ -607,7 +607,7 @@ function generateReportHTML(content: string, data: any): string {
       text-align: center;
       font-size: 12px;
       color: #6b7280;
-      border-top: 3px solid #1e40af;
+      border-top: 3px solid #ff0000;
     }
     
     .content {
@@ -616,7 +616,7 @@ function generateReportHTML(content: string, data: any): string {
       padding: 40px;
     }
     
-    .text-primary { color: #1e40af; }
+    .text-primary { color: #ff0000; }
     .text-4xl { font-size: 2.25rem; }
     .text-3xl { font-size: 1.875rem; }
     .text-2xl { font-size: 1.5rem; }
@@ -634,18 +634,18 @@ function generateReportHTML(content: string, data: any): string {
     .px-4 { padding-left: 1rem; padding-right: 1rem; }
     .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
     .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
-    .border-primary { border-color: #1e40af; }
+    .border-primary { border-color: #ff0000; }
     .rounded { border-radius: 0.25rem; }
     .bg-gray-100 { background-color: #f3f4f6; }
     
     table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
     th, td { border: 1px solid #e5e7eb; padding: 0.75rem; text-align: left; }
-    th { background: #eff6ff; font-weight: 600; }
+    th { background: #fee2e2; font-weight: 600; }
     tr:nth-child(even) { background: #f9fafb; }
     
     ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
     li { margin-bottom: 0.5rem; }
-    hr { border: none; border-top: 2px solid #bfdbfe; margin: 2rem 0; }
+    hr { border: none; border-top: 2px solid #fecaca; margin: 2rem 0; }
     
     @media print {
       .cover-page { page-break-after: always; }
@@ -656,9 +656,9 @@ function generateReportHTML(content: string, data: any): string {
 <body>
   <!-- Cover Page -->
   <div class="cover-page">
-    <img src="https://ccsfhblxkmyqdqqcgitt.supabase.co/storage/v1/object/public/brand-logos/logo.png" alt="Justice Ultimate Automobiles Logo" style="width: 150px; height: auto; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%231e40af%22 width=%22200%22 height=%22200%22 rx=%2220%22/%3E%3Ctext x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-weight=%22bold%22%3EJUA%3C/text%3E%3C/svg%3E'">
+    <img src="https://www.ultimateplatinumcarsltd.com/images/company-logo.png" alt="Ultimate Platinum Cars Ltd Logo" style="width: 150px; height: auto; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23ff0000%22 width=%22200%22 height=%22200%22 rx=%2220%22/%3E%3Ctext x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-weight=%22bold%22%3EUPC%3C/text%3E%3C/svg%3E'">
     <h1>SYSTEM REPORT</h1>
-    <h2>Justice Ultimate Automobiles</h2>
+    <h2>Ultimate Platinum Cars Ltd</h2>
     <h3>Comprehensive System Analysis & Status Report</h3>
     
     <div class="cover-stats">
@@ -690,7 +690,7 @@ function generateReportHTML(content: string, data: any): string {
 
   <!-- Header -->
   <div class="header">
-    <div>Justice Ultimate Automobiles - System Report</div>
+    <div>Ultimate Platinum Cars Ltd - System Report</div>
     <div>v2.0 | ${generatedDate}</div>
   </div>
 
@@ -701,7 +701,7 @@ function generateReportHTML(content: string, data: any): string {
 
   <!-- Footer -->
   <div class="footer">
-    <p><strong>Justice Ultimate Automobiles</strong> | www.justiceultimateautomobiles.com | Phone: 0722827458</p>
+    <p><strong>Ultimate Platinum Cars Ltd</strong> | www.ultimateplatinumcarsltd.com | Phone: 0722827458</p>
     <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0701460110</p>
     <p>© ${new Date().getFullYear()} All Rights Reserved | Generated using AI-Powered Analysis</p>
   </div>

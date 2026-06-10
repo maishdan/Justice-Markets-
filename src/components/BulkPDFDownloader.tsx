@@ -35,12 +35,12 @@ const DURATION_OPTIONS = [
 
 // Company details
 const COMPANY = {
-  name: "Justice Ultimate Automobiles",
+  name: "Ultimate Platinum Cars Ltd",
   tagline: "Premier Car Dealership in Kenya",
-  phone1: "0722 827 458",
-  phone2: "0751555544",
-  email: "info@justiceultimateautomobiles.com",
-  web: "www.justiceultimateautomobiles.com",
+  phone1: "0736 464 646",
+  phone2: "0736464646",
+  email: "info@ultimateplatinumcarsltd.com",
+  web: "www.ultimateplatinumcarsltd.com",
 };
 
 const formatCurrency = (amount: number) => {
@@ -64,7 +64,7 @@ export const BulkPDFDownloader = ({ type, onDownloadStart, onDownloadComplete }:
     pdf.setGState(new (pdf as any).GState({ opacity: 0.06 }));
     pdf.setFontSize(50);
     pdf.setTextColor(30, 64, 175);
-    pdf.text("JUSTICE ULTIMATE", pageWidth / 2, pageHeight / 2 - 20, {
+    pdf.text("ULTIMATE PLATINUM", pageWidth / 2, pageHeight / 2 - 20, {
       align: "center",
       angle: 45,
     });

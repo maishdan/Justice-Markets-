@@ -188,7 +188,7 @@ export const useUserPreferences = (userId: string | undefined) => {
             email: profile.email,
             name: profile.full_name,
             subject: 'Test Email Notification',
-            message: 'This is a test email notification from Justice Ultimate Automobiles. Your email notifications are working correctly!'
+            message: 'This is a test email notification from Ultimate Platinum Cars Ltd. Your email notifications are working correctly!'
           }
         });
         if (error) throw error;
@@ -196,7 +196,7 @@ export const useUserPreferences = (userId: string | undefined) => {
         const { error } = await supabase.functions.invoke('send-sms', {
           body: {
             phone: profile.phone,
-            message: 'Test SMS from Justice Ultimate Automobiles. Your SMS notifications are working correctly!'
+            message: 'Test SMS from Ultimate Platinum Cars Ltd. Your SMS notifications are working correctly!'
           }
         });
         if (error) throw error;
@@ -204,7 +204,7 @@ export const useUserPreferences = (userId: string | undefined) => {
         const { error } = await supabase.functions.invoke('send-whatsapp-message', {
           body: {
             phone: profile.phone,
-            message: 'Test WhatsApp message from Justice Ultimate Automobiles. Your WhatsApp notifications are working correctly!'
+            message: 'Test WhatsApp message from Ultimate Platinum Cars Ltd. Your WhatsApp notifications are working correctly!'
           }
         });
         if (error) throw error;

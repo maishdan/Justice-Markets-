@@ -183,7 +183,7 @@ const AISecurityDashboard = () => {
     doc.text("AI Security Dashboard Report", 14, 20);
     doc.setFontSize(10);
     doc.text(`Generated: ${new Date().toLocaleString()}`, 14, 30);
-    doc.text("Justice Ultimate Automobiles - Enterprise Security", 14, 36);
+    doc.text("Ultimate Platinum Cars Ltd - Enterprise Security", 14, 36);
     
     // Security Events
     doc.setFontSize(14);
@@ -460,7 +460,7 @@ const AISecurityDashboard = () => {
             </div>
             <div>
               <h1 className="text-2xl md:text-3xl font-bold">AI Security Guardian</h1>
-              <p className="text-muted-foreground text-sm">Enterprise-Grade Zero Trust Security • Justice Ultimate Automobiles</p>
+              <p className="text-muted-foreground text-sm">Enterprise-Grade Zero Trust Security • Ultimate Platinum Cars Ltd</p>
               <p className="text-xs text-muted-foreground font-mono mt-1">
                 <Clock className="h-3 w-3 inline mr-1" />
                 {currentTime.toLocaleString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' })}
@@ -739,7 +739,7 @@ const AISecurityDashboard = () => {
             </CardHeader>
             <CardContent>
               <div className="p-4 bg-muted/50 rounded-lg border text-sm space-y-3 font-mono">
-                <p className="text-primary font-semibold">Justice Ultimate Automobiles - Enterprise Security Architecture</p>
+                <p className="text-primary font-semibold">Ultimate Platinum Cars Ltd - Enterprise Security Architecture</p>
                 <div className="border-t pt-3 mt-3">
                   <p className="font-semibold mb-2">🔐 Encryption Standards (NSA Approved):</p>
                   <ul className="space-y-1 text-muted-foreground">

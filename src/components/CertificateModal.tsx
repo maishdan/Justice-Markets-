@@ -131,7 +131,7 @@ const CertificateModal = ({ open, onOpenChange }: CertificateModalProps) => {
                   {activeTab === "certificate" && (
                     <img
                       src={certificateImageFallback}
-                      alt="Justice Ultimate Automobiles - Certificate"
+                      alt="Ultimate Platinum Cars Ltd - Certificate"
                       className="block w-full h-auto rounded-lg shadow-2xl border-4 border-accent/30 mt-6"
                     />
                   )}

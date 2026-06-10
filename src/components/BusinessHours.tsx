@@ -126,7 +126,7 @@ export function BusinessHours() {
           </div>
 
           {openStatus && countdown !== "00:00:00" && (
-            <div className="bg-blue-600 text-white rounded-lg p-3 text-center">
+            <div className="bg-red-600 text-white rounded-lg p-3 text-center">
               <p className="text-xs font-medium mb-1">Closing in</p>
               <p className="text-2xl font-bold font-mono">{countdown}</p>
             </div>
@@ -151,8 +151,8 @@ export function BusinessHours() {
           </div>
 
           <div className="pt-3 border-t border-border">
-            <p className="text-sm font-semibold text-center text-blue-600 dark:text-blue-400">
-              Contact: 0722827458
+            <p className="text-sm font-semibold text-center text-red-600 dark:text-red-400">
+              Contact: 0736 464 646
             </p>
           </div>
         </div>

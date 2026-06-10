@@ -233,111 +233,25 @@ const Auth = () => {
   // Google OAuth login - redirects to dashboard after success
   // Google OAuth login - redirects dynamically based on platform
 const handleGoogleLogin = async () => {
-  try {
-    setLoading(true);
+  toast({
+    title: "Coming Soon",
+    description: "Sign up and Login coming soon. Please contact us directly for assistance.",
+  });
+};
 
-    const isNativeMobile = window.location.hostname === 'localhost' || !window.location.origin.startsWith('http');
-    const redirectUrl = isNativeMobile 
-      ? 'com.justice.ultimateautomobiles://auth' 
-      : `${window.location.origin}/auth`;
-
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: redirectUrl
-      }
-    });
-
-      if (error) {
-        toast({
-          title: "Google Login Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Google Login Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // GitHub OAuth login - redirects to dashboard after success
-  // GitHub OAuth login - redirects to dashboard after success
 const handleGitHubLogin = async () => {
-  try {
-    setLoading(true);
+  toast({
+    title: "Coming Soon",
+    description: "Sign up and Login coming soon. Please contact us directly for assistance.",
+  });
+};
 
-    const isNativeMobile = window.location.hostname === 'localhost' || !window.location.origin.startsWith('http');
-    const redirectUrl = isNativeMobile 
-      ? 'com.justice.ultimateautomobiles://auth' 
-      : `${window.location.origin}/auth`;
-      
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'github',
-        options: {
-          redirectTo: redirectUrl
-        }
-      });
-
-      if (error) {
-        toast({
-          title: "GitHub Login Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "GitHub Login Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Facebook OAuth login - redirects to dashboard after success
-  // Facebook OAuth login - redirects to dashboard after success
 const handleFacebookLogin = async () => {
-  try {
-    setLoading(true);
-
-    const isNativeMobile = window.location.hostname === 'localhost' || !window.location.origin.startsWith('http');
-    const redirectUrl = isNativeMobile 
-      ? 'com.justice.ultimateautomobiles://auth' 
-      : `${window.location.origin}/auth`;
-      
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'facebook',
-        options: {
-          redirectTo: redirectUrl,
-          scopes: 'email'
-        }
-      });
-
-      if (error) {
-        toast({
-          title: "Facebook Login Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Facebook Login Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+  toast({
+    title: "Coming Soon",
+    description: "Sign up and Login coming soon. Please contact us directly for assistance.",
+  });
+};
 
   // Admin emails - these users always get admin role
   const ADMIN_EMAILS = [
@@ -786,386 +700,20 @@ const handleFacebookLogin = async () => {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Get Turnstile CAPTCHA token (only enforce when widget is healthy)
-    const isNativeMobile = window.location.hostname === 'localhost' || !window.location.origin.startsWith('http');
-    const captchaToken = loginTurnstile.getToken();
-
-    // Only enforce Turnstile if we are on the web, NOT on native mobile app
-    if (!isNativeMobile && loginTurnstile.isReady && !captchaToken) {
-      toast({
-        title: "CAPTCHA Required",
-        description: "Please complete the CAPTCHA verification",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    setLoading(true);
-
-    try {
-      // Check profile with optimized query (select only needed fields)
-      const { data: profileData } = await supabase
-        .from("profiles")
-        .select("user_id, email, full_name, is_suspended, account_status, suspended_reason, suspended_at, login_attempts, two_fa_enabled, preferred_2fa, totp_enabled, fingerprint_enabled")
-        .eq("email", email)
-        .maybeSingle();
-
-      // Check if account is suspended or blocked - CANNOT LOGIN
-      if (profileData?.is_suspended || profileData?.account_status === "suspended" || profileData?.account_status === "blocked") {
-        // If account is blocked, always show the modal (requires admin intervention)
-        if (profileData?.account_status === "blocked") {
-          setShowSuspendedModal(true);
-          setSuspensionReason(profileData.suspended_reason || "Account blocked. Contact administrator for assistance.");
-          setLoading(false);
-          return;
-        }
-        
-        // For temporary suspensions, check if suspension has expired
-        if (profileData.suspended_at) {
-          const suspendedAt = new Date(profileData.suspended_at);
-          const suspensionMinutes = getSuspensionDuration();
-          const until = new Date(suspendedAt.getTime() + suspensionMinutes * 60000);
-          
-          // Check if suspension has expired
-          if (new Date() < until) {
-            setSuspendedUntil(until.toISOString());
-            setShowSuspendedModal(true);
-            setSuspensionReason(profileData.suspended_reason || "Account suspended");
-            setLoading(false);
-            return;
-          } else {
-            // Suspension expired, but keep login_attempts count to track if user fails again
-            // DO NOT reset login_attempts here - only reset on successful login
-            await supabase
-              .from("profiles")
-              .update({
-                is_suspended: false,
-                account_status: "active",
-                suspended_reason: null,
-                suspended_at: null,
-                activation_code: null
-                // Keep login_attempts to track if this is post-suspension failure
-              })
-              .eq("user_id", profileData.user_id);
-          }
-        } else {
-          // No suspended_at timestamp, show modal anyway
-          setShowSuspendedModal(true);
-          setSuspensionReason(profileData.suspended_reason || "Account suspended");
-          setLoading(false);
-          return;
-        }
-      }
-
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-        options: captchaToken ? { captchaToken } : undefined,
-      });
-
-      if (error) {
-        // Reset CAPTCHA on error
-        loginTurnstile.reset();
-        
-        // Track failed login attempt
-        if (profileData) {
-          const newAttempts = (profileData.login_attempts || 0) + 1;
-          const now = new Date().toISOString();
-          
-          // Check if this is a post-suspension attempt (was previously suspended)
-          const wasPreviouslySuspended = profileData.account_status === "suspended" || profileData.is_suspended;
-          
-          if (newAttempts >= 3) {
-            // Generate activation code - try RPC first, fallback to random generation
-            let activationCode = '';
-            try {
-              const { data: codeData, error: rpcError } = await supabase.rpc('generate_activation_code');
-              if (rpcError) {
-                console.error('RPC error generating activation code:', rpcError);
-                activationCode = Math.random().toString(36).substring(2, 10).toUpperCase();
-              } else {
-                activationCode = codeData || Math.random().toString(36).substring(2, 10).toUpperCase();
-              }
-            } catch (err) {
-              console.error('Failed to call RPC for activation code:', err);
-              activationCode = Math.random().toString(36).substring(2, 10).toUpperCase();
-            }
-            
-            console.log('Generated activation code on failed login:', activationCode);
-            
-            const updateData: any = {
-              login_attempts: newAttempts,
-              last_login_attempt: now,
-              suspended_at: now,
-            };
-            
-            // If user was previously suspended and failed again, block immediately
-            if (wasPreviouslySuspended) {
-              updateData.is_suspended = true;
-              updateData.account_status = "blocked";
-              updateData.suspended_reason = getEscalationReason(true);
-              updateData.activation_code = activationCode;
-              
-              // Send blocked notification email
-              try {
-                await supabase.functions.invoke('send-suspension-notification', {
-                  body: {
-                    email: profileData.email,
-                    name: profileData.full_name,
-                    reason: updateData.suspended_reason,
-                    isBlocked: true
-                  }
-                });
-              } catch (emailError) {
-                console.error("Failed to send block notification email:", emailError);
-              }
-              
-              toast({
-                title: "Account Blocked",
-                description: "Your account has been blocked. Check your email for details.",
-                variant: "destructive",
-              });
-            } else {
-              // First time hitting 3 attempts: suspend for 1 hour
-              updateData.is_suspended = true;
-              updateData.account_status = "suspended";
-              updateData.suspended_reason = getEscalationReason(false);
-              updateData.activation_code = activationCode;
-              
-              const suspensionMinutes = getSuspensionDuration();
-              const until = new Date(new Date(now).getTime() + suspensionMinutes * 60000);
-              setSuspendedUntil(until.toISOString());
-              
-              // Send suspension notification email
-              try {
-                await supabase.functions.invoke('send-suspension-notification', {
-                  body: {
-                    email: profileData.email,
-                    name: profileData.full_name,
-                    reason: updateData.suspended_reason,
-                    isBlocked: false
-                  }
-                });
-              } catch (emailError) {
-                console.error("Failed to send suspension notification email:", emailError);
-              }
-              
-              toast({
-                title: "Account Suspended",
-                description: `Your account has been suspended for 1 hour. Check your email for details.`,
-                variant: "destructive",
-              });
-            }
-            
-            const { error: updateError, data: updatedProfile } = await supabase
-              .from("profiles")
-              .update(updateData)
-              .eq("user_id", profileData.user_id)
-              .select();
-            
-            if (updateError) {
-              console.error('Failed to update profile with suspension:', updateError);
-            } else {
-              console.log('Profile updated with activation code:', updatedProfile);
-            }
-            
-            await logLoginAttempt(
-              email,
-              false,
-              userIpRef.current || undefined
-            );
-            
-            setSuspensionReason(updateData.suspended_reason);
-            setShowSuspendedModal(true);
-          } else {
-            // Update attempts but don't suspend yet
-            await supabase
-              .from("profiles")
-              .update({
-                login_attempts: newAttempts,
-                last_login_attempt: now
-              })
-              .eq("user_id", profileData.user_id);
-            
-            toast({
-              title: "Login Failed",
-              description: `Invalid credentials. ${3 - newAttempts} attempts remaining before suspension.`,
-              variant: "destructive",
-            });
-          }
-        } else {
-          // Log failed attempt
-          await logLoginAttempt(email, false, userIpRef.current || undefined);
-          
-          // Check if error is CAPTCHA related
-          const isCaptchaError = error.message.toLowerCase().includes('captcha') || 
-                                 error.message.toLowerCase().includes('turnstile');
-          
-          toast({
-            title: isCaptchaError ? "CAPTCHA Verification Failed" : "Login Failed",
-            description: isCaptchaError 
-              ? "CAPTCHA verification failed. Please try again." 
-              : error.message,
-            variant: "destructive",
-          });
-        }
-        setLoading(false);
-        return;
-      }
-
-      if (data.user) {
-        const currentUserId = data.user.id;
-        
-        // Use cached profile data from earlier check
-        const cachedProfile = profileData || await (async () => {
-          const { data: profData } = await supabase
-            .from("profiles")
-            .select("two_fa_enabled, preferred_2fa, totp_enabled, fingerprint_enabled, full_name")
-            .eq("user_id", currentUserId)
-            .maybeSingle();
-          return profData;
-        })();
-
-        // ALWAYS require 2FA for ALL users - email OTP is the mandatory default
-        // Additional methods available only if user has configured them
-        const has2FAConfigured = cachedProfile?.two_fa_enabled;
-        const hasTotp = cachedProfile?.totp_enabled || false;
-        const hasFingerprint = cachedProfile?.fingerprint_enabled || false;
-        
-        setAvailable2FAMethods({
-          email: true, // Email OTP always available and mandatory
-          totp: hasTotp,
-          fingerprint: hasFingerprint,
-          whatsapp: true, // WhatsApp OTP available as alternative
-        });
-        
-        // Always default to email_otp - user can switch if they have other methods
-        setPreferred2FAMethod("email_otp");
-        
-        setPendingUserId(currentUserId);
-        setPendingUserEmail(email);
-        
-        // The TwoFactorDialog will auto-send email OTP when it opens
-        setShow2FADialog(true);
-        setLoading(false);
-        return;
-      }
-    } catch (error: any) {
-      // Reset CAPTCHA on error
-      loginTurnstile.reset();
-      
-      toast({
-        title: "Login Failed",
-        description: error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Coming Soon",
+      description: "Sign up and Login coming soon. Please contact us directly for assistance.",
+      variant: "default",
+    });
   };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const isNativeMobile = window.location.hostname === 'localhost' || !window.location.origin.startsWith('http');
-    
-    // Get Turnstile CAPTCHA token (only enforce when widget is healthy)
-    const captchaToken = signupTurnstile.getToken();
-
-    // Only enforce Turnstile if we are on the web, NOT on native mobile app
-    if (!isNativeMobile && signupTurnstile.isReady && !captchaToken) {
-      toast({
-        title: "CAPTCHA Required",
-        description: "Please complete the CAPTCHA verification",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (!termsAccepted) {
-      toast({
-        title: "Terms Required",
-        description: "You must agree to the Terms and Conditions to register",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    if (regPassword !== regConfirmPassword) {
-      toast({
-        title: "Password Mismatch",
-        description: "Passwords do not match",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (passwordStrength === "weak") {
-      toast({
-        title: "Weak Password",
-        description: "Password must be at least 8 characters with uppercase, lowercase, numbers, and special characters",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setLoading(true);
-
-    try {
-      const isNativeMobile = window.location.hostname === 'localhost' || !window.location.origin.startsWith('http');
-      const redirectUrl = isNativeMobile 
-        ? 'com.justice.ultimateautomobiles://auth' 
-        : `${window.location.origin}/auth`;
-      
-      // Format full phone number with country code
-      const fullPhone = `${countryCode}${regPhone}`;
-      
-      const { data, error } = await supabase.auth.signUp({
-        email: regEmail,
-        password: regPassword,
-        options: {
-          emailRedirectTo: redirectUrl,
-          ...(captchaToken ? { captchaToken } : {}),
-          data: {
-            full_name: regFullName,
-            phone: fullPhone,
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.user) {
-        // Update profile with additional details including country code
-        await supabase.from("profiles").update({
-          gender: gender[0],
-          county_city: countyCity,
-          exact_location: exactLocation,
-          preferred_contact: preferredContact,
-          country_code: countryCode,
-        }).eq("user_id", data.user.id);
-
-        setShowSuccessDialog(true);
-      }
-    } catch (error: any) {
-      // Reset CAPTCHA on error
-      signupTurnstile.reset();
-      
-      // Check if error is CAPTCHA related
-      const isCaptchaError = error.message.toLowerCase().includes('captcha') || 
-                             error.message.toLowerCase().includes('turnstile');
-      
-      toast({
-        title: isCaptchaError ? "CAPTCHA Verification Failed" : "Registration Failed",
-        description: isCaptchaError 
-          ? "CAPTCHA verification failed. Please try again." 
-          : error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Coming Soon",
+      description: "Sign up and Login coming soon. Please contact us directly for assistance.",
+      variant: "default",
+    });
   };
 
   // Snowfall is now handled by the SeasonalEffects component
@@ -1240,12 +788,12 @@ const handleFacebookLogin = async () => {
         >
           {/* Sign In Form */}
           <div className="auth-form-container sign-in-container absolute top-0 left-0 w-full md:w-1/2 h-full flex items-center justify-center z-20 transition-all duration-700 overflow-y-auto md:overflow-hidden">
-            <form onSubmit={handleLogin} className="auth-form-glass rounded-2xl p-6 md:p-12 flex flex-col items-center justify-center text-center space-y-4 md:space-y-6 w-full max-w-md my-4 md:my-0 shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover:shadow-[0_25px_70px_rgba(0,0,0,0.5)] transition-all duration-300 transform hover:scale-[1.02]">
-              <h1 className="text-4xl font-bold mb-6 text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] animate-fade-in">Login</h1>
+            <form onSubmit={handleLogin} className="bg-white dark:bg-zinc-900 rounded-none p-6 md:p-12 flex flex-col items-center justify-center text-center space-y-4 md:space-y-6 w-full max-w-md my-4 md:my-0 shadow-2xl border border-border">
+              <h1 className="text-4xl font-bold mb-6 text-foreground">Sign In</h1>
               <Input 
                 type="email" 
-                placeholder="Email" 
-                className="h-12 px-4 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200"
+                placeholder="Email Address"
+                className="h-12 px-4 bg-zinc-50 dark:bg-zinc-800 border border-border focus:ring-red-500"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -1254,7 +802,7 @@ const handleFacebookLogin = async () => {
                 <Input 
                   type={showLoginPassword ? "text" : "password"} 
                   placeholder="Password" 
-                  className="h-12 px-4 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200 pr-10"
+                  className="h-12 px-4 bg-zinc-50 dark:bg-zinc-800 border border-border focus:ring-red-500 pr-10"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -1262,116 +810,43 @@ const handleFacebookLogin = async () => {
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword(!showLoginPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/70 hover:text-foreground transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   aria-label={showLoginPassword ? "Hide password" : "Show password"}
                 >
                   {showLoginPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
-              
-              {/* Cloudflare Turnstile CAPTCHA */}
-              <div ref={loginTurnstile.containerRef} className="w-full flex justify-center" />
-              
-              <Link to="/reset-password" className="text-sm text-white hover:text-accent transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]">
+
+              <Link to="/reset-password" id="forgot-password-link" className="text-sm text-muted-foreground hover:text-red-600 transition-colors">
                 Forgot Password?
               </Link>
               <Button 
                 type="submit" 
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-3 bg-gradient-to-b from-[hsl(var(--primary))] to-[hsl(var(--primary)/0.7)] text-primary-foreground font-bold text-lg py-6 rounded-full border-4 border-muted shadow-[0_4px_6px_rgba(0,0,0,0.3),inset_0_2px_5px_rgba(255,255,255,0.6),inset_0_-3px_5px_rgba(0,0,0,0.2)] hover:shadow-[0_8px_12px_rgba(0,0,0,0.4),inset_0_2px_5px_rgba(255,255,255,0.8),inset_0_-3px_5px_rgba(0,0,0,0.2)] hover:-translate-y-1 active:translate-y-0.5 transition-all duration-200"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-lg py-6 rounded-none shadow-lg transition-all duration-200"
               >
-                <span className={`flex items-center justify-center w-10 h-10 rounded-full bg-background text-primary border-4 border-muted-foreground/30 shadow-[0_2px_4px_rgba(0,0,0,0.3),inset_0_2px_5px_rgba(255,255,255,0.8),inset_0_-2px_5px_rgba(0,0,0,0.2)] ${loading ? 'animate-padlock-open' : ''}`}>
-                  <Lock className="w-5 h-5" />
-                </span>
-                {loading ? "Logging in..." : "Sign In"}
+                Access Portal
               </Button>
-              
-              <div className="relative w-full my-4">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-white/30" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-transparent px-2 text-white/80">Or continue with</span>
-                </div>
-              </div>
-
-              <TooltipProvider>
-                <div className="flex justify-center gap-4">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        onClick={handleGoogleLogin}
-                        disabled={loading}
-                        variant="outline"
-                        size="icon"
-                        className="w-14 h-14 rounded-full border-2 border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] transform hover:scale-110 hover:-translate-y-1"
-                      >
-                        <img src={googleIcon} alt="Google" className="h-7 w-7" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="bg-background border border-border shadow-lg">
-                      <p className="font-semibold">Google</p>
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        onClick={handleGitHubLogin}
-                        disabled={loading}
-                        variant="outline"
-                        size="icon"
-                        className="w-14 h-14 rounded-full border-2 border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] transform hover:scale-110 hover:-translate-y-1"
-                      >
-                        <img src={githubIcon} alt="GitHub" className="h-7 w-7 invert" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="bg-background border border-border shadow-lg">
-                      <p className="font-semibold">GitHub</p>
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        onClick={handleFacebookLogin}
-                        disabled={loading}
-                        variant="outline"
-                        size="icon"
-                        className="w-14 h-14 rounded-full border-2 border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] transform hover:scale-110 hover:-translate-y-1"
-                      >
-                        <img src={facebookIcon} alt="Facebook" className="h-7 w-7" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="bg-background border border-border shadow-lg">
-                      <p className="font-semibold">Facebook</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-              </TooltipProvider>
             </form>
           </div>
 
           {/* Sign Up Form */}
-          <div className="auth-form-container sign-up-container absolute top-0 left-0 w-full md:w-1/2 h-full z-10 md:opacity-0 transition-all duration-700 overflow-y-auto bg-gradient-to-br from-background/98 via-card/98 to-background/98">
-            <form onSubmit={handleRegister} className="auth-form-glass p-4 md:p-6 flex flex-col text-center space-y-2 md:space-y-3 w-full max-w-md mt-4 mb-4 mx-auto shadow-[0_20px_60px_rgba(0,0,0,0.4)] hover:shadow-[0_25px_70px_rgba(0,0,0,0.5)] transition-all duration-300 transform hover:scale-[1.02]">
-              <h1 className="text-2xl font-bold mb-2 text-foreground drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] animate-fade-in">Registration</h1>
+          <div className="auth-form-container sign-up-container absolute top-0 left-0 w-full md:w-1/2 h-full z-10 md:opacity-0 transition-all duration-700 overflow-y-auto bg-white dark:bg-zinc-900">
+            <form onSubmit={handleRegister} className="p-4 md:p-12 flex flex-col text-center space-y-2 md:space-y-4 w-full max-w-md mt-4 mb-4 mx-auto border border-border shadow-2xl">
+              <h1 className="text-3xl font-bold mb-4 text-foreground tracking-tight">Create Account</h1>
               
               <Input 
                 type="text" 
                 placeholder="Full Name" 
-                className="h-12 px-4 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200"
+                className="h-12 bg-zinc-50 dark:bg-zinc-800 border-border"
                 value={regFullName}
                 onChange={(e) => setRegFullName(e.target.value)}
                 required
               />
               <Input 
                 type="email" 
-                placeholder="Email" 
-                className="h-12 px-4 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200"
+                placeholder="Email Address"
+                className="h-12 bg-zinc-50 dark:bg-zinc-800 border-border"
                 value={regEmail}
                 onChange={(e) => setRegEmail(e.target.value)}
                 required
@@ -1385,12 +860,12 @@ const handleFacebookLogin = async () => {
                 required
               />
               
-              <div className="w-full space-y-2">
+              <div className="w-full space-y-1">
                 <div className="relative">
                   <Input 
                     type={showRegPassword ? "text" : "password"} 
-                    placeholder="Password" 
-                    className="h-12 px-4 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200 pr-10"
+                    placeholder="Create Password"
+                    className="h-12 bg-zinc-50 dark:bg-zinc-800 border-border pr-10"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     required
@@ -1398,206 +873,53 @@ const handleFacebookLogin = async () => {
                   <button
                     type="button"
                     onClick={() => setShowRegPassword(!showRegPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/70 hover:text-foreground transition-colors"
-                    aria-label={showRegPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {showRegPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
                 </div>
-                {regPassword && (
-                  <p className={`text-xs ${
-                    passwordStrength === "strong" ? 'text-green-400' : 
-                    passwordStrength === "medium" ? 'text-yellow-400' : 
-                    'text-red-400'
-                  }`}>
-                    Password strength: {passwordStrength}
-                  </p>
-                )}
               </div>
 
               <div className="relative w-full">
                 <Input 
                   type={showRegConfirmPassword ? "text" : "password"} 
                   placeholder="Confirm Password" 
-                  className="h-12 px-4 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200 pr-10"
+                  className="h-12 bg-zinc-50 dark:bg-zinc-800 border-border pr-10"
                   value={regConfirmPassword}
                   onChange={(e) => setRegConfirmPassword(e.target.value)}
                   required
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowRegConfirmPassword(!showRegConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/70 hover:text-foreground transition-colors"
-                  aria-label={showRegConfirmPassword ? "Hide password" : "Show password"}
-                >
-                  {showRegConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
               </div>
 
-              <div className="w-full text-left space-y-2">
-                <Label className="text-sm text-foreground font-medium">Gender (Optional)</Label>
-                <div className="flex flex-wrap gap-4">
-                  {["female", "male", "rather_not_say", "other"].map((g) => (
-                    <div key={g} className="flex items-center space-x-2">
-                      <Checkbox
-                        id={g}
-                        checked={gender.includes(g)}
-                        onCheckedChange={(checked) => {
-                          if (checked) {
-                            setGender([g]);
-                          } else {
-                            setGender([]);
-                          }
-                        }}
-                      />
-                      <label htmlFor={g} className="text-sm capitalize text-foreground cursor-pointer">
-                        {g.replace("_", " ")}
-                      </label>
-                    </div>
-                  ))}
-                </div>
+              <div className="w-full text-left space-y-1 mt-2">
+                <Label className="text-xs text-muted-foreground uppercase font-bold">Location (County)</Label>
+                <Combobox
+                  options={kenyaLocations.counties.map((county: any) => county.name)}
+                  value={countyCity}
+                  onValueChange={setCountyCity}
+                  placeholder="Select County"
+                />
               </div>
 
-              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="w-full">
-                  <Label className="text-sm mb-2 text-foreground font-medium block text-left">County</Label>
-                  <Combobox
-                    options={kenyaLocations.counties.map((county: any) => county.name)}
-                    value={countyCity}
-                    onValueChange={setCountyCity}
-                    placeholder="Search county..."
-                    searchPlaceholder="Search counties..."
-                    emptyMessage="No county found."
-                  />
-                </div>
-                
-                <div className="w-full">
-                  <Label className="text-sm mb-2 text-foreground font-medium block text-left">Town / Location</Label>
-                  <Combobox
-                    options={availableTowns}
-                    value={exactLocation}
-                    onValueChange={setExactLocation}
-                    placeholder={countyCity ? "Search town..." : "First select county"}
-                    searchPlaceholder="Search towns..."
-                    emptyMessage="No town found."
-                  />
-                </div>
-              </div>
-
-              <div className="w-full text-left space-y-2">
-                <Label className="text-sm text-foreground font-medium">Preferred Contact Method</Label>
-                <RadioGroup value={preferredContact} onValueChange={setPreferredContact}>
-                  <div className="flex gap-4">
-                    {["email", "phone", "whatsapp"].map((method) => (
-                      <div key={method} className="flex items-center space-x-2">
-                        <RadioGroupItem value={method} id={method} />
-                        <Label htmlFor={method} className="capitalize text-foreground cursor-pointer">{method}</Label>
-                      </div>
-                    ))}
-                  </div>
-                </RadioGroup>
-              </div>
-
-              <div className="w-full flex items-start space-x-2">
+              <div className="w-full flex items-start space-x-2 pt-2">
                 <Checkbox
                   id="terms"
                   checked={termsAccepted}
                   onCheckedChange={(checked) => setTermsAccepted(checked === true)}
                   required
                 />
-                <Label htmlFor="terms" className="text-sm text-foreground cursor-pointer leading-relaxed">
-                  I agree to the{" "}
-                  <a 
-                    href="https://www.justiceultimateautomobiles.com/terms" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline font-medium"
-                  >
-                    Terms and Conditions
-                  </a>
+                <Label htmlFor="terms" className="text-[10px] text-muted-foreground cursor-pointer leading-tight text-left">
+                  By registering, I agree to the <a href="/terms" className="text-red-600 font-bold hover:underline">Terms of Use</a> and <a href="/privacy" className="text-red-600 font-bold hover:underline">Privacy Policy</a>.
                 </Label>
               </div>
-              
-              {/* Cloudflare Turnstile CAPTCHA */}
-              <div ref={signupTurnstile.containerRef} className="w-full flex justify-center" />
 
               <Button 
                 type="submit" 
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-3 bg-gradient-to-b from-[hsl(var(--primary))] to-[hsl(var(--primary)/0.7)] text-primary-foreground font-bold text-lg py-6 rounded-full border-4 border-muted shadow-[0_4px_6px_rgba(0,0,0,0.3),inset_0_2px_5px_rgba(255,255,255,0.6),inset_0_-3px_5px_rgba(0,0,0,0.2)] hover:shadow-[0_8px_12px_rgba(0,0,0,0.4),inset_0_2px_5px_rgba(255,255,255,0.8),inset_0_-3px_5px_rgba(0,0,0,0.2)] hover:-translate-y-1 active:translate-y-0.5 transition-all duration-200"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-lg py-6 rounded-none shadow-lg mt-4 transition-all duration-200"
               >
-                <span className={`flex items-center justify-center w-10 h-10 rounded-full bg-background text-primary border-4 border-muted-foreground/30 shadow-[0_2px_4px_rgba(0,0,0,0.3),inset_0_2px_5px_rgba(255,255,255,0.8),inset_0_-2px_5px_rgba(0,0,0,0.2)] ${loading ? 'animate-register-pulse' : ''}`}>
-                  <UserPlus className="w-5 h-5" />
-                </span>
-                {loading ? "Registering..." : "Register"}
+                Complete Registration
               </Button>
-              
-              <div className="relative w-full my-4">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-border/50" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
-                </div>
-              </div>
-
-              <TooltipProvider>
-                <div className="flex justify-center gap-4">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        onClick={handleGoogleLogin}
-                        disabled={loading}
-                        variant="outline"
-                        size="icon"
-                        className="w-14 h-14 rounded-full border-2 border-border/50 hover:border-primary/50 hover:bg-accent transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] transform hover:scale-110 hover:-translate-y-1"
-                      >
-                        <img src={googleIcon} alt="Google" className="h-7 w-7" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="bg-background border border-border shadow-lg">
-                      <p className="font-semibold">Google</p>
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        onClick={handleGitHubLogin}
-                        disabled={loading}
-                        variant="outline"
-                        size="icon"
-                        className="w-14 h-14 rounded-full border-2 border-border/50 hover:border-primary/50 hover:bg-accent transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] transform hover:scale-110 hover:-translate-y-1"
-                      >
-                        <img src={githubIcon} alt="GitHub" className="h-7 w-7 dark:invert" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="bg-background border border-border shadow-lg">
-                      <p className="font-semibold">GitHub</p>
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        onClick={handleFacebookLogin}
-                        disabled={loading}
-                        variant="outline"
-                        size="icon"
-                        className="w-14 h-14 rounded-full border-2 border-border/50 hover:border-primary/50 hover:bg-accent transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] transform hover:scale-110 hover:-translate-y-1"
-                      >
-                        <img src={facebookIcon} alt="Facebook" className="h-7 w-7" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="bg-background border border-border shadow-lg">
-                      <p className="font-semibold">Facebook</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-              </TooltipProvider>
             </form>
           </div>
 
@@ -1610,17 +932,17 @@ const handleFacebookLogin = async () => {
                 style={{ backgroundImage: `url(${carLotOverlay})` }}
               >
                 <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/50 to-primary/70 backdrop-blur-[2px]" />
-                <div className="relative z-10 transform hover:scale-105 transition-all duration-300">
-                  <h1 className="text-5xl font-bold text-white mb-6 animate-fade-in" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)' }}>
-                    Welcome Back to Justice System
+                <div className="relative z-10">
+                  <h1 className="text-4xl font-bold text-white mb-6">
+                    Enterprise Access Portal
                   </h1>
-                  <p className="text-xl text-white mb-8" style={{ textShadow: '1px 1px 4px rgba(0,0,0,0.8)' }}>
-                    Already have an account?
+                  <p className="text-lg text-white mb-8">
+                    Securely access your client dashboard and manage your automotive portfolio.
                   </p>
                   <Button
                     variant="outline"
                     size="lg"
-                    className="bg-white text-primary border-2 border-white hover:bg-white/90 hover:scale-110 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.7)] font-semibold px-8 py-6 text-lg transform hover:-translate-y-1"
+                    className="bg-white text-primary border-white hover:bg-zinc-100 font-bold px-10 py-6 text-lg"
                     onClick={() => setIsSignUp(false)}
                     type="button"
                   >
@@ -1634,22 +956,22 @@ const handleFacebookLogin = async () => {
                 className="overlay-panel overlay-right absolute right-0 flex items-center justify-center flex-col px-12 text-center top-0 h-full w-1/2 transform transition-transform duration-700 bg-cover bg-center"
                 style={{ backgroundImage: `url(${carLotOverlay})` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/50 to-primary/70 backdrop-blur-[2px]" />
-                <div className="relative z-10 transform hover:scale-105 transition-all duration-300">
-                  <h1 className="text-5xl font-bold text-white mb-6 animate-fade-in" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)' }}>
-                    Hello, Welcome to Justice Ultimate System
+                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+                <div className="relative z-10">
+                  <h1 className="text-4xl font-bold text-white mb-6">
+                    Client Registration Portal
                   </h1>
-                  <p className="text-xl text-white mb-8" style={{ textShadow: '1px 1px 4px rgba(0,0,0,0.8)' }}>
-                    Don't have an account?
+                  <p className="text-lg text-white mb-8">
+                    Join our exclusive network and unlock premium automotive acquisition tools.
                   </p>
                   <Button
                     variant="outline"
                     size="lg"
-                    className="bg-white text-primary border-2 border-white hover:bg-white/90 hover:scale-110 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.7)] font-semibold px-8 py-6 text-lg transform hover:-translate-y-1"
+                    className="bg-red-600 text-white border-red-600 hover:bg-red-700 font-bold px-10 py-6 text-lg"
                     onClick={() => setIsSignUp(true)}
                     type="button"
                   >
-                    Sign Up
+                    Register Account
                   </Button>
                 </div>
               </div>
@@ -1719,7 +1041,7 @@ const handleFacebookLogin = async () => {
           <DialogHeader>
             <DialogTitle className="text-2xl">Registration Successful!</DialogTitle>
             <DialogDescription className="space-y-4 pt-4">
-              <p>Thank you for registering with Justice Ultimate Automobiles!</p>
+              <p>Thank you for registering with Ultimate Platinum Cars Ltd!</p>
               <p className="text-sm text-muted-foreground">
                 A verification email has been sent to {regEmail}. Please verify your email before logging in.
               </p>

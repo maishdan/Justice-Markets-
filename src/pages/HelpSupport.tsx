@@ -28,7 +28,7 @@ const HelpSupport = () => {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-2">Call us directly</p>
-              <a href="tel:+254722827458" className="font-semibold text-primary hover:underline">
+              <a href="tel:+254736464646" className="font-semibold text-primary hover:underline">
                 +254 722 827 458
               </a>
               <p className="text-xs text-muted-foreground mt-2">Mon-Sat: 8AM-6PM</p>
@@ -42,8 +42,8 @@ const HelpSupport = () => {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-2">Send us an email</p>
-              <a href="mailto:support@justiceultimateautomobiles.com" className="font-semibold text-primary hover:underline break-all">
-                support@justiceultimateautomobiles.com
+              <a href="mailto:support@ultimateplatinumcarsltd.com" className="font-semibold text-primary hover:underline break-all">
+                support@ultimateplatinumcarsltd.com
               </a>
               <p className="text-xs text-muted-foreground mt-2">24-48 hour response</p>
             </CardContent>
@@ -56,7 +56,7 @@ const HelpSupport = () => {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-2">Quick messaging</p>
-              <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+              <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
                 Chat on WhatsApp
               </a>
               <p className="text-xs text-muted-foreground mt-2">Fast replies</p>
@@ -89,7 +89,7 @@ const HelpSupport = () => {
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-foreground/80">
-              Justice Ultimate Automobiles is a fully certified automotive dealer operating with officially recognized business credentials. We are registered, compliant, and committed to transparency.
+              Ultimate Platinum Cars Ltd is a fully certified automotive dealer operating with officially recognized business credentials. We are registered, compliant, and committed to transparency.
             </p>
             <div className="bg-background/50 p-6 rounded-lg border border-border">
               <h3 className="font-semibold text-lg mb-3">Our Official Company Certificate</h3>
@@ -209,11 +209,11 @@ const HelpSupport = () => {
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-background/50 p-4 rounded-lg border border-border">
                 <h4 className="font-semibold mb-2">Emergency Line</h4>
-                <a href="tel:+254722827458" className="text-primary hover:underline">+254 722 827 458</a>
+                <a href="tel:+254736464646" className="text-primary hover:underline">+254 722 827 458</a>
               </div>
               <div className="bg-background/50 p-4 rounded-lg border border-border">
                 <h4 className="font-semibold mb-2">Email Support</h4>
-                <a href="mailto:support@justiceultimateautomobiles.com" className="text-primary hover:underline break-all">support@justiceultimateautomobiles.com</a>
+                <a href="mailto:support@ultimateplatinumcarsltd.com" className="text-primary hover:underline break-all">support@ultimateplatinumcarsltd.com</a>
               </div>
             </div>
             <p className="text-sm text-muted-foreground mt-4">

@@ -560,7 +560,7 @@ Use this template for each holiday page:
   "@type": "AutoDealer",
   "name": "Justice Ultimate Automobiles",
   "url": "https://www.justiceultimateautomobiles.com",
-  "logo": "https://www.justiceultimateautomobiles.com/logo.png",
+  "logo": "https://www.ultimateplatinumcarsltd.com/favicon.png",
   "telephone": "+254722827458",
   "address": {
     "@type": "PostalAddress",

@@ -17,17 +17,17 @@ const TermsOfUse = () => {
           <section>
             <h2 className="text-2xl font-bold mb-4 text-foreground">1. Introduction</h2>
             <p className="leading-relaxed mb-3">
-              Welcome to Justice Ultimate Automobiles, a certified automotive dealership operating in Kenya. By accessing and using our platform (website, services, and applications), you accept and agree to be bound by the terms and provisions of this agreement.
+              Welcome to Ultimate Platinum Cars Ltd, a certified automotive dealership operating in Kenya. By accessing and using our platform (website, services, and applications), you accept and agree to be bound by the terms and provisions of this agreement.
             </p>
             <p className="leading-relaxed">
-              If you do not agree to these terms, please discontinue use of our services immediately. These Terms of Use constitute a legally binding agreement between you and Justice Ultimate Automobiles.
+              If you do not agree to these terms, please discontinue use of our services immediately. These Terms of Use constitute a legally binding agreement between you and Ultimate Platinum Cars Ltd.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4 text-foreground">2. Company Certification & Regulatory Compliance</h2>
             <p className="leading-relaxed mb-3">
-              <strong>Justice Ultimate Automobiles is a certified automotive dealer in Kenya</strong>, operating with officially recognized business credentials. We are fully registered and compliant with all regulatory requirements including:
+              <strong>Ultimate Platinum Cars Ltd is a certified automotive dealer in Kenya</strong>, operating with officially recognized business credentials. We are fully registered and compliant with all regulatory requirements including:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4 mb-4">
               <li>Business Registration Certificate</li>
@@ -60,7 +60,7 @@ const TermsOfUse = () => {
           <section>
             <h2 className="text-2xl font-bold mb-4 text-foreground">3. Service Description</h2>
             <p className="leading-relaxed mb-3">
-              Justice Ultimate Automobiles provides the following services:
+              Ultimate Platinum Cars Ltd provides the following services:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>New and pre-owned vehicle sales</li>
@@ -138,14 +138,14 @@ const TermsOfUse = () => {
           <section>
             <h2 className="text-2xl font-bold mb-4 text-foreground">7. Intellectual Property</h2>
             <p className="leading-relaxed">
-              All content on this platform, including but not limited to text, graphics, logos, images, videos, software, design elements, and trademarks, is the exclusive property of Justice Ultimate Automobiles and is protected by Kenyan and international intellectual property laws. Unauthorized use, reproduction, distribution, or modification is strictly prohibited and may result in legal action.
+              All content on this platform, including but not limited to text, graphics, logos, images, videos, software, design elements, and trademarks, is the exclusive property of Ultimate Platinum Cars Ltd and is protected by Kenyan and international intellectual property laws. Unauthorized use, reproduction, distribution, or modification is strictly prohibited and may result in legal action.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4 text-foreground">8. Limitation of Liability</h2>
             <p className="leading-relaxed mb-3">
-              To the fullest extent permitted by law, Justice Ultimate Automobiles shall not be liable for:
+              To the fullest extent permitted by law, Ultimate Platinum Cars Ltd shall not be liable for:
             </p>
             <ul className="list-disc list-inside space-y-2 ml-4">
               <li>Indirect, incidental, special, consequential, or punitive damages</li>
@@ -194,10 +194,10 @@ const TermsOfUse = () => {
               For questions, concerns, or clarifications regarding these Terms of Use, please contact us:
             </p>
             <div className="bg-background/50 p-4 rounded-lg border border-border">
-              <p className="font-semibold mb-2">Justice Ultimate Automobiles</p>
+              <p className="font-semibold mb-2">Ultimate Platinum Cars Ltd</p>
               <p><strong>CEO:</strong> Justice Vincent</p>
-              <p><strong>Email:</strong> <a href="mailto:support@justiceultimateautomobiles.com" className="text-primary hover:underline">support@justiceultimateautomobiles.com</a></p>
-              <p><strong>Phone:</strong> <a href="tel:+254722827458" className="text-primary hover:underline">+254 722 827 458</a></p>
+              <p><strong>Email:</strong> <a href="mailto:support@ultimateplatinumcarsltd.com" className="text-primary hover:underline">support@ultimateplatinumcarsltd.com</a></p>
+              <p><strong>Phone:</strong> <a href="tel:+254736464646" className="text-primary hover:underline">+254 722 827 458</a></p>
               <p><strong>Address:</strong> Mpesi Lane 11, Westlands, Nairobi, Kenya</p>
               <p className="mt-3">
                 <Button
@@ -214,7 +214,7 @@ const TermsOfUse = () => {
           <div className="mt-8 pt-8 border-t border-border">
             <p className="text-sm text-muted-foreground">
               Last Updated: January 2025<br />
-              © 2025 Justice Ultimate Automobiles. All rights reserved.
+              © 2025 Ultimate Platinum Cars Ltd. All rights reserved.
             </p>
           </div>
         </div>
