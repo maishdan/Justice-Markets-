@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!-- Ultimate Platinum Cars Ltd System - FULL ENTERPRISE README -->
 
 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 1100px; margin: auto; padding: 30px; background: rgba(0,0,0,0.85); border-radius: 20px; backdrop-filter: blur(25px); color: #ffffff; line-height: 1.8;">
@@ -298,3 +299,7 @@ Unauthorized use or distribution is strictly prohibited.
 </p>
 
 </div>
+=======
+# Ultimate-Platinum-Cars-Ltd
+Top Car Seller in East Africa
+>>>>>>> cd94093267d0623529da67137652fddbb993fc3c
