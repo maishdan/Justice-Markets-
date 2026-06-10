@@ -278,7 +278,7 @@ npm run dev
 <h2 style="color:#ffa500;">📞 CONTACT</h2>
 
 <p>
-📞 0722827458<br>
+📞 0736464646<br>
 📞 0701460110<br>
  support@ultimateplatinumcarsltd.com
 </p>
@@ -302,4 +302,4 @@ Unauthorized use or distribution is strictly prohibited.
 =======
 # Ultimate-Platinum-Cars-Ltd
 Top Car Seller in East Africa
->>>>>>> cd94093267d0623529da67137652fddbb993fc3c
+
