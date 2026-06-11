@@ -50,9 +50,9 @@ export const getCurrentSale = (): CurrentSale => {
     month: monthName,
     year,
     short,
-    banner: `🎉 ${short.toUpperCase()}`,
+    banner: short.toUpperCase(),
     headline: `${short} – Drive Your Dream Car Today!`,
     tagline: `${short} – Kenya's Trusted Car Dealership`,
-    badge: `🎉 ${short}`,
+    badge: short,
   };
 };

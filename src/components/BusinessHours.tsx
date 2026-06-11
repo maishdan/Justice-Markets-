@@ -90,18 +90,19 @@ export function BusinessHours() {
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          className={`gap-2 px-3 py-2 rounded-full text-xs font-semibold ${
+          className={`gap-2 px-3 py-2 rounded-full text-xs font-semibold relative ${
             openStatus
               ? "bg-green-600 hover:bg-green-700 text-white"
               : "bg-red-600 hover:bg-red-700 text-white"
           }`}
         >
-          <img src={hourglassGif} alt="Timer" className="h-4 w-4" />
-          <span className="hidden sm:inline">
+          <span className={`absolute inset-0 rounded-full opacity-20 animate-ping -z-10 ${openStatus ? "bg-[#25D366]" : "bg-red-600"}`} />
+          <img src={hourglassGif} alt="Timer" className="h-4 w-4 relative z-10" />
+          <span className="hidden sm:inline relative z-10">
             {openStatus ? "OPEN" : "CLOSED"}
           </span>
           {openStatus && countdown !== "00:00:00" && (
-            <span className="hidden md:inline text-[10px] opacity-90">
+            <span className="hidden md:inline text-[10px] opacity-90 relative z-10">
               {countdown}
             </span>
           )}

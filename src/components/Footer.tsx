@@ -40,7 +40,10 @@ const Footer = () => {
           {/* Brand & Mission */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <img src={logo} alt="Logo" className="h-10 w-10 object-contain" />
+              <div className="relative h-10 w-10 shrink-0 group">
+                <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
+                <img src={logo} alt="Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
+              </div>
               <h4 className="text-xl font-bold tracking-tight text-red-600">ULTIMATE PLATINUM</h4>
             </div>
             <p className="text-muted-foreground leading-relaxed">
