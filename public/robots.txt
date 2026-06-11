@@ -1,4 +1,4 @@
-# Justice Ultimate Automobiles - Robots.txt
+# Ultimate Platinum Cars Ltd - Robots.txt
 # Best Car Dealer in Kenya - Car Sales, Rentals & Trade-Ins
 
 User-agent: *
@@ -35,7 +35,7 @@ Allow: /
 Crawl-delay: 1
 
 # Sitemap
-Sitemap: https://www.justiceultimateautomobiles.com/sitemap.xml
+Sitemap: https://ultimateplatinumcarsltd.vercel.app/sitemap.xml
 
 # Important Keywords for Crawlers
 # Best car dealer Kenya, Cars for sale Kenya, Car sales Nairobi Kisumu Mombasa Nakuru Nyeri Thika Kisii
@@ -46,4 +46,4 @@ Sitemap: https://www.justiceultimateautomobiles.com/sitemap.xml
 # Mitsubishi Outlander RVR Pajero Kenya, Suzuki Swift Alto Wagon R Kenya
 # Ford Ranger Everest Kenya, VW Golf Tiguan Passat Kenya, Hyundai Tucson Kenya, Kia Sportage Kenya
 # Sedan Hatchback SUV Crossover Pickup 4x4 7-seater Hybrid Diesel Petrol Kenya
-# Car rentals Kenya, Car trade-in Kenya, Justice Ultimate Automobiles, Justice Vincent Daniel Maina
+# Car rentals Kenya, Car trade-in Kenya, Ultimate Platinum Cars Ltd, Justice Vincent Daniel Maina

@@ -158,7 +158,7 @@ Get in touch with Ultimate Platinum Cars Ltd for car sales, rentals, trade-ins, 
 
 **Keywords:**
 ```
-contact Ultimate Platinum Cars Ltd, car dealer contact kenya, nairobi car showroom contact, justice vincent contact, daniel maina contact, car dealership nairobi phone, car dealer nyeri contact, justice automobiles location
+contact Ultimate Platinum Cars Ltd, car dealer contact kenya, nairobi car showroom contact, justice vincent contact, daniel maina contact, car dealership nairobi phone, car dealer nyeri contact, Ultimate Platinum Cars Ltd location
 ```
 
 **H1:**

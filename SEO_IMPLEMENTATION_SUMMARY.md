@@ -154,7 +154,7 @@ All with proper lastmod dates and changefreq values.
 
 ### ✅ BRAND KEYWORDS (Implemented)
 - Ultimate Platinum Cars Ltd
-- Justice Automobiles Kenya
+- Ultimate Platinum Cars Ltd Kenya
 - Ultimate Platinum Cars
 - Ultimate Platinum Car Rentals
 - Ultimate Platinum Motors
@@ -219,8 +219,8 @@ Trade-in cars {location}
 
 **Image Naming Convention:**
 ```
-mazda-demio-2014-justice-ultimate-automobiles-nairobi.jpg
-toyota-premio-2008-for-sale-justice-ultimate-automobiles-kenya.jpg
+mazda-demio-2014-ultimate-platinum-cars-ltd-nairobi.jpg
+toyota-premio-2008-for-sale-ultimate-platinum-cars-ltd-kenya.jpg
 ```
 
 **Alt Tag Format:**
@@ -365,7 +365,7 @@ With this implementation, Ultimate Platinum Cars Ltd should rank for:
 
 4. **Brand Keywords:**
    - "Ultimate Platinum Cars Ltd" - TOP 1
-   - "Justice Automobiles Kenya" - TOP 1
+   - "Ultimate Platinum Cars Ltd Kenya" - TOP 1
 
 ---
 
