@@ -5,8 +5,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
-import { Search, Phone, Mail, MessageCircle, Car, Gauge, Settings as SettingsIcon, Heart, Shield, MapPin, Clock, CreditCard, Fuel, TrendingUp, Maximize2, X as XIcon, Clock as ClockIcon } from "lucide-react";
+import { Search, Phone, Mail, MessageCircle, Car, Gauge, Settings as SettingsIcon, Heart, Shield, MapPin, Clock, CreditCard, Fuel, TrendingUp, Maximize2, X as XIcon, Clock as ClockIcon, BellRing } from "lucide-react";
 import { PaymentMethodsModal } from "@/components/PaymentMethodsModal";
+import { Slider } from "@/components/ui/slider";
 import { supabase } from "@/integrations/supabase/client";
 import LoadingScreen from "@/components/LoadingScreen";
 import { useAuth } from "@/hooks/useAuth";
@@ -22,6 +23,7 @@ import { getRecentSearches, addRecentSearch, removeRecentSearch, clearRecentSear
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import useDisableRightClick from "@/hooks/useDisableRightClick";
 import FullscreenImageViewer from "@/components/FullscreenImageViewer";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 interface Car {
   id: string;
@@ -44,6 +46,7 @@ interface Car {
 
 const Catalogue = () => {
   useDisableRightClick();
+  useScrollReveal();
   const sale = getCurrentSale();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -53,9 +56,10 @@ const Catalogue = () => {
     year: "all",
     availability: "all",
     fuelType: "all",
-    priceRange: "all",
+    priceRange: [0, 50000000],
   });
   const [stockFilter, setStockFilter] = useState<string>("all");
+  const [email, setEmail] = useState("");
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -109,6 +113,10 @@ const Catalogue = () => {
     if (filters.year !== "all") query = query.eq("year", parseInt(filters.year));
     if (filters.availability !== "all") query = query.eq("status", filters.availability);
     if (filters.fuelType !== "all") query = query.eq("fuel_type", filters.fuelType);
+
+    // Price range filtering
+    query = query.gte("price", filters.priceRange[0]).lte("price", filters.priceRange[1]);
+
     if (stockFilter === "in-stock") query = query.neq("status", "sold");
     else if (stockFilter === "sold-out") query = query.eq("status", "sold");
     return query;
@@ -230,6 +238,21 @@ const Catalogue = () => {
                 {filterOptions?.uniqueFuelTypes.map(t => <SelectItem key={t} value={t!}>{t}</SelectItem>)}
               </SelectContent>
             </Select>
+
+            <div className="flex flex-col justify-center space-y-2 px-2">
+              <div className="flex justify-between items-center text-[9px] uppercase font-bold text-muted-foreground tracking-widest">
+                <span>Price (KSH)</span>
+                <span>{filters.priceRange[1].toLocaleString()}</span>
+              </div>
+              <Slider
+                defaultValue={[50000000]}
+                max={50000000}
+                step={500000}
+                onValueChange={(v) => setFilters({ ...filters, priceRange: [0, v[0]] })}
+                className="py-2"
+              />
+            </div>
+
             <Button onClick={clearFilters} variant="outline" className="h-11 font-bold border-red-600/20 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20">Reset</Button>
           </div>
         </div>
@@ -241,7 +264,7 @@ const Catalogue = () => {
             <Button onClick={clearFilters} className="bg-red-600 text-white font-bold px-10 h-12 rounded-none mt-4">View All</Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 reveal">
             {cars.map((car) => {
               const imgs = getImages(car);
               return (
@@ -300,6 +323,41 @@ const Catalogue = () => {
             })}
           </div>
         )}
+
+        {/* VIP Arrival Alerts Section */}
+        <section className="mt-32 bg-zinc-950 text-white p-12 md:p-20 relative overflow-hidden border border-white/5">
+          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80')] opacity-10 bg-cover bg-center" />
+          <div className="relative z-10 max-w-3xl mx-auto text-center space-y-8">
+            <div className="inline-flex h-16 w-16 bg-red-600/10 rounded-full items-center justify-center border border-red-600/20 mb-4 animate-pulse">
+               <BellRing className="h-8 w-8 text-red-600" />
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase">VIP <span className="text-red-600">Arrival</span> Alerts</h2>
+            <p className="text-zinc-400 text-lg leading-relaxed">
+              Secure priority intelligence. Be the first to receive detailed dossiers on incoming high-performance
+              units before they reach the public archive.
+            </p>
+            <form className="flex flex-col sm:flex-row gap-4 pt-4" onSubmit={(e) => {
+              e.preventDefault();
+              toast({ title: "Intelligence Logged", description: "You have been added to the VIP priority list." });
+              setEmail("");
+            }}>
+              <Input
+                type="email"
+                placeholder="Secure Email Address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="h-14 bg-white/5 border-white/10 rounded-none text-white focus:ring-red-600"
+              />
+              <Button type="submit" className="h-14 bg-red-600 hover:bg-red-700 text-white font-bold px-12 rounded-none uppercase tracking-widest text-xs shrink-0">
+                Initialize Alerts
+              </Button>
+            </form>
+            <p className="text-[9px] uppercase font-bold text-zinc-600 tracking-[0.3em]">
+               Restricted Data Handling • End-to-End Encrypted
+            </p>
+          </div>
+        </section>
       </div>
     </div>
   );

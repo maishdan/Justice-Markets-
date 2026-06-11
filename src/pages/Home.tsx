@@ -14,8 +14,11 @@ import BrandMarquee from "@/components/BrandMarquee";
 import { useToast } from "@/hooks/use-toast";
 import { getCurrentSale } from "@/lib/currentSale";
 import logo from "@/assets/logo.png";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import FinancePartners from "@/components/FinancePartners";
 
 const Home = () => {
+  useScrollReveal();
   const sale = getCurrentSale();
   const [featuredCars, setFeaturedCars] = useState<any[]>([]);
   const [availableCars, setAvailableCars] = useState<any[]>([]);
@@ -23,10 +26,16 @@ const Home = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("");
   const [brands, setBrands] = useState<any[]>([]);
+  const [greeting, setGreeting] = useState("");
   const navigate = useNavigate();
   const { toast } = useToast();
 
   useEffect(() => {
+    const hours = new Date().getHours();
+    if (hours < 12) setGreeting("Good Morning");
+    else if (hours < 17) setGreeting("Good Afternoon");
+    else setGreeting("Good Evening");
+
     fetchAllData();
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % 3);
@@ -100,17 +109,22 @@ const Home = () => {
 
         <div className="container relative z-10 mx-auto px-4 text-center text-white">
           <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
-            <div className="flex items-center justify-center gap-4">
-              <Badge variant="outline" className="text-red-500 border-red-500 bg-white/5 backdrop-blur-sm px-4 py-1.5 uppercase tracking-widest text-xs font-bold">
-                {sale.badge}
-              </Badge>
-              <div className="relative group">
-                <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
-                <img
-                  src={logo}
-                  alt="Logo"
-                  className="h-12 w-12 object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.5)] transition-transform duration-500 group-hover:scale-110"
-                />
+            <div className="flex flex-col items-center justify-center gap-4">
+              <p className="text-red-500 font-bold uppercase tracking-[0.3em] text-sm animate-pulse">
+                {greeting}, Welcome to the Platinum Experience
+              </p>
+              <div className="flex items-center gap-4">
+                <Badge variant="outline" className="text-red-500 border-red-500 bg-white/5 backdrop-blur-sm px-4 py-1.5 uppercase tracking-widest text-xs font-bold">
+                  {sale.badge}
+                </Badge>
+                <div className="relative group">
+                  <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
+                  <img
+                    src={logo}
+                    alt="Logo"
+                    className="h-12 w-12 object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.5)] transition-transform duration-500 group-hover:scale-110"
+                  />
+                </div>
               </div>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">
@@ -165,7 +179,7 @@ const Home = () => {
       </section>
 
       {/* Featured Inventory */}
-      <section className="home-section-padding container mx-auto px-4">
+      <section className="home-section-padding container mx-auto px-4 reveal">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight">The <span className="text-red-600">Featured</span> Collection</h2>
@@ -200,7 +214,7 @@ const Home = () => {
         </div>
 
         {/* Brand Showcase Gallery */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
           {[
             "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80",
             "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80",
@@ -219,7 +233,7 @@ const Home = () => {
       </section>
 
       {/* Stats Counter */}
-      <section className="bg-zinc-950 text-white py-20 border-y border-white/5">
+      <section className="bg-zinc-950 text-white py-20 border-y border-white/5 reveal">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-2">
@@ -276,6 +290,8 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <FinancePartners />
 
       {/* Call to Action */}
       <section className="py-24 container mx-auto px-4">

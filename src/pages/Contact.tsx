@@ -8,8 +8,10 @@ import { Phone, Mail, MapPin, MessageCircle, Clock, Send, Building2, Headphones,
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { getCurrentSale } from "@/lib/currentSale";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const Contact = () => {
+  useScrollReveal();
   const sale = getCurrentSale();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [formData, setFormData] = useState({
@@ -133,7 +135,7 @@ const Contact = () => {
         </section>
 
         {/* Quick Contact Cards */}
-        <section className="grid md:grid-cols-3 gap-6">
+        <section className="grid md:grid-cols-3 gap-6 reveal">
           {contactCards.map((card) => (
             <a
               key={card.title}

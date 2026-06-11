@@ -10,8 +10,10 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Car, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
 import { getCurrentSale } from "@/lib/currentSale";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const TradeInSubmission = () => {
+  useScrollReveal();
   const sale = getCurrentSale();
   const [loading, setLoading] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -131,7 +133,7 @@ const TradeInSubmission = () => {
         </section>
 
         {/* Benefits Grid */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto reveal">
           {[
             { icon: Zap, title: "Rapid Valuation", desc: "Professional appraisal results within 24 hours of submission." },
             { icon: ShieldCheck, title: "Fair Pricing", desc: "Transparent market-driven valuations ensuring maximum value." },
@@ -146,7 +148,7 @@ const TradeInSubmission = () => {
         </div>
 
         {/* Form Section */}
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto reveal">
           <div className="bg-white dark:bg-zinc-900 border border-border p-8 md:p-12 shadow-2xl">
             <div className="flex items-center gap-4 mb-10 border-b border-border pb-6">
               <div className="h-12 w-12 bg-red-600 rounded flex items-center justify-center">

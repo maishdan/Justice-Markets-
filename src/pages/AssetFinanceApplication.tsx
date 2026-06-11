@@ -18,6 +18,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { getCurrentSale } from "@/lib/currentSale";
+import FinancePartners from "@/components/FinancePartners";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const formSchema = z.object({
   full_name: z.string().min(3, "Full name must be at least 3 characters"),
@@ -45,6 +47,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 const AssetFinanceApplication = () => {
+  useScrollReveal();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
@@ -200,7 +203,7 @@ const AssetFinanceApplication = () => {
           </p>
         </section>
 
-        <div className="grid lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-3 gap-12 max-w-7xl mx-auto reveal">
           {/* Main Application Area */}
           <div className="lg:col-span-2">
             <Form {...form}>
@@ -386,6 +389,10 @@ const AssetFinanceApplication = () => {
               </div>
             )}
           </div>
+        </div>
+
+        <div className="pt-20 reveal">
+          <FinancePartners />
         </div>
       </div>
     </div>
