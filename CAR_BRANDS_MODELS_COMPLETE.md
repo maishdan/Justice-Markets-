@@ -1,5 +1,5 @@
 # 🚀 COMPLETE CAR BRANDS & MODELS SEO DATABASE
-## Justice Ultimate Automobiles - Best Car Dealer in Kenya
+## Ultimate Platinum Cars Ltd - Best Car Dealer in Kenya
 
 ---
 
@@ -30,7 +30,7 @@
 - Nandi (Kapsabet, Mosoriot)
 
 **SEO Format:**
-"Cars for sale in [LOCATION] Kenya - Justice Ultimate Automobiles"
+"Cars for sale in [LOCATION] Kenya - Ultimate Platinum Cars Ltd"
 
 ---
 
@@ -171,733 +171,733 @@
 ### **🔴 TOYOTA (40+ Models)**
 
 **Toyota Premio**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Premio
-Best Toyota Premio for sale in Kenya. Buy, rent, or trade-in with Justice Ultimate Automobiles - trusted car dealer in Nairobi, Kisumu, Mombasa. Call 0722827458 or 0701460110.
+Best Toyota Premio for sale in Kenya. Buy, rent, or trade-in with Ultimate Platinum Cars Ltd - trusted car dealer in Nairobi, Kisumu, Mombasa. Call 0722827458 or 0701460110.
 
 **Toyota Allion**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Allion
-Toyota Allion for sale Kenya - affordable, clean, low mileage. Justice Ultimate Automobiles Westlands Nairobi. Buy now, flexible financing available.
+Toyota Allion for sale Kenya - affordable, clean, low mileage. Ultimate Platinum Cars Ltd Westlands Nairobi. Buy now, flexible financing available.
 
 **Toyota Axio**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Axio
-Buy Toyota Axio Kenya - reliable sedan, low fuel consumption. Best car dealer Nairobi. Justice Ultimate Automobiles. Call 0722827458.
+Buy Toyota Axio Kenya - reliable sedan, low fuel consumption. Best car dealer Nairobi. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Toyota Fielder**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Fielder
-Toyota Fielder station wagon Kenya - spacious, fuel-efficient. Justice Ultimate Automobiles Nairobi. Trade-ins accepted.
+Toyota Fielder station wagon Kenya - spacious, fuel-efficient. Ultimate Platinum Cars Ltd Nairobi. Trade-ins accepted.
 
 **Toyota Harrier New Shape**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Harrier
-Toyota Harrier new shape Kenya - luxury SUV, hybrid available. Justice Ultimate Automobiles - best car dealer Kenya.
+Toyota Harrier new shape Kenya - luxury SUV, hybrid available. Ultimate Platinum Cars Ltd - best car dealer Kenya.
 
 **Toyota Land Cruiser V8**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Land Cruiser
-Toyota Land Cruiser V8 Kenya - premium 4x4, off-road beast. Justice Ultimate Automobiles Nairobi Westlands.
+Toyota Land Cruiser V8 Kenya - premium 4x4, off-road beast. Ultimate Platinum Cars Ltd Nairobi Westlands.
 
 **Toyota Prado TX / TZG**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Prado
-Toyota Prado TX TZG Kenya - 7-seater luxury SUV. Buy from Justice Ultimate Automobiles, best prices Kenya.
+Toyota Prado TX TZG Kenya - 7-seater luxury SUV. Buy from Ultimate Platinum Cars Ltd, best prices Kenya.
 
 **Toyota Noah**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Noah
-Toyota Noah Kenya - 8-seater family van, hybrid available. Justice Ultimate Automobiles Nairobi.
+Toyota Noah Kenya - 8-seater family van, hybrid available. Ultimate Platinum Cars Ltd Nairobi.
 
 **Toyota Voxy**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Voxy
-Toyota Voxy Kenya - stylish 7-seater MPV. Buy from best car dealer Kenya - Justice Ultimate Automobiles.
+Toyota Voxy Kenya - stylish 7-seater MPV. Buy from best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Toyota Alphard**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Alphard
-Toyota Alphard Kenya - luxury 7-seater, VIP van. Justice Ultimate Automobiles Westlands Nairobi.
+Toyota Alphard Kenya - luxury 7-seater, VIP van. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 **Toyota Vellfire**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Vellfire
-Toyota Vellfire Kenya - executive MPV, hybrid available. Justice Ultimate Automobiles - trusted dealer.
+Toyota Vellfire Kenya - executive MPV, hybrid available. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Toyota Sienta**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Sienta
-Toyota Sienta Kenya - compact 7-seater, fuel-efficient. Buy from Justice Ultimate Automobiles Nairobi.
+Toyota Sienta Kenya - compact 7-seater, fuel-efficient. Buy from Ultimate Platinum Cars Ltd Nairobi.
 
 **Toyota Passo**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Passo
-Toyota Passo Kenya - affordable compact car, low fuel consumption. Justice Ultimate Automobiles.
+Toyota Passo Kenya - affordable compact car, low fuel consumption. Ultimate Platinum Cars Ltd.
 
 **Toyota Auris**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Auris
-Toyota Auris Kenya - stylish hatchback, hybrid available. Best car dealer Kenya - Justice Ultimate Automobiles.
+Toyota Auris Kenya - stylish hatchback, hybrid available. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Toyota RAV4**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=RAV4
-Toyota RAV4 Kenya - compact SUV, reliable 4WD. Justice Ultimate Automobiles Nairobi Westlands.
+Toyota RAV4 Kenya - compact SUV, reliable 4WD. Ultimate Platinum Cars Ltd Nairobi Westlands.
 
 **Toyota Mark X**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Mark X
-Toyota Mark X Kenya - sports sedan, powerful engine. Buy from Justice Ultimate Automobiles.
+Toyota Mark X Kenya - sports sedan, powerful engine. Buy from Ultimate Platinum Cars Ltd.
 
 **Toyota Crown Athlete**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Crown
-Toyota Crown Athlete Kenya - luxury sedan, V6 engine. Justice Ultimate Automobiles - best prices.
+Toyota Crown Athlete Kenya - luxury sedan, V6 engine. Ultimate Platinum Cars Ltd - best prices.
 
 **Toyota Hilux Double Cab**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Hilux
-Toyota Hilux double cab Kenya - 4x4 pickup, diesel engine. Justice Ultimate Automobiles Nairobi.
+Toyota Hilux double cab Kenya - 4x4 pickup, diesel engine. Ultimate Platinum Cars Ltd Nairobi.
 
 **Toyota Hilux Single Cab**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Hilux
-Toyota Hilux single cab Kenya - commercial pickup, reliable. Buy from Justice Ultimate Automobiles.
+Toyota Hilux single cab Kenya - commercial pickup, reliable. Buy from Ultimate Platinum Cars Ltd.
 
 **Toyota Corolla / Corolla Sport**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Corolla
-Toyota Corolla Kenya - reliable sedan, fuel-efficient. Justice Ultimate Automobiles - trusted dealer.
+Toyota Corolla Kenya - reliable sedan, fuel-efficient. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Toyota Probox**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Probox
-Toyota Probox Kenya - commercial van, spacious cargo. Justice Ultimate Automobiles Nairobi.
+Toyota Probox Kenya - commercial van, spacious cargo. Ultimate Platinum Cars Ltd Nairobi.
 
 **Toyota Hiace**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Hiace
-Toyota Hiace Kenya - 14-seater van, diesel engine. Best car dealer Kenya - Justice Ultimate Automobiles.
+Toyota Hiace Kenya - 14-seater van, diesel engine. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Toyota Estima**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Estima
-Toyota Estima Kenya - luxury 7-seater MPV, hybrid available. Justice Ultimate Automobiles.
+Toyota Estima Kenya - luxury 7-seater MPV, hybrid available. Ultimate Platinum Cars Ltd.
 
 **Toyota IST**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=IST
-Toyota IST Kenya - compact hatchback, fuel-efficient. Buy from Justice Ultimate Automobiles Nairobi.
+Toyota IST Kenya - compact hatchback, fuel-efficient. Buy from Ultimate Platinum Cars Ltd Nairobi.
 
 **Toyota Wish**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Wish
-Toyota Wish Kenya - 7-seater station wagon, spacious. Justice Ultimate Automobiles Westlands.
+Toyota Wish Kenya - 7-seater station wagon, spacious. Ultimate Platinum Cars Ltd Westlands.
 
 **Toyota Surf**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Surf
-Toyota Surf Kenya - 4x4 SUV, off-road capable. Justice Ultimate Automobiles - best prices Kenya.
+Toyota Surf Kenya - 4x4 SUV, off-road capable. Ultimate Platinum Cars Ltd - best prices Kenya.
 
 **Toyota CH-R**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=CH-R
-Toyota CH-R Kenya - stylish crossover SUV, hybrid available. Justice Ultimate Automobiles Nairobi.
+Toyota CH-R Kenya - stylish crossover SUV, hybrid available. Ultimate Platinum Cars Ltd Nairobi.
 
 **Toyota Yaris**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Yaris
-Toyota Yaris Kenya - compact hatchback, fuel-efficient. Buy from Justice Ultimate Automobiles.
+Toyota Yaris Kenya - compact hatchback, fuel-efficient. Buy from Ultimate Platinum Cars Ltd.
 
 **Toyota Belta**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Belta
-Toyota Belta Kenya - compact sedan, affordable. Justice Ultimate Automobiles - trusted dealer.
+Toyota Belta Kenya - compact sedan, affordable. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Toyota Camry**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Toyota&model=Camry
-Toyota Camry Kenya - luxury sedan, hybrid available. Best car dealer Kenya - Justice Ultimate Automobiles.
+Toyota Camry Kenya - luxury sedan, hybrid available. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 ---
 
 ### **🔵 SUBARU (10+ Models)**
 
 **Subaru Forester New Shape**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=Forester
-Subaru Forester new shape Kenya - AWD SUV, reliable. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Subaru Forester new shape Kenya - AWD SUV, reliable. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Subaru Forester XT**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=Forester
-Subaru Forester XT Kenya - turbocharged, powerful SUV. Justice Ultimate Automobiles - best car dealer.
+Subaru Forester XT Kenya - turbocharged, powerful SUV. Ultimate Platinum Cars Ltd - best car dealer.
 
 **Subaru Outback**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=Outback
-Subaru Outback Kenya - crossover SUV, AWD. Buy from Justice Ultimate Automobiles Westlands Nairobi.
+Subaru Outback Kenya - crossover SUV, AWD. Buy from Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 **Subaru Impreza GP / G4**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=Impreza
-Subaru Impreza Kenya - compact sedan/hatchback, AWD. Justice Ultimate Automobiles.
+Subaru Impreza Kenya - compact sedan/hatchback, AWD. Ultimate Platinum Cars Ltd.
 
 **Subaru Legacy**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=Legacy
-Subaru Legacy Kenya - mid-size sedan, AWD. Justice Ultimate Automobiles - trusted dealer.
+Subaru Legacy Kenya - mid-size sedan, AWD. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Subaru XV Crosstrek**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=XV
-Subaru XV Crosstrek Kenya - compact SUV, AWD. Buy from Justice Ultimate Automobiles Nairobi.
+Subaru XV Crosstrek Kenya - compact SUV, AWD. Buy from Ultimate Platinum Cars Ltd Nairobi.
 
 **Subaru Levorg**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Subaru&model=Levorg
-Subaru Levorg Kenya - sports wagon, turbocharged. Justice Ultimate Automobiles Westlands.
+Subaru Levorg Kenya - sports wagon, turbocharged. Ultimate Platinum Cars Ltd Westlands.
 
 ---
 
 ### **🟢 NISSAN (20+ Models)**
 
 **Nissan Note DIG-S**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Note
-Nissan Note DIG-S Kenya - compact hatchback, fuel-efficient. Justice Ultimate Automobiles. Call 0722827458.
+Nissan Note DIG-S Kenya - compact hatchback, fuel-efficient. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Nissan X-Trail New Shape**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=X-Trail
-Nissan X-Trail new shape Kenya - 7-seater SUV, hybrid available. Best car dealer Kenya - Justice Ultimate Automobiles.
+Nissan X-Trail new shape Kenya - 7-seater SUV, hybrid available. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Nissan Juke**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Juke
-Nissan Juke Kenya - compact crossover SUV, stylish. Justice Ultimate Automobiles Nairobi Westlands.
+Nissan Juke Kenya - compact crossover SUV, stylish. Ultimate Platinum Cars Ltd Nairobi Westlands.
 
 **Nissan March**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=March
-Nissan March Kenya - small hatchback, fuel-efficient. Buy from Justice Ultimate Automobiles.
+Nissan March Kenya - small hatchback, fuel-efficient. Buy from Ultimate Platinum Cars Ltd.
 
 **Nissan Serena**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Serena
-Nissan Serena Kenya - 8-seater MPV, hybrid available. Justice Ultimate Automobiles - trusted dealer.
+Nissan Serena Kenya - 8-seater MPV, hybrid available. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Nissan Sylphy**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Sylphy
-Nissan Sylphy Kenya - compact sedan, spacious. Justice Ultimate Automobiles Nairobi.
+Nissan Sylphy Kenya - compact sedan, spacious. Ultimate Platinum Cars Ltd Nairobi.
 
 **Nissan Bluebird**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Bluebird
-Nissan Bluebird Sylphy Kenya - reliable sedan. Buy from Justice Ultimate Automobiles.
+Nissan Bluebird Sylphy Kenya - reliable sedan. Buy from Ultimate Platinum Cars Ltd.
 
 **Nissan Dualis**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Dualis
-Nissan Dualis Kenya - compact crossover SUV. Justice Ultimate Automobiles - best prices.
+Nissan Dualis Kenya - compact crossover SUV. Ultimate Platinum Cars Ltd - best prices.
 
 **Nissan Teana**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Teana
-Nissan Teana Kenya - luxury sedan, V6 engine. Justice Ultimate Automobiles Nairobi Westlands.
+Nissan Teana Kenya - luxury sedan, V6 engine. Ultimate Platinum Cars Ltd Nairobi Westlands.
 
 **Nissan Elgrand**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Elgrand
-Nissan Elgrand Kenya - luxury 8-seater MPV. Best car dealer Kenya - Justice Ultimate Automobiles.
+Nissan Elgrand Kenya - luxury 8-seater MPV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Nissan Navara**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Navara
-Nissan Navara Kenya - 4x4 double cab pickup. Justice Ultimate Automobiles.
+Nissan Navara Kenya - 4x4 double cab pickup. Ultimate Platinum Cars Ltd.
 
 **Nissan Patrol**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Patrol
-Nissan Patrol Kenya - full-size 4x4 SUV, powerful. Buy from Justice Ultimate Automobiles Nairobi.
+Nissan Patrol Kenya - full-size 4x4 SUV, powerful. Buy from Ultimate Platinum Cars Ltd Nairobi.
 
 **Nissan Caravan**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Caravan
-Nissan Caravan Kenya - commercial van, spacious cargo. Justice Ultimate Automobiles.
+Nissan Caravan Kenya - commercial van, spacious cargo. Ultimate Platinum Cars Ltd.
 
 **Nissan Tiida**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=Tiida
-Nissan Tiida Kenya - compact hatchback, fuel-efficient. Justice Ultimate Automobiles - trusted dealer.
+Nissan Tiida Kenya - compact hatchback, fuel-efficient. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Nissan AD Van**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Nissan&model=AD
-Nissan AD van Kenya - commercial delivery van. Best car dealer Kenya - Justice Ultimate Automobiles.
+Nissan AD van Kenya - commercial delivery van. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 ---
 
 ### **🟡 MAZDA (10+ Models)**
 
 **Mazda CX-5**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mazda&model=CX-5
-Mazda CX-5 Kenya - premium SUV, Skyactiv technology. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Mazda CX-5 Kenya - premium SUV, Skyactiv technology. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Mazda CX-3**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mazda&model=CX-3
-Mazda CX-3 Kenya - compact crossover SUV. Buy from Justice Ultimate Automobiles Westlands.
+Mazda CX-3 Kenya - compact crossover SUV. Buy from Ultimate Platinum Cars Ltd Westlands.
 
 **Mazda Demio**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mazda&model=Demio
-Mazda Demio Kenya - compact hatchback, fuel-efficient. Justice Ultimate Automobiles - best prices.
+Mazda Demio Kenya - compact hatchback, fuel-efficient. Ultimate Platinum Cars Ltd - best prices.
 
 **Mazda Atenza**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mazda&model=Atenza
-Mazda Atenza Kenya - mid-size sedan, Skyactiv. Justice Ultimate Automobiles Nairobi.
+Mazda Atenza Kenya - mid-size sedan, Skyactiv. Ultimate Platinum Cars Ltd Nairobi.
 
 **Mazda Axela**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mazda&model=Axela
-Mazda Axela Kenya - compact sedan, sporty. Buy from Justice Ultimate Automobiles.
+Mazda Axela Kenya - compact sedan, sporty. Buy from Ultimate Platinum Cars Ltd.
 
 **Mazda Familia**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mazda&model=Familia
-Mazda Familia Kenya - reliable sedan. Justice Ultimate Automobiles - trusted dealer.
+Mazda Familia Kenya - reliable sedan. Ultimate Platinum Cars Ltd - trusted dealer.
 
 ---
 
 ### **🟠 HONDA (10+ Models)**
 
 **Honda Fit**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Honda&model=Fit
-Honda Fit Kenya - compact hatchback, spacious interior. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Honda Fit Kenya - compact hatchback, spacious interior. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Honda Vezel Hybrid**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Honda&model=Vezel
-Honda Vezel hybrid Kenya - compact SUV, fuel-efficient. Best car dealer Kenya - Justice Ultimate Automobiles.
+Honda Vezel hybrid Kenya - compact SUV, fuel-efficient. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Honda CR-V**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Honda&model=CR-V
-Honda CR-V Kenya - mid-size SUV, reliable 4WD. Justice Ultimate Automobiles Westlands Nairobi.
+Honda CR-V Kenya - mid-size SUV, reliable 4WD. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 **Honda Freed**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Honda&model=Freed
-Honda Freed Kenya - compact 7-seater MPV, hybrid. Buy from Justice Ultimate Automobiles.
+Honda Freed Kenya - compact 7-seater MPV, hybrid. Buy from Ultimate Platinum Cars Ltd.
 
 **Honda Insight**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Honda&model=Insight
-Honda Insight Kenya - hybrid sedan, eco-friendly. Justice Ultimate Automobiles.
+Honda Insight Kenya - hybrid sedan, eco-friendly. Ultimate Platinum Cars Ltd.
 
 **Honda Accord**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Honda&model=Accord
-Honda Accord Kenya - mid-size sedan, reliable. Justice Ultimate Automobiles - trusted dealer.
+Honda Accord Kenya - mid-size sedan, reliable. Ultimate Platinum Cars Ltd - trusted dealer.
 
 ---
 
 ### **🟣 MITSUBISHI (10+ Models)**
 
 **Mitsubishi Outlander**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mitsubishi&model=Outlander
-Mitsubishi Outlander Kenya - 7-seater SUV, 4WD. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Mitsubishi Outlander Kenya - 7-seater SUV, 4WD. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Mitsubishi RVR**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mitsubishi&model=RVR
-Mitsubishi RVR Kenya - compact SUV, fuel-efficient. Buy from Justice Ultimate Automobiles.
+Mitsubishi RVR Kenya - compact SUV, fuel-efficient. Buy from Ultimate Platinum Cars Ltd.
 
 **Mitsubishi ASX**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mitsubishi&model=ASX
-Mitsubishi ASX Kenya - compact crossover SUV. Justice Ultimate Automobiles Westlands.
+Mitsubishi ASX Kenya - compact crossover SUV. Ultimate Platinum Cars Ltd Westlands.
 
 **Mitsubishi Pajero**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mitsubishi&model=Pajero
-Mitsubishi Pajero Kenya - full-size 4x4 SUV. Best car dealer Kenya - Justice Ultimate Automobiles.
+Mitsubishi Pajero Kenya - full-size 4x4 SUV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Mitsubishi Lancer**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mitsubishi&model=Lancer
-Mitsubishi Lancer Kenya - sports sedan, reliable. Justice Ultimate Automobiles Nairobi.
+Mitsubishi Lancer Kenya - sports sedan, reliable. Ultimate Platinum Cars Ltd Nairobi.
 
 **Mitsubishi Canter**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mitsubishi&model=Canter
-Mitsubishi Canter Kenya - commercial truck, diesel. Buy from Justice Ultimate Automobiles.
+Mitsubishi Canter Kenya - commercial truck, diesel. Buy from Ultimate Platinum Cars Ltd.
 
 ---
 
 ### **🟤 SUZUKI (5+ Models)**
 
 **Suzuki Swift**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Suzuki&model=Swift
-Suzuki Swift Kenya - sporty hatchback, fuel-efficient. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Suzuki Swift Kenya - sporty hatchback, fuel-efficient. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Suzuki Alto**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Suzuki&model=Alto
-Suzuki Alto Kenya - affordable compact car. Buy from Justice Ultimate Automobiles.
+Suzuki Alto Kenya - affordable compact car. Buy from Ultimate Platinum Cars Ltd.
 
 **Suzuki Wagon R**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Suzuki&model=Wagon R
-Suzuki Wagon R Kenya - tall wagon, spacious. Justice Ultimate Automobiles - trusted dealer.
+Suzuki Wagon R Kenya - tall wagon, spacious. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Suzuki Escudo**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Suzuki&model=Escudo
-Suzuki Escudo Kenya - compact SUV, 4WD. Justice Ultimate Automobiles Westlands Nairobi.
+Suzuki Escudo Kenya - compact SUV, 4WD. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 ---
 
 ### **⚫ BMW (10+ Models)**
 
 **BMW X5**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=BMW&model=X5
-BMW X5 Kenya - luxury SUV, powerful engine. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+BMW X5 Kenya - luxury SUV, powerful engine. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **BMW X3**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=BMW&model=X3
-BMW X3 Kenya - compact luxury SUV. Best car dealer Kenya - Justice Ultimate Automobiles.
+BMW X3 Kenya - compact luxury SUV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **BMW 318i**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=BMW&model=318i
-BMW 318i Kenya - entry-level luxury sedan. Justice Ultimate Automobiles Westlands.
+BMW 318i Kenya - entry-level luxury sedan. Ultimate Platinum Cars Ltd Westlands.
 
 **BMW 320i**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=BMW&model=320i
-BMW 320i Kenya - luxury sports sedan. Buy from Justice Ultimate Automobiles Nairobi.
+BMW 320i Kenya - luxury sports sedan. Buy from Ultimate Platinum Cars Ltd Nairobi.
 
 **BMW 520d**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=BMW&model=520d
-BMW 520d Kenya - executive diesel sedan. Justice Ultimate Automobiles - trusted dealer.
+BMW 520d Kenya - executive diesel sedan. Ultimate Platinum Cars Ltd - trusted dealer.
 
 ---
 
 ### **⚪ MERCEDES-BENZ (10+ Models)**
 
 **Mercedes-Benz C-Class**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mercedes-Benz&model=C-Class
-Mercedes Benz C-Class Kenya - luxury sedan. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Mercedes Benz C-Class Kenya - luxury sedan. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Mercedes-Benz E-Class**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mercedes-Benz&model=E-Class
-Mercedes Benz E-Class Kenya - executive sedan. Best car dealer Kenya - Justice Ultimate Automobiles.
+Mercedes Benz E-Class Kenya - executive sedan. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Mercedes-Benz S-Class**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mercedes-Benz&model=S-Class
-Mercedes Benz S-Class Kenya - flagship luxury sedan. Justice Ultimate Automobiles Westlands.
+Mercedes Benz S-Class Kenya - flagship luxury sedan. Ultimate Platinum Cars Ltd Westlands.
 
 **Mercedes-Benz GLC**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mercedes-Benz&model=GLC
-Mercedes Benz GLC Kenya - compact luxury SUV. Buy from Justice Ultimate Automobiles.
+Mercedes Benz GLC Kenya - compact luxury SUV. Buy from Ultimate Platinum Cars Ltd.
 
 **Mercedes-Benz GLE**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mercedes-Benz&model=GLE
-Mercedes Benz GLE Kenya - mid-size luxury SUV. Justice Ultimate Automobiles Nairobi.
+Mercedes Benz GLE Kenya - mid-size luxury SUV. Ultimate Platinum Cars Ltd Nairobi.
 
 ---
 
 ### **🔴 AUDI (10+ Models)**
 
 **Audi A3**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Audi&model=A3
-Audi A3 Kenya - compact luxury sedan. Justice Ultimate Automobiles. Call 0722827458.
+Audi A3 Kenya - compact luxury sedan. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Audi A4**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Audi&model=A4
-Audi A4 Kenya - mid-size luxury sedan. Best car dealer Kenya - Justice Ultimate Automobiles.
+Audi A4 Kenya - mid-size luxury sedan. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Audi A6**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Audi&model=A6
-Audi A6 Kenya - executive sedan, Quattro AWD. Justice Ultimate Automobiles Westlands Nairobi.
+Audi A6 Kenya - executive sedan, Quattro AWD. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 **Audi Q5**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Audi&model=Q5
-Audi Q5 Kenya - luxury compact SUV, Quattro. Buy from Justice Ultimate Automobiles.
+Audi Q5 Kenya - luxury compact SUV, Quattro. Buy from Ultimate Platinum Cars Ltd.
 
 **Audi Q7**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Audi&model=Q7
-Audi Q7 Kenya - full-size luxury SUV, 7-seater. Justice Ultimate Automobiles - trusted dealer.
+Audi Q7 Kenya - full-size luxury SUV, 7-seater. Ultimate Platinum Cars Ltd - trusted dealer.
 
 ---
 
 ### **🟢 RANGE ROVER / LAND ROVER (10+ Models)**
 
 **Range Rover Sport**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Land Rover&model=Range Rover Sport
-Range Rover Sport Kenya - luxury performance SUV. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Range Rover Sport Kenya - luxury performance SUV. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Range Rover Vogue**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Land Rover&model=Range Rover
-Range Rover Vogue Kenya - flagship luxury SUV. Best car dealer Kenya - Justice Ultimate Automobiles.
+Range Rover Vogue Kenya - flagship luxury SUV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Range Rover Velar**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Land Rover&model=Range Rover Velar
-Range Rover Velar Kenya - mid-size luxury SUV. Justice Ultimate Automobiles Westlands.
+Range Rover Velar Kenya - mid-size luxury SUV. Ultimate Platinum Cars Ltd Westlands.
 
 **Land Rover Discovery**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Land Rover&model=Discovery
-Land Rover Discovery Kenya - 7-seater luxury SUV. Buy from Justice Ultimate Automobiles.
+Land Rover Discovery Kenya - 7-seater luxury SUV. Buy from Ultimate Platinum Cars Ltd.
 
 **Land Rover Defender**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Land Rover&model=Defender
-Land Rover Defender Kenya - iconic off-road SUV. Justice Ultimate Automobiles Nairobi.
+Land Rover Defender Kenya - iconic off-road SUV. Ultimate Platinum Cars Ltd Nairobi.
 
 ---
 
 ### **🔵 VOLKSWAGEN (10+ Models)**
 
 **VW Golf**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volkswagen&model=Golf
-VW Golf Kenya - compact hatchback, TSI engine. Justice Ultimate Automobiles. Call 0722827458.
+VW Golf Kenya - compact hatchback, TSI engine. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **VW Passat**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volkswagen&model=Passat
-VW Passat Kenya - mid-size sedan, reliable. Best car dealer Kenya - Justice Ultimate Automobiles.
+VW Passat Kenya - mid-size sedan, reliable. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **VW Tiguan**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volkswagen&model=Tiguan
-VW Tiguan Kenya - compact SUV, 4Motion AWD. Justice Ultimate Automobiles Westlands Nairobi.
+VW Tiguan Kenya - compact SUV, 4Motion AWD. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 **VW Touareg**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volkswagen&model=Touareg
-VW Touareg Kenya - luxury SUV, powerful. Buy from Justice Ultimate Automobiles.
+VW Touareg Kenya - luxury SUV, powerful. Buy from Ultimate Platinum Cars Ltd.
 
 **VW Polo**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volkswagen&model=Polo
-VW Polo Kenya - subcompact hatchback. Justice Ultimate Automobiles - trusted dealer.
+VW Polo Kenya - subcompact hatchback. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **VW Transporter**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volkswagen&model=Transporter
-VW Transporter Kenya - commercial van, reliable. Justice Ultimate Automobiles Nairobi.
+VW Transporter Kenya - commercial van, reliable. Ultimate Platinum Cars Ltd Nairobi.
 
 ---
 
 ### **🟡 HYUNDAI (5+ Models)**
 
 **Hyundai Tucson**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Hyundai&model=Tucson
-Hyundai Tucson Kenya - compact SUV, reliable. Justice Ultimate Automobiles. Call 0722827458.
+Hyundai Tucson Kenya - compact SUV, reliable. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Hyundai Santa Fe**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Hyundai&model=Santa Fe
-Hyundai Santa Fe Kenya - mid-size SUV, 7-seater. Best car dealer Kenya - Justice Ultimate Automobiles.
+Hyundai Santa Fe Kenya - mid-size SUV, 7-seater. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Hyundai Elantra**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Hyundai&model=Elantra
-Hyundai Elantra Kenya - compact sedan, fuel-efficient. Justice Ultimate Automobiles Westlands.
+Hyundai Elantra Kenya - compact sedan, fuel-efficient. Ultimate Platinum Cars Ltd Westlands.
 
 **Hyundai Sonata**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Hyundai&model=Sonata
-Hyundai Sonata Kenya - mid-size sedan. Buy from Justice Ultimate Automobiles Nairobi.
+Hyundai Sonata Kenya - mid-size sedan. Buy from Ultimate Platinum Cars Ltd Nairobi.
 
 ---
 
 ### **🟠 KIA (5+ Models)**
 
 **Kia Sportage**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Kia&model=Sportage
-Kia Sportage Kenya - compact SUV, stylish. Justice Ultimate Automobiles. Call 0722827458.
+Kia Sportage Kenya - compact SUV, stylish. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Kia Sorento**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Kia&model=Sorento
-Kia Sorento Kenya - mid-size SUV, 7-seater. Best car dealer Kenya - Justice Ultimate Automobiles.
+Kia Sorento Kenya - mid-size SUV, 7-seater. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Kia Rio**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Kia&model=Rio
-Kia Rio Kenya - subcompact hatchback, affordable. Justice Ultimate Automobiles Westlands.
+Kia Rio Kenya - subcompact hatchback, affordable. Ultimate Platinum Cars Ltd Westlands.
 
 **Kia Cerato**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Kia&model=Cerato
-Kia Cerato Kenya - compact sedan, reliable. Buy from Justice Ultimate Automobiles.
+Kia Cerato Kenya - compact sedan, reliable. Buy from Ultimate Platinum Cars Ltd.
 
 ---
 
 ### **🟤 FORD (5+ Models)**
 
 **Ford Ranger**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Ford&model=Ranger
-Ford Ranger Kenya - 4x4 double cab pickup. Justice Ultimate Automobiles Nairobi. Call 0722827458.
+Ford Ranger Kenya - 4x4 double cab pickup. Ultimate Platinum Cars Ltd Nairobi. Call 0722827458.
 
 **Ford Everest**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Ford&model=Everest
-Ford Everest Kenya - 7-seater SUV, diesel. Best car dealer Kenya - Justice Ultimate Automobiles.
+Ford Everest Kenya - 7-seater SUV, diesel. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Ford Explorer**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Ford&model=Explorer
-Ford Explorer Kenya - full-size SUV, spacious. Justice Ultimate Automobiles Westlands.
+Ford Explorer Kenya - full-size SUV, spacious. Ultimate Platinum Cars Ltd Westlands.
 
 **Ford EcoSport**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Ford&model=EcoSport
-Ford EcoSport Kenya - subcompact SUV, affordable. Buy from Justice Ultimate Automobiles.
+Ford EcoSport Kenya - subcompact SUV, affordable. Buy from Ultimate Platinum Cars Ltd.
 
 ---
 
 ### **⚫ ISUZU (5+ Models)**
 
 **Isuzu D-Max**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Isuzu&model=D-Max
-Isuzu D-Max Kenya - 4x4 double cab pickup, reliable. Justice Ultimate Automobiles. Call 0722827458.
+Isuzu D-Max Kenya - 4x4 double cab pickup, reliable. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Isuzu FRR**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Isuzu&model=FRR
-Isuzu FRR Kenya - commercial truck, diesel. Best car dealer Kenya - Justice Ultimate Automobiles.
+Isuzu FRR Kenya - commercial truck, diesel. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Isuzu FSR**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Isuzu&model=FSR
-Isuzu FSR Kenya - heavy-duty truck. Justice Ultimate Automobiles Nairobi.
+Isuzu FSR Kenya - heavy-duty truck. Ultimate Platinum Cars Ltd Nairobi.
 
 ---
 
 ### **⚪ OTHER POPULAR MODELS IN KENYA**
 
 **Volvo XC60**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volvo&model=XC60
-Volvo XC60 Kenya - luxury compact SUV. Justice Ultimate Automobiles. Call 0722827458.
+Volvo XC60 Kenya - luxury compact SUV. Ultimate Platinum Cars Ltd. Call 0722827458.
 
 **Volvo XC90**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Volvo&model=XC90
-Volvo XC90 Kenya - luxury 7-seater SUV. Best car dealer Kenya - Justice Ultimate Automobiles.
+Volvo XC90 Kenya - luxury 7-seater SUV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Porsche Cayenne**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Porsche&model=Cayenne
-Porsche Cayenne Kenya - luxury performance SUV. Justice Ultimate Automobiles Westlands Nairobi.
+Porsche Cayenne Kenya - luxury performance SUV. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 **Jeep Grand Cherokee**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Jeep&model=Grand Cherokee
-Jeep Grand Cherokee Kenya - luxury 4x4 SUV. Buy from Justice Ultimate Automobiles.
+Jeep Grand Cherokee Kenya - luxury 4x4 SUV. Buy from Ultimate Platinum Cars Ltd.
 
 **Mini Cooper**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Mini&model=Cooper
-Mini Cooper Kenya - premium compact car, stylish. Justice Ultimate Automobiles - trusted dealer.
+Mini Cooper Kenya - premium compact car, stylish. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Peugeot 3008**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Peugeot&model=3008
-Peugeot 3008 Kenya - compact SUV, French design. Justice Ultimate Automobiles Nairobi.
+Peugeot 3008 Kenya - compact SUV, French design. Ultimate Platinum Cars Ltd Nairobi.
 
 **Peugeot 2008**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Peugeot&model=2008
-Peugeot 2008 Kenya - subcompact SUV. Best car dealer Kenya - Justice Ultimate Automobiles.
+Peugeot 2008 Kenya - subcompact SUV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Renault Koleos**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Renault&model=Koleos
-Renault Koleos Kenya - mid-size SUV. Justice Ultimate Automobiles Westlands.
+Renault Koleos Kenya - mid-size SUV. Ultimate Platinum Cars Ltd Westlands.
 
 **Renault Kadjar**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Renault&model=Kadjar
-Renault Kadjar Kenya - compact crossover SUV. Buy from Justice Ultimate Automobiles.
+Renault Kadjar Kenya - compact crossover SUV. Buy from Ultimate Platinum Cars Ltd.
 
 **Changan CS35**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Changan&model=CS35
-Changan CS35 Kenya - affordable compact SUV. Justice Ultimate Automobiles - trusted dealer.
+Changan CS35 Kenya - affordable compact SUV. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Changan CS55**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Changan&model=CS55
-Changan CS55 Kenya - mid-size SUV, Chinese brand. Justice Ultimate Automobiles Nairobi.
+Changan CS55 Kenya - mid-size SUV, Chinese brand. Ultimate Platinum Cars Ltd Nairobi.
 
 **BYD Atto 3**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=BYD&model=Atto 3
-BYD Atto 3 Kenya - electric SUV, eco-friendly. Best car dealer Kenya - Justice Ultimate Automobiles.
+BYD Atto 3 Kenya - electric SUV, eco-friendly. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Geely Coolray**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Geely&model=Coolray
-Geely Coolray Kenya - compact SUV, affordable. Justice Ultimate Automobiles Westlands.
+Geely Coolray Kenya - compact SUV, affordable. Ultimate Platinum Cars Ltd Westlands.
 
 **Great Wall Wingle**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Great Wall&model=Wingle
-Great Wall Wingle Kenya - 4x4 pickup, Chinese brand. Buy from Justice Ultimate Automobiles.
+Great Wall Wingle Kenya - 4x4 pickup, Chinese brand. Buy from Ultimate Platinum Cars Ltd.
 
 **Haval H6**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Haval&model=H6
-Haval H6 Kenya - mid-size SUV, luxury. Justice Ultimate Automobiles Nairobi.
+Haval H6 Kenya - mid-size SUV, luxury. Ultimate Platinum Cars Ltd Nairobi.
 
 **Foton Tunland**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Foton&model=Tunland
-Foton Tunland Kenya - 4x4 pickup, diesel. Justice Ultimate Automobiles - trusted dealer.
+Foton Tunland Kenya - 4x4 pickup, diesel. Ultimate Platinum Cars Ltd - trusted dealer.
 
 **Tesla Model 3**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Tesla&model=Model 3
-Tesla Model 3 Kenya - electric sedan, premium EV. Best car dealer Kenya - Justice Ultimate Automobiles.
+Tesla Model 3 Kenya - electric sedan, premium EV. Best car dealer Kenya - Ultimate Platinum Cars Ltd.
 
 **Tesla Model Y**
-JUSTICE ULTIMATE AUTOMOBILES
+Ultimate Platinum Cars Ltd
 https://www.justiceultimateautomobiles.com/catalogue?make=Tesla&model=Model Y
-Tesla Model Y Kenya - electric SUV, family-friendly. Justice Ultimate Automobiles Westlands Nairobi.
+Tesla Model Y Kenya - electric SUV, family-friendly. Ultimate Platinum Cars Ltd Westlands Nairobi.
 
 ---
 
@@ -916,8 +916,8 @@ Tesla Model Y Kenya - electric SUV, family-friendly. Justice Ultimate Automobile
 
 ## 📞 **CONTACT INFORMATION FOR ALL LISTINGS**
 
-**Justice Ultimate Automobiles**
-**Address:** Mpesi Lane, Westlands, Nairobi, Kenya
+**Ultimate Platinum Cars Ltd**
+**Address:** Muthithi Rd, Westlands, Nairobi, Kenya
 **Phone 1:** +254 722 827 458 (Justice Vincent - General Manager)
 **Phone 2:** +254 701 460 110 (Daniel Maina - Sales Manager)
 **Email:** info@justiceultimateautomobiles.com
@@ -946,5 +946,5 @@ Tesla Model Y Kenya - electric SUV, family-friendly. Justice Ultimate Automobile
 ---
 
 ## 🚀 **END OF DATABASE**
-**Justice Ultimate Automobiles - Best Car Dealer in Kenya**
+**Ultimate Platinum Cars Ltd - Best Car Dealer in Kenya**
 **Buy, Rent, or Trade-In Cars in Kenya Today!**

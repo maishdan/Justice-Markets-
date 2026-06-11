@@ -92,7 +92,7 @@ const Home = () => {
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? "opacity-100" : "opacity-0"}`}
             >
               <img src={url} alt="Luxury Car" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-black/30" />
+              <div className="absolute inset-0 bg-black/20" />
             </div>
           ))}
         </div>
@@ -184,6 +184,24 @@ const Home = () => {
                   <span className="flex items-center gap-1"><TrendingUp className="w-3 h-3" /> {car.mileage || 0} KM</span>
                 </div>
               </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Brand Showcase Gallery */}
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80"
+          ].map((url, idx) => (
+            <div key={idx} className="relative aspect-video overflow-hidden shadow-lg border border-border group">
+              <img
+                src={url}
+                alt={`Premium Vehicle ${idx + 1}`}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
             </div>
           ))}
         </div>

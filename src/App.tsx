@@ -132,6 +132,9 @@ const CompanyDocuments = lazyWithRetry(() => import("./pages/CompanyDocuments"))
 const MotorbikeCatalogue = lazyWithRetry(() => import("./pages/MotorbikeCatalogue"));
 const MotorbikeManagement = lazyWithRetry(() => import("./pages/MotorbikeManagement"));
 const MotorbikeDetails = lazyWithRetry(() => import("./pages/MotorbikeDetails"));
+const BadRequest = lazyWithRetry(() => import("./pages/BadRequest"));
+const ServiceUnavailable = lazyWithRetry(() => import("./pages/ServiceUnavailable"));
+const Maintenance = lazyWithRetry(() => import("./pages/Maintenance"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -359,7 +362,7 @@ const AppContent = () => {
           
           <Route path="/car/:id" element={<Layout><CarDetails /></Layout>} />
           
-          <Route path="/auth" element={<Auth />} />
+          <Route path="/auth" element={<Layout><Auth /></Layout>} />
           <Route path="/reset-password" element={<ResetPassword />} />
           
           <Route 
@@ -388,7 +391,7 @@ const AppContent = () => {
           />
           <Route path="/customer/notifications" element={<CustomerNotifications />} />
           <Route path="/customer/messages" element={<CustomerMessages />} />
-          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/wishlist" element={<Layout><Wishlist /></Layout>} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/order-status" element={<CustomerOrderStatus />} />
           
@@ -838,11 +841,15 @@ const AppContent = () => {
             } 
           />
           
-          <Route path="/401" element={<Unauthorized />} />
-          <Route path="/403" element={<Forbidden />} />
-          <Route path="/500" element={<ServerError />} />
+          <Route path="/401" element={<Layout><Unauthorized /></Layout>} />
+          <Route path="/403" element={<Layout><Forbidden /></Layout>} />
+          <Route path="/500" element={<Layout><ServerError /></Layout>} />
           
-          <Route path="*" element={<NotFound />} />
+          <Route path="/400" element={<Layout><BadRequest /></Layout>} />
+          <Route path="/503" element={<Layout><ServiceUnavailable /></Layout>} />
+          <Route path="/maintenance" element={<Layout><Maintenance /></Layout>} />
+
+          <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
         <FloatingWhatsApp />
       </Suspense>

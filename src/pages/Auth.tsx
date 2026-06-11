@@ -767,20 +767,12 @@ const handleFacebookLogin = async () => {
 
   return (
     <>
-      <Snowfall />
-      <HolidayBanner />
-      <div 
-        className="min-h-screen flex items-center justify-center p-4 bg-cover bg-center relative"
+      <div
+        className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4 bg-cover bg-center relative"
         style={{ backgroundImage: `url(${authBg})` }}
       >
         <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" />
         
-        <Link to="/" className="absolute top-4 left-4 z-50">
-          <Button variant="outline" size="icon" className="glass">
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-        </Link>
-
         <div
           className={`glass-strong rounded-lg shadow-2xl max-w-4xl w-full min-h-[600px] md:max-h-[95vh] overflow-hidden relative transition-all duration-700 z-10 ${
             isSignUp ? "auth-panel-active" : ""

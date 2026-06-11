@@ -4,220 +4,169 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { ExternalLink, HelpCircle, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import CertificateModal from "@/components/CertificateModal";
+import { Badge } from "@/components/ui/badge";
 
 const FAQs = () => {
-  const [showCertificate, setShowCertificate] = useState(false);
+  const navigate = useNavigate();
+
+  const handleCertificateClick = () => {
+    navigate("/404");
+  };
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto glass-strong rounded-3xl p-8 md:p-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-accent bg-clip-text text-transparent">
-          ❓ Frequently Asked Questions
-        </h1>
-        
-        <Accordion type="single" collapsible className="space-y-4">
-          <AccordionItem value="certified" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Is Ultimate Platinum Cars Ltd a certified dealership?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              <p className="mb-4">
-                Yes! Ultimate Platinum Cars Ltd is a fully certified automotive dealer in Kenya, operating with officially recognized business credentials. We are registered and compliant with all regulatory requirements.
-              </p>
-              <Button
-                onClick={() => setShowCertificate(true)}
-                variant="link"
-                className="p-0 h-auto inline-flex items-center gap-2 text-primary hover:underline"
-              >
-                View Our Company Certificate <ExternalLink className="w-4 h-4" />
-              </Button>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="buying-process" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              How do I buy a car from Ultimate Platinum Cars Ltd?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              <ol className="list-decimal list-inside space-y-2">
-                <li>Browse our catalogue and select your preferred vehicle</li>
-                <li>Add the car to your whitelist or submit an order directly</li>
-                <li>Our sales team will contact you to discuss details</li>
-                <li>Schedule a physical inspection at our location (recommended)</li>
-                <li>Complete payment through our secure channels</li>
-                <li>Collect your vehicle or arrange delivery</li>
-              </ol>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="payment-options" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              What payment options do you accept?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              <p className="mb-3">We accept multiple secure payment methods:</p>
-              <ul className="list-disc list-inside space-y-1">
-                <li>M-Pesa payments</li>
-                <li>Bank transfers</li>
-                <li>Cash payments (at our office)</li>
-                <li>Installment plans (subject to approval)</li>
-              </ul>
-              <p className="mt-3">All payments are processed securely and you'll receive official receipts.</p>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="inspection" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Can I inspect the vehicle before purchasing?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Absolutely! We highly recommend physical inspections. You can visit our showroom at Mpesi Lane 11, Westlands, Nairobi to view and test drive vehicles. Schedule an appointment by calling +254 722 827 458 or emailing support@ultimateplatinumcarsltd.com.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="delivery" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Do you offer delivery services?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Yes, we offer vehicle delivery services within Kenya. Delivery fees vary depending on location. Contact our sales team for a delivery quote to your specific area.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="warranty" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Do your vehicles come with a warranty?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Yes, all our vehicles come with warranty coverage. The warranty period and terms vary by vehicle type, age, and condition. Our sales team will provide detailed warranty information for each specific vehicle.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="trade-in" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Can I trade in my current vehicle?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Yes! We accept trade-ins. Submit your vehicle details through our Trade-In Submission page, and our team will evaluate your car and provide a fair market valuation. The trade-in value can be applied toward your new vehicle purchase.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="rental" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Do you offer car rental services?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Yes, we offer both short-term and long-term car rental services. Browse our rental catalogue, select your preferred vehicle, choose rental dates, and submit your booking. Our team will confirm availability and finalize the rental agreement.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="refunds" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              What is your refund and cancellation policy?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              <p className="mb-3">Refund and cancellation terms depend on the stage of the transaction:</p>
-              <ul className="list-disc list-inside space-y-1">
-                <li>Before vehicle inspection: Full refund minus processing fee</li>
-                <li>After inspection but before delivery: Subject to 10% cancellation fee</li>
-                <li>After delivery: No refunds, but we offer after-sales support</li>
-              </ul>
-              <p className="mt-3">All refunds are processed within 7-14 business days.</p>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="vehicle-history" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Are vehicle histories verified?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Yes! We provide 100% verified vehicle history reports including mileage verification, accident history, ownership records, and service history. All vehicles undergo thorough inspection before listing.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="location" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Where is your showroom located?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Our showroom is located at:<br />
-              <strong>Mpesi Lane 11, Westlands, Nairobi, Kenya</strong><br /><br />
-              Business Hours: Monday - Saturday, 8:00 AM - 6:00 PM<br />
-              Sunday: 10:00 AM - 4:00 PM
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="contact" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              How can I contact customer support?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              <p className="mb-3">We offer multiple support channels:</p>
-              <ul className="list-disc list-inside space-y-1">
-                <li><strong>Phone:</strong> +254 722 827 458</li>
-                <li><strong>Email:</strong> support@ultimateplatinumcarsltd.com</li>
-                <li><strong>WhatsApp:</strong> Available on request</li>
-                <li><strong>Live Chat:</strong> Available on our website during business hours</li>
-                <li><strong>In-Person:</strong> Visit our office at Mpesi Lane 11, Westlands</li>
-              </ul>
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="account" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Do I need an account to purchase a vehicle?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              While you can browse our catalogue without an account, creating an account allows you to save your whitelist, track orders, view purchase history, receive personalized notifications, and access exclusive customer benefits.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="financing" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              Do you offer financing options?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              Yes, we work with trusted financial partners to offer vehicle financing solutions. Contact our sales team to discuss financing options, interest rates, and repayment terms that suit your budget.
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem value="verify-certificate" className="border border-border rounded-lg px-6">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-              How can I verify your company certificate?
-            </AccordionTrigger>
-            <AccordionContent className="text-foreground/80 pt-4">
-              You can view and download our official company certificate anytime. The certificate contains our registration details, business permit, and compliance information. Click the link below to view:
-              <br /><br />
-              <Button
-                onClick={() => setShowCertificate(true)}
-                variant="link"
-                className="p-0 h-auto inline-flex items-center gap-2 text-primary hover:underline font-semibold"
-              >
-                View Company Certificate <ExternalLink className="w-4 h-4" />
-              </Button>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-
-        <div className="mt-12 pt-8 border-t border-border text-center">
-          <p className="text-muted-foreground mb-4">
-            Still have questions? We're here to help!
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-20">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <Badge variant="outline" className="text-red-600 border-red-600 uppercase font-bold tracking-widest text-[10px] rounded-none px-4 py-1">
+            Knowledge Base
+          </Badge>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight uppercase">
+            General <span className="text-red-600">FAQs</span>
+          </h1>
+          <p className="text-muted-foreground text-lg font-medium">
+            Everything you need to know about our premium automotive acquisition process and corporate protocols.
           </p>
-          <a 
-            href="/help-support"
-            className="inline-flex items-center gap-2 text-primary hover:underline font-semibold"
-          >
-            Visit Help & Support →
-          </a>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+          {/* Main FAQ area */}
+          <div className="lg:col-span-2 space-y-8">
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              <AccordionItem value="certified" className="bg-white dark:bg-zinc-900 border border-border px-6 py-2 shadow-sm rounded-none">
+                <AccordionTrigger className="text-lg font-bold uppercase tracking-tight hover:no-underline hover:text-red-600 transition-colors">
+                  Is Ultimate Platinum Cars Ltd certified?
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
+                  <p className="mb-4">
+                    Yes. Ultimate Platinum Cars Ltd is a fully certified automotive enterprise in Kenya, operating under strict regulatory compliance and recognized business standards.
+                  </p>
+                  <Button
+                    onClick={handleCertificateClick}
+                    variant="link"
+                    className="p-0 h-auto inline-flex items-center gap-2 text-red-600 font-bold uppercase text-[10px] tracking-widest hover:no-underline"
+                  >
+                    Request Authorization Dossier <ExternalLink className="w-3 h-3" />
+                  </Button>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="buying-process" className="bg-white dark:bg-zinc-900 border border-border px-6 py-2 shadow-sm rounded-none">
+                <AccordionTrigger className="text-lg font-bold uppercase tracking-tight hover:no-underline hover:text-red-600 transition-colors">
+                  The Acquisition Protocol
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
+                  <ol className="space-y-4 pt-2">
+                    <li className="flex gap-4">
+                      <span className="font-black text-red-600">01</span>
+                      <span>Identify your preferred asset through our verified digital archive.</span>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="font-black text-red-600">02</span>
+                      <span>Initialize a formal inquiry via our specialized team.</span>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="font-black text-red-600">03</span>
+                      <span>Conduct a professional physical appraisal at our Westlands facility.</span>
+                    </li>
+                    <li className="flex gap-4">
+                      <span className="font-black text-red-600">04</span>
+                      <span>Execute secure financial transmission and statutory transfer.</span>
+                    </li>
+                  </ol>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="payment" className="bg-white dark:bg-zinc-900 border border-border px-6 py-2 shadow-sm rounded-none">
+                <AccordionTrigger className="text-lg font-bold uppercase tracking-tight hover:no-underline hover:text-red-600 transition-colors">
+                  Financial Transmission Methods
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
+                  <p className="mb-3 font-bold text-foreground">We utilize audited payment channels:</p>
+                  <ul className="grid grid-cols-2 gap-4">
+                    <li className="flex items-center gap-2 text-sm"><Badge className="bg-red-600 w-2 h-2 p-0 rounded-full" /> Bank Wire Transfer</li>
+                    <li className="flex items-center gap-2 text-sm"><Badge className="bg-red-600 w-2 h-2 p-0 rounded-full" /> Verified M-Pesa Business</li>
+                    <li className="flex items-center gap-2 text-sm"><Badge className="bg-red-600 w-2 h-2 p-0 rounded-full" /> Corporate Checks</li>
+                    <li className="flex items-center gap-2 text-sm"><Badge className="bg-red-600 w-2 h-2 p-0 rounded-full" /> Secured Finance Plans</li>
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="inspection" className="bg-white dark:bg-zinc-900 border border-border px-6 py-2 shadow-sm rounded-none">
+                <AccordionTrigger className="text-lg font-bold uppercase tracking-tight hover:no-underline hover:text-red-600 transition-colors">
+                  Asset Verification & Inspection
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
+                  Physical inspections are standard protocol. Visit our corporate showroom at **Muthithi Rd, Westlands** for professional testing and technical evaluation. Schedule your window via support@ultimateplatinumcarsltd.com.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="financing" className="bg-white dark:bg-zinc-900 border border-border px-6 py-2 shadow-sm rounded-none">
+                <AccordionTrigger className="text-lg font-bold uppercase tracking-tight hover:no-underline hover:text-red-600 transition-colors">
+                  Strategic Asset Financing
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
+                  We maintain strategic partnerships with elite financial institutions to offer up to 90% leverage. Decisions are typically reached within 72 working hours of complete dossier submission.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-8">
+            <div className="bg-zinc-950 text-white p-8 space-y-6">
+              <h3 className="text-xl font-bold uppercase tracking-tighter border-b border-white/10 pb-4">Direct Support</h3>
+              <div className="space-y-4">
+                <a href="tel:+254736464646" className="flex items-center gap-4 group">
+                  <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Call Specialist</p>
+                    <p className="font-bold">+254 736 464 646</p>
+                  </div>
+                </a>
+                <a href="mailto:support@ultimateplatinumcarsltd.com" className="flex items-center gap-4 group">
+                  <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Email Console</p>
+                    <p className="font-bold text-sm">support@ultimateplatinum...</p>
+                  </div>
+                </a>
+                <a href="https://wa.me/254736464646" className="flex items-center gap-4 group">
+                  <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
+                    <MessageCircle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">WhatsApp Console</p>
+                    <p className="font-bold">Live Transmission</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-zinc-900 border border-border p-8 text-center space-y-4">
+              <div className="h-12 w-12 bg-red-600/10 flex items-center justify-center rounded-full mx-auto">
+                <MapPin className="h-6 w-6 text-red-600" />
+              </div>
+              <h3 className="font-bold uppercase tracking-tight">Visit Our Showroom</h3>
+              <p className="text-xs text-muted-foreground uppercase font-bold tracking-[0.2em]">Muthithi Rd, Westlands<br/>Nairobi, Kenya</p>
+              <Button
+                variant="outline"
+                className="w-full rounded-none border-border font-bold uppercase text-[10px] tracking-widest"
+                onClick={() => window.open("https://maps.google.com", "_blank")}
+              >
+                Open Navigation
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
-      
-      {/* Certificate Modal */}
-      <CertificateModal open={showCertificate} onOpenChange={setShowCertificate} />
     </div>
   );
 };

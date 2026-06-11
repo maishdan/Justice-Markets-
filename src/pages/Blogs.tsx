@@ -1,34 +1,78 @@
-import { BookOpen } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { BookOpen, ArrowLeft } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const Blogs = () => {
+  const navigate = useNavigate();
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % 3);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div className="container mx-auto px-4 py-24 min-h-[70vh] flex items-center justify-center">
-      <div className="text-center bg-white dark:bg-zinc-900 p-12 max-w-2xl mx-auto space-y-8 relative overflow-hidden border border-border shadow-xl">
-        <div className="relative z-10 space-y-6">
-          <div className="inline-flex flex-col items-center gap-2 mb-4">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-              News & Reviews <span className="text-red-600">Coming Soon</span>
-            </h1>
+    <div className="flex flex-col min-h-screen bg-background relative overflow-hidden">
+      {/* Background Carousel */}
+      <div className="absolute inset-0 z-0">
+        {[
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80"
+        ].map((url, idx) => (
+          <div
+            key={idx}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? "opacity-100" : "opacity-0"}`}
+          >
+            <img src={url} alt="Background" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-black/20" />
           </div>
+        ))}
+      </div>
 
-          <div className="relative inline-block">
-            <div className="p-8 rounded-full bg-red-600/10 border border-red-600/20">
-              <BookOpen className="w-16 h-16 text-red-600" />
+      <div className="container relative z-10 mx-auto px-4 py-24 min-h-[70vh] flex flex-col items-center justify-center">
+        <Button
+          variant="ghost"
+          onClick={() => navigate(-1)}
+          className="mb-8 hover:bg-white/10 self-start md:self-center"
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" /> Back to Previous
+        </Button>
+
+        <div className="text-center bg-white/95 dark:bg-zinc-900/95 p-12 max-w-2xl mx-auto space-y-8 shadow-2xl border border-border backdrop-blur-sm">
+          <div className="relative z-10 space-y-6">
+            <div className="inline-flex flex-col items-center gap-2 mb-4">
+              <Badge className="bg-red-600 text-white mb-2 rounded-none px-4 py-1 uppercase font-bold tracking-widest text-[10px]">
+                Technical Intelligence
+              </Badge>
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">
+                News & <span className="text-red-600">Reviews</span>
+              </h1>
             </div>
-          </div>
 
-          <p className="text-muted-foreground text-lg max-w-md mx-auto leading-relaxed">
-            Market analysis and performance reviews are currently in the final verification phase.
-          </p>
+            <div className="relative inline-block">
+              <div className="p-8 rounded-full bg-red-600/10 border border-red-600/20 animate-pulse">
+                <BookOpen className="w-16 h-16 text-red-600" />
+              </div>
+            </div>
 
-          <div className="pt-6">
-            <Link to="/">
-              <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white font-bold px-12 h-14 rounded-none">
-                Return to Home
-              </Button>
-            </Link>
+            <h3 className="text-2xl font-bold uppercase tracking-tight text-foreground">Coming Soon</h3>
+
+            <p className="text-muted-foreground text-lg max-w-md mx-auto leading-relaxed font-medium">
+              Market analysis, vehicle performance reports, and automotive industry insights are currently being verified for release.
+            </p>
+
+            <div className="pt-6">
+              <Link to="/">
+                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white font-bold px-12 h-14 rounded-none shadow-xl">
+                  Return to Home
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

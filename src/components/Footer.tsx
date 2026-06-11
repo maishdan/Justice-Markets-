@@ -1,10 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone, Music2, Star, Heart } from "lucide-react";
+import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone, Music2, Star, Heart, Mail } from "lucide-react";
 import BrandMarquee from "./BrandMarquee";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import MobileAppDownload from "./MobileAppDownload";
 import {
   Tooltip,
   TooltipContent,
@@ -12,26 +11,19 @@ import {
   TooltipTrigger,
 } from "./ui/tooltip";
 import {
-  getRecentSearches,
   addRecentSearch,
-  removeRecentSearch,
-  clearRecentSearches,
 } from "@/lib/recentSearches";
 
 const Footer = () => {
   const navigate = useNavigate();
   const [footerSearch, setFooterSearch] = useState("");
-  const [recent, setRecent] = useState<string[]>(() => getRecentSearches("catalogue"));
-  const [showRecent, setShowRecent] = useState(false);
 
   const submitSearch = (term: string) => {
     const q = term.trim();
     if (q) {
       addRecentSearch(q, "catalogue");
-      setRecent(getRecentSearches("catalogue"));
     }
     navigate(q ? `/catalogue?search=${encodeURIComponent(q)}` : "/catalogue");
-    setShowRecent(false);
   };
 
   const handleFooterSearch = (e: React.FormEvent) => {
@@ -155,32 +147,14 @@ const Footer = () => {
           </form>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© 2026 Ultimate Platinum Cars Ltd | Driving Excellence Across Africa & Beyond</p>
-          <p>Powered by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600">Daniwest Technologies</a></p>
-        </div>
-      </div>
-    </footer>
-
-
-      {/* Bottom Bar */}
-      <div className="border-t border-border">
-        <div className="container mx-auto px-4 py-6">
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p className="text-center md:text-left">
-              © 2026 Ultimate Platinum Cars Ltd | Driving Excellence Across Africa & Beyond{" "}
-              <span className="text-xs italic opacity-70">V. 2.1.0.0</span>
+              © 2026 Ultimate Platinum Cars Ltd | Driving Excellence Across Africa & Beyond
             </p>
             <p className="text-center md:text-right">
-              Developed by{" "}
-              <a
-                href="https://github.com/maishdan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:text-accent/80 font-medium transition-colors"
-              >
-                Daniwest Technologies
-              </a>
+              Developed by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600">Daniwest Technologies</a>
             </p>
           </div>
         </div>

@@ -1,246 +1,148 @@
-import { Phone, Mail, MapPin, MessageCircle, Shield, FileText, AlertCircle, ExternalLink } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Phone, Mail, MapPin, MessageCircle, Shield, FileText, AlertCircle, ExternalLink, Headphones, HelpCircle, FileCheck, LifeBuoy } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import CertificateModal from "@/components/CertificateModal";
+import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
 
 const HelpSupport = () => {
-  const [showCertificate, setShowCertificate] = useState(false);
+  const navigate = useNavigate();
+
+  const handleCertificateClick = () => {
+    navigate("/404");
+  };
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-accent bg-clip-text text-transparent">
-            🆘 Help & Support Center
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-20">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <Badge className="bg-red-600 text-white uppercase font-bold tracking-widest text-[10px] rounded-none px-4 py-1">
+            Support Terminal
+          </Badge>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight uppercase">
+            Client <span className="text-red-600">Support</span>
           </h1>
-          <p className="text-xl text-muted-foreground">
-            We're here to assist you every step of the way
+          <p className="text-muted-foreground text-lg font-medium">
+            Professional assistance for elite automotive acquisitions and lifecycle management.
           </p>
         </div>
 
-        {/* Contact Channels */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <Card className="glass-strong hover:scale-105 transition-transform">
-            <CardHeader>
-              <Phone className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>Phone Support</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground mb-2">Call us directly</p>
-              <a href="tel:+254736464646" className="font-semibold text-primary hover:underline">
-                +254 722 827 458
-              </a>
-              <p className="text-xs text-muted-foreground mt-2">Mon-Sat: 8AM-6PM</p>
-            </CardContent>
-          </Card>
-
-          <Card className="glass-strong hover:scale-105 transition-transform">
-            <CardHeader>
-              <Mail className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>Email Support</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground mb-2">Send us an email</p>
-              <a href="mailto:support@ultimateplatinumcarsltd.com" className="font-semibold text-primary hover:underline break-all">
-                support@ultimateplatinumcarsltd.com
-              </a>
-              <p className="text-xs text-muted-foreground mt-2">24-48 hour response</p>
-            </CardContent>
-          </Card>
-
-          <Card className="glass-strong hover:scale-105 transition-transform">
-            <CardHeader>
-              <MessageCircle className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>WhatsApp</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground mb-2">Quick messaging</p>
-              <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
-                Chat on WhatsApp
-              </a>
-              <p className="text-xs text-muted-foreground mt-2">Fast replies</p>
-            </CardContent>
-          </Card>
-
-          <Card className="glass-strong hover:scale-105 transition-transform">
-            <CardHeader>
-              <MapPin className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>Visit Us</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground mb-2">Physical location</p>
-              <p className="font-semibold text-sm">Mpesi Lane 11<br />Westlands, Nairobi</p>
-              <p className="text-xs text-muted-foreground mt-2">Mon-Sat: 8AM-6PM</p>
-            </CardContent>
-          </Card>
+        {/* Rapid Contact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20 max-w-7xl mx-auto">
+          {[
+            { icon: Phone, title: "Voice Support", value: "+254 736 464 646", desc: "Available 09:00 - 18:00", href: "tel:+254736464646" },
+            { icon: Mail, title: "Digital Mail", value: "support@ultimate...", desc: "24-hour response cycle", href: "mailto:support@ultimateplatinumcarsltd.com" },
+            { icon: MessageCircle, title: "WhatsApp Console", value: "Live Transmission", desc: "Instant specialist routing", href: "https://wa.me/254736464646" },
+            { icon: MapPin, title: "Corporate HQ", value: "Muthithi Rd", desc: "Westlands, Nairobi", href: "https://maps.google.com" }
+          ].map((item, idx) => (
+            <a key={idx} href={item.href} target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-zinc-900 border border-border p-8 text-center group hover:border-red-600/30 transition-all shadow-sm">
+              <div className="w-14 h-14 bg-red-600/10 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform">
+                <item.icon className="w-6 h-6 text-red-600" />
+              </div>
+              <h3 className="font-bold uppercase tracking-widest text-xs text-muted-foreground mb-2">{item.title}</h3>
+              <p className="font-bold text-lg mb-1">{item.value}</p>
+              <p className="text-xs text-muted-foreground uppercase font-bold tracking-tighter">{item.desc}</p>
+            </a>
+          ))}
         </div>
 
-        {/* Verification & Authenticity */}
-        <Card className="glass-strong mb-12">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <Shield className="w-8 h-8 text-primary" />
-              <div>
-                <CardTitle className="text-2xl">Verification & Authenticity</CardTitle>
-                <CardDescription>Certified and trusted automotive dealer in Kenya</CardDescription>
+        {/* Main Content Sections */}
+        <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+          {/* Left: Protocols & Verification */}
+          <div className="space-y-12">
+            <div className="bg-zinc-950 text-white p-10 border border-white/5 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-3xl -mr-16 -mt-16" />
+              <div className="relative z-10 space-y-6">
+                <div className="flex items-center gap-4">
+                  <Shield className="w-8 h-8 text-red-600" />
+                  <h2 className="text-2xl font-bold uppercase tracking-tight">Corporate Verification</h2>
+                </div>
+                <p className="text-zinc-400 leading-relaxed">
+                  Ultimate Platinum Cars Ltd maintains full statutory compliance and industry certification.
+                  Every transaction is protected by our professional accountability protocols.
+                </p>
+                <Button
+                  onClick={handleCertificateClick}
+                  className="bg-red-600 hover:bg-red-700 text-white font-bold rounded-none h-12 px-8 uppercase tracking-widest text-xs"
+                >
+                  Request Official Credentials
+                </Button>
               </div>
             </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-foreground/80">
-              Ultimate Platinum Cars Ltd is a fully certified automotive dealer operating with officially recognized business credentials. We are registered, compliant, and committed to transparency.
-            </p>
-            <div className="bg-background/50 p-6 rounded-lg border border-border">
-              <h3 className="font-semibold text-lg mb-3">Our Official Company Certificate</h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                View our complete certification including business registration, permits, and compliance documentation.
-              </p>
-              <Button
-                onClick={() => setShowCertificate(true)}
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors font-semibold"
-              >
-                <FileText className="w-5 h-5" />
-                View Company Certificate
-                <ExternalLink className="w-4 h-4" />
+
+            <div className="bg-white dark:bg-zinc-900 border border-border p-10 space-y-8">
+              <div className="flex items-center gap-4 border-b border-border pb-6">
+                <FileCheck className="w-6 h-6 text-red-600" />
+                <h3 className="text-xl font-bold uppercase tracking-tight">Acquisition Guidelines</h3>
+              </div>
+              <div className="grid gap-6">
+                {[
+                  { title: "Standard Payment", desc: "Direct wire transfers to audited corporate accounts or verified M-Pesa channels." },
+                  { title: "Asset Inspections", desc: "Mandatory technical evaluation at our facility prior to ownership transfer." },
+                  { title: "Delivery Protocol", desc: "Coordinated logistics for nationwide unit transit with full insurance coverage." }
+                ].map((guide, idx) => (
+                  <div key={idx} className="space-y-1">
+                    <p className="font-bold text-sm uppercase tracking-tight">{guide.title}</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{guide.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Technical Help & Claims */}
+          <div className="space-y-12">
+            <div className="bg-white dark:bg-zinc-900 border border-border p-10 space-y-8">
+              <div className="flex items-center gap-4 border-b border-border pb-6">
+                <Headphones className="w-6 h-6 text-red-600" />
+                <h3 className="text-xl font-bold uppercase tracking-tight">Technical Assistance</h3>
+              </div>
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="h-2 w-2 bg-red-600 rounded-full mt-2 shrink-0" />
+                  <div>
+                    <p className="font-bold text-sm uppercase tracking-tight">Warranty Intelligence</p>
+                    <p className="text-xs text-muted-foreground mt-1">Detailed walkthrough of your unit's specific coverage parameters and claim pathways.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="h-2 w-2 bg-red-600 rounded-full mt-2 shrink-0" />
+                  <div>
+                    <p className="font-bold text-sm uppercase tracking-tight">Post-Sale Support</p>
+                    <p className="text-xs text-muted-foreground mt-1">Direct access to our technical specialists for maintenance scheduling and parts sourcing.</p>
+                  </div>
+                </div>
+              </div>
+              <Button variant="outline" className="w-full h-12 rounded-none border-border font-bold uppercase text-[10px] tracking-[0.2em]" onClick={() => navigate("/faqs")}>
+                View Technical Knowledge Base
               </Button>
             </div>
-            <div className="grid md:grid-cols-3 gap-4 mt-6">
-              <div className="text-center p-4 bg-background/30 rounded-lg">
-                <p className="text-sm text-muted-foreground mb-1">Business Registration</p>
-                <p className="font-semibold">✓ Verified</p>
-              </div>
-              <div className="text-center p-4 bg-background/30 rounded-lg">
-                <p className="text-sm text-muted-foreground mb-1">KRA Compliance</p>
-                <p className="font-semibold">✓ Active</p>
-              </div>
-              <div className="text-center p-4 bg-background/30 rounded-lg">
-                <p className="text-sm text-muted-foreground mb-1">NTSA Licensed</p>
-                <p className="font-semibold">✓ Authorized</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
 
-        {/* Documentation Center */}
-        <div className="grid md:grid-cols-2 gap-6 mb-12">
-          <Card className="glass-strong">
-            <CardHeader>
-              <FileText className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>Buying Process Guide</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ol className="list-decimal list-inside space-y-2 text-sm text-foreground/80">
-                <li>Browse our vehicle catalogue</li>
-                <li>Add vehicles to your whitelist</li>
-                <li>Submit an order or contact sales</li>
-                <li>Schedule vehicle inspection</li>
-                <li>Complete secure payment</li>
-                <li>Vehicle delivery or collection</li>
-              </ol>
-            </CardContent>
-          </Card>
-
-          <Card className="glass-strong">
-            <CardHeader>
-              <FileText className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>Payment Instructions</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2 text-sm text-foreground/80">
-                <li><strong>M-Pesa:</strong> Send payment to Paybill number (provided)</li>
-                <li><strong>Bank Transfer:</strong> Details shared upon order confirmation</li>
-                <li><strong>Cash:</strong> Pay at our Westlands office</li>
-                <li><strong>Financing:</strong> Apply through our partner institutions</li>
-              </ul>
-            </CardContent>
-          </Card>
-
-          <Card className="glass-strong">
-            <CardHeader>
-              <FileText className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>Vehicle Import Process</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-foreground/80 mb-3">
-                For imported vehicles, we handle the entire process including:
+            <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 p-10 space-y-6">
+              <div className="flex items-center gap-4">
+                <AlertCircle className="w-8 h-8 text-red-600" />
+                <h3 className="text-xl font-bold uppercase tracking-tight">Report Intelligence Issue</h3>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Suspected fraudulent activity or critical service deficiencies must be transmitted immediately to our oversight team for rapid intervention.
               </p>
-              <ul className="list-disc list-inside space-y-1 text-sm text-foreground/80">
-                <li>International shipping coordination</li>
-                <li>Customs clearance and documentation</li>
-                <li>NTSA registration and inspection</li>
-                <li>Final delivery to your location</li>
-              </ul>
-            </CardContent>
-          </Card>
-
-          <Card className="glass-strong">
-            <CardHeader>
-              <FileText className="w-8 h-8 text-primary mb-2" />
-              <CardTitle>After-Sales Policy</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2 text-sm text-foreground/80">
-                <li>Warranty coverage on all vehicles</li>
-                <li>Free first service (within 30 days)</li>
-                <li>Technical support and consultation</li>
-                <li>Parts availability assistance</li>
-                <li>Trade-in options for upgrades</li>
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Report a Problem */}
-        <Card className="glass-strong border-destructive/50">
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <AlertCircle className="w-8 h-8 text-destructive" />
-              <div>
-                <CardTitle className="text-2xl">Report a Problem</CardTitle>
-                <CardDescription>We take all concerns seriously</CardDescription>
+              <div className="pt-4 border-t border-red-200 dark:border-red-900/30">
+                <p className="text-[10px] uppercase font-black text-red-600 tracking-widest mb-2">Internal Hotline</p>
+                <p className="text-xl font-black">+254 736 464 646</p>
               </div>
             </div>
-          </CardHeader>
-          <CardContent>
-            <p className="text-foreground/80 mb-4">
-              If you encounter any issues, suspect fraud, need to file a claim, or request a refund, please contact us immediately:
-            </p>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-background/50 p-4 rounded-lg border border-border">
-                <h4 className="font-semibold mb-2">Emergency Line</h4>
-                <a href="tel:+254736464646" className="text-primary hover:underline">+254 722 827 458</a>
-              </div>
-              <div className="bg-background/50 p-4 rounded-lg border border-border">
-                <h4 className="font-semibold mb-2">Email Support</h4>
-                <a href="mailto:support@ultimateplatinumcarsltd.com" className="text-primary hover:underline break-all">support@ultimateplatinumcarsltd.com</a>
-              </div>
-            </div>
-            <p className="text-sm text-muted-foreground mt-4">
-              All reports are handled confidentially and resolved within 24-48 hours.
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Quick Links */}
-        <div className="mt-12 text-center">
-          <h2 className="text-2xl font-bold mb-6">Additional Resources</h2>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href="/faqs" className="text-primary hover:underline font-semibold">FAQs</a>
-            <span className="text-muted-foreground">•</span>
-            <a href="/terms-of-use" className="text-primary hover:underline font-semibold">Terms of Use</a>
-            <span className="text-muted-foreground">•</span>
-            <a href="/privacy-policy" className="text-primary hover:underline font-semibold">Privacy Policy</a>
-            <span className="text-muted-foreground">•</span>
-            <a href="/cookie-policy" className="text-primary hover:underline font-semibold">Cookie Policy</a>
-            <span className="text-muted-foreground">•</span>
-            <a href="/about" className="text-primary hover:underline font-semibold">About Us</a>
           </div>
         </div>
+
+        {/* Quick Footer Links */}
+        <div className="mt-20 py-10 border-t border-border flex flex-wrap justify-center gap-x-12 gap-y-6">
+           {['FAQS', 'TERMS OF USE', 'PRIVACY POLICY', 'COOKIE POLICY'].map((link) => (
+             <a key={link} href={`/${link.toLowerCase().replace(/ /g, '-')}`} className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-red-600 transition-colors">
+               {link}
+             </a>
+           ))}
+        </div>
       </div>
-      
-      {/* Certificate Modal */}
-      <CertificateModal open={showCertificate} onOpenChange={setShowCertificate} />
     </div>
   );
 };

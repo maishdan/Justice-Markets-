@@ -1,144 +1,106 @@
-import { ExternalLink } from "lucide-react";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import CertificateModal from "@/components/CertificateModal";
+import { ShieldCheck, Eye, Database, Lock, UserCheck, Search } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 const PrivacyPolicy = () => {
-  const [showCertificate, setShowCertificate] = useState(false);
-
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto glass-strong rounded-3xl p-8 md:p-12">
-        <h1 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-accent bg-clip-text text-transparent">
-          🔒 Privacy Policy
-        </h1>
-        
-        <div className="space-y-6 text-foreground/90">
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">1. Information We Collect</h2>
-            <p className="leading-relaxed mb-3">
-              We collect information that you provide directly to us, including:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>Personal identification information (name, email, phone number)</li>
-              <li>Account credentials and authentication data</li>
-              <li>Vehicle preferences and search history</li>
-              <li>Transaction and payment information</li>
-              <li>Communication records and support inquiries</li>
-            </ul>
-          </section>
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 py-20">
+      <div className="container mx-auto px-4">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <Badge variant="outline" className="text-red-600 border-red-600 uppercase font-bold tracking-widest text-[10px] rounded-none px-4 py-1">
+            Data Governance
+          </Badge>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight uppercase">
+            Privacy <span className="text-red-600">Protocol</span>
+          </h1>
+          <p className="text-muted-foreground text-lg font-medium">
+            Ensuring the integrity and security of your digital footprint within our corporate ecosystem.
+          </p>
+        </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">2. How We Use Your Information</h2>
-            <p className="leading-relaxed mb-3">
-              We use the information we collect to:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>Provide, maintain, and improve our services</li>
-              <li>Process transactions and send related information</li>
-              <li>Send you technical notices and support messages</li>
-              <li>Respond to your comments and questions</li>
-              <li>Provide personalized vehicle recommendations</li>
-              <li>Monitor and analyze trends and usage patterns</li>
-            </ul>
-          </section>
+        <div className="max-w-5xl mx-auto space-y-8">
+          {/* Top Security Banner */}
+          <div className="bg-zinc-950 text-white p-10 border border-white/5 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-3xl -mr-16 -mt-16" />
+            <div className="flex items-center gap-6 relative z-10">
+              <Lock className="w-12 h-12 text-red-600 shrink-0" />
+              <div>
+                <h2 className="text-xl font-bold uppercase tracking-tight mb-1">Encrypted Intelligence</h2>
+                <p className="text-zinc-500 text-sm">All client interactions and financial dossiers are protected by 256-bit AES encryption protocols.</p>
+              </div>
+            </div>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">3. Information Sharing</h2>
-            <p className="leading-relaxed">
-              We do not sell your personal information. We may share your information only in the following circumstances:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-4 mt-3">
-              <li>With your consent or at your direction</li>
-              <li>With service providers who perform services on our behalf</li>
-              <li>To comply with legal obligations</li>
-              <li>To protect the rights and safety of our users and the public</li>
-            </ul>
-          </section>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white dark:bg-zinc-900 border border-border p-10 space-y-6 shadow-sm">
+              <div className="flex items-center gap-4 border-b border-border pb-6">
+                <Database className="w-6 h-6 text-red-600" />
+                <h3 className="text-xl font-bold uppercase tracking-tight">Information Harvesting</h3>
+              </div>
+              <ul className="space-y-4">
+                {[
+                  { title: "Identity Metadata", desc: "Full legal names, biometric data (if applicable), and contact hotline credentials." },
+                  { title: "Asset Preferences", desc: "Digital tracking of vehicle searches and shortlist archives to optimize sourcing." },
+                  { title: "Transaction Logs", desc: "Audited records of financial transmissions and statutory documentation requests." }
+                ].map((item, idx) => (
+                  <li key={idx} className="space-y-1">
+                    <p className="font-bold text-xs uppercase tracking-widest text-foreground">{item.title}</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">4. Data Security & Regulatory Compliance</h2>
-            <p className="leading-relaxed mb-3">
-              We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. This includes encryption, access controls, and secure data storage practices.
-            </p>
-            <p className="leading-relaxed mb-3 font-semibold">
-              Our data security and payment systems are certified and verified by Kenya's regulatory authorities:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li><strong>National Transport and Safety Authority (NTSA)</strong> - Vehicle data and registration compliance</li>
-              <li><strong>Kenya Bureau of Standards (KEBS)</strong> - Quality and security standards</li>
-              <li><strong>Kenya Revenue Authority (KRA)</strong> - Financial data and tax compliance</li>
-              <li><strong>Kenya Roads Board (KRB)</strong> - Transport data regulations</li>
-              <li><strong>Kenya National Highways Authority (KeNHA)</strong> - Highway transport data compliance</li>
-              <li><strong>Kenya Urban Roads Authority (KURA)</strong> - Urban transport data standards</li>
-              <li><strong>Competition Authority of Kenya</strong> - Consumer data protection compliance</li>
-              <li><strong>Local County Business Permit Authority</strong> - Business data compliance</li>
-            </ul>
-          </section>
+            <div className="bg-white dark:bg-zinc-900 border border-border p-10 space-y-6 shadow-sm">
+              <div className="flex items-center gap-4 border-b border-border pb-6">
+                <ShieldCheck className="w-6 h-6 text-red-600" />
+                <h3 className="text-xl font-bold uppercase tracking-tight">Utilization Matrix</h3>
+              </div>
+              <ul className="space-y-4">
+                {[
+                  { title: "System Optimization", desc: "Enhancing digital interface performance based on user interaction analytics." },
+                  { title: "Statutory Processing", desc: "Facilitating legal unit transfers with NTSA and KRA regulatory systems." },
+                  { title: "Specialist Alerts", desc: "Push notifications for high-performance units matching your procurement profile." }
+                ].map((item, idx) => (
+                  <li key={idx} className="space-y-1">
+                    <p className="font-bold text-xs uppercase tracking-widest text-foreground">{item.title}</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">5. Your Rights</h2>
-            <p className="leading-relaxed mb-3">
-              You have the right to:
-            </p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>Access and receive a copy of your personal data</li>
-              <li>Correct inaccurate or incomplete information</li>
-              <li>Request deletion of your personal information</li>
-              <li>Object to or restrict certain processing activities</li>
-              <li>Withdraw consent where processing is based on consent</li>
-            </ul>
-          </section>
+          <div className="bg-zinc-50 dark:bg-zinc-900 border border-border p-10 space-y-8">
+             <div className="flex items-center gap-4">
+               <UserCheck className="w-8 h-8 text-red-600" />
+               <h2 className="text-2xl font-bold uppercase tracking-tight">Client Prerogatives</h2>
+             </div>
+             <p className="text-muted-foreground leading-relaxed">
+               You maintain full sovereignty over your metadata. This includes the right to request a complete audit of held information,
+               rectification of inaccurate technical parameters, or total purging of your digital profile from our active archives.
+             </p>
+             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-border">
+                <div className="text-center p-4">
+                  <p className="font-black text-red-600 text-lg leading-none">100%</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest mt-2">Zero-Sell Guarantee</p>
+                </div>
+                <div className="text-center p-4">
+                  <p className="font-black text-red-600 text-lg leading-none">NTSA</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest mt-2">Certified Compliance</p>
+                </div>
+                <div className="text-center p-4">
+                  <p className="font-black text-red-600 text-lg leading-none">256B</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest mt-2">Encryption Standard</p>
+                </div>
+             </div>
+          </div>
 
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">6. Cookies and Tracking</h2>
-            <p className="leading-relaxed">
-              We use cookies and similar tracking technologies to collect information about your browsing activities. You can control cookies through your browser settings, but disabling cookies may limit your ability to use certain features of our platform.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">7. Third-Party Services</h2>
-            <p className="leading-relaxed">
-              Our platform may contain links to third-party websites or services. We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies before providing any information.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">8. Children's Privacy</h2>
-            <p className="leading-relaxed">
-              Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from children. If we become aware that a child has provided us with personal information, we will take steps to delete such information.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">9. Changes to This Policy</h2>
-            <p className="leading-relaxed">
-              We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last Updated" date. Your continued use of our services after changes constitutes acceptance of the updated policy.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold mb-4 text-foreground">10. Contact Us</h2>
-            <p className="leading-relaxed">
-              If you have any questions about this Privacy Policy or our data practices, please contact us at:<br />
-              Email: support@ultimateplatinumcarsltd.com<br />
-              Phone: +254 722 827 458<br />
-              Address: Mpesi Lane 11, Westlands, Nairobi, Kenya
-            </p>
-          </section>
-
-          <div className="mt-8 pt-8 border-t border-border">
-            <p className="text-sm text-muted-foreground">
-              Last Updated: January 2025<br />
-              © 2025 Ultimate Platinum Cars Ltd. All rights reserved.
-            </p>
+          <div className="text-center pt-10 text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+             Ultimate Platinum Cars Ltd // Muthithi Rd, Westlands // Revision: UPC-PRIV-2026
           </div>
         </div>
       </div>
-      
-      {/* Certificate Modal */}
-      <CertificateModal open={showCertificate} onOpenChange={setShowCertificate} />
     </div>
   );
 };

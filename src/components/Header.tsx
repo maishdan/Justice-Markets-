@@ -182,25 +182,25 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <div className="relative h-12 w-12">
-              <img src={logo} alt="Ultimate Platinum Cars Ltd" className="h-12 w-12 object-contain" />
+            <div className="relative h-10 w-10">
+              <img src={logo} alt="Ultimate Platinum" className="h-10 w-10 object-contain" />
               <ChristmasHat hatImage={christmasHat} />
             </div>
-            <span className="text-sm sm:text-xl font-bold bg-gradient-accent bg-clip-text text-transparent">
-              ULTIMATE PLATINUM CARS LTD
+            <span className="text-xs sm:text-lg font-black text-red-600 tracking-tighter uppercase leading-none">
+              Ultimate Platinum <br className="sm:hidden" /> Cars Ltd
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5">
             {navLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`relative px-2 py-2 rounded-md text-[11px] font-bold uppercase whitespace-nowrap transition-all duration-300 ${
+                className={`relative px-2 py-2 rounded-md text-[10px] font-bold uppercase whitespace-nowrap transition-all duration-300 ${
                   location.pathname === link.to
-                    ? "text-primary bg-primary/5"
-                    : "text-foreground/80 hover:text-primary hover:bg-secondary"
+                    ? "text-red-600 bg-red-50 dark:bg-red-950/20"
+                    : "text-foreground/80 hover:text-red-600 hover:bg-secondary"
                 }`}
               >
                 {link.label}
@@ -222,10 +222,12 @@ const Header = () => {
                   size="icon"
                   asChild
                   aria-label="Whitelist"
-                  className="relative hover:bg-secondary"
+                  className={`relative hover:bg-secondary transition-all ${
+                    location.pathname === "/wishlist" ? "text-red-600 bg-red-50 dark:bg-red-950/20" : ""
+                  }`}
                 >
                   <Link to="/wishlist">
-                    <Heart className="h-5 w-5" />
+                    <Heart className={`h-5 w-5 ${location.pathname === "/wishlist" ? "fill-current" : ""}`} />
                     {wishlistCount > 0 && (
                       <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs">
                         {wishlistCount}
@@ -336,7 +338,13 @@ const Header = () => {
                 <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" size="sm" className="gap-2 hover:bg-secondary">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className={`gap-2 hover:bg-secondary transition-all ${
+                        location.pathname === "/auth" ? "text-red-600 bg-red-50 dark:bg-red-950/20" : ""
+                      }`}
+                    >
                       <User className="h-4 w-4" />
                       Sign In
                     </Button>
@@ -431,7 +439,12 @@ const Header = () => {
               </>
             ) : (
               <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="default" className="w-full mt-4">
+                <Button
+                  variant="default"
+                  className={`w-full mt-4 ${
+                    location.pathname === "/auth" ? "bg-red-700 shadow-inner" : ""
+                  }`}
+                >
                   <User className="h-4 w-4 mr-2" />
                   Sign In
                 </Button>
