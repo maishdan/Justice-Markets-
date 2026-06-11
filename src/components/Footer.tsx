@@ -4,6 +4,7 @@ import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X,
 import BrandMarquee from "./BrandMarquee";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import logo from "@/assets/logo.png";
 import {
   Tooltip,
   TooltipContent,
@@ -38,7 +39,10 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand & Mission */}
           <div className="space-y-6">
-            <h4 className="text-xl font-bold tracking-tight text-red-600">ULTIMATE PLATINUM</h4>
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Logo" className="h-10 w-10 object-contain" />
+              <h4 className="text-xl font-bold tracking-tight text-red-600">ULTIMATE PLATINUM</h4>
+            </div>
             <p className="text-muted-foreground leading-relaxed">
               Driving excellence across Africa and beyond. We provide premium automotive acquisition solutions,
               global sourcing, and strategic asset financing for the discerning client.

@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import BrandMarquee from "@/components/BrandMarquee";
 import { useToast } from "@/hooks/use-toast";
 import { getCurrentSale } from "@/lib/currentSale";
+import logo from "@/assets/logo.png";
 
 const Home = () => {
   const sale = getCurrentSale();
@@ -99,9 +100,19 @@ const Home = () => {
 
         <div className="container relative z-10 mx-auto px-4 text-center text-white">
           <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
-            <Badge variant="outline" className="text-red-500 border-red-500 bg-white/5 backdrop-blur-sm px-4 py-1.5 uppercase tracking-widest text-xs font-bold">
-              {sale.badge}
-            </Badge>
+            <div className="flex items-center justify-center gap-4">
+              <Badge variant="outline" className="text-red-500 border-red-500 bg-white/5 backdrop-blur-sm px-4 py-1.5 uppercase tracking-widest text-xs font-bold">
+                {sale.badge}
+              </Badge>
+              <div className="relative group">
+                <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
+                <img
+                  src={logo}
+                  alt="Logo"
+                  className="h-12 w-12 object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.5)] transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
+            </div>
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">
               Driving Excellence <br/>
               <span className="text-red-600">Across Africa & Beyond</span>
