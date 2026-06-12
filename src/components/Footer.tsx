@@ -95,7 +95,7 @@ const Footer = () => {
           <div className="bg-white dark:bg-zinc-900 p-6 shadow-sm border border-border space-y-4">
             <h4 className="text-sm font-bold uppercase tracking-widest mb-2">Primary Reach</h4>
             <button
-              onClick={() => window.open("https://maps.app.goo.gl/NjCJ26T5KXCEZVrM9", "_blank")}
+              onClick={() => window.open("https://maps.app.goo.gl/1v2VTUAFEFXu5eP68", "_blank")}
               className="flex items-start gap-3 text-left w-full hover:text-red-600 transition-colors group"
             >
               <MapPin className="w-5 h-5 text-red-600 mt-1" />
@@ -104,18 +104,18 @@ const Footer = () => {
                 <p className="text-xs text-muted-foreground group-hover:text-red-600">Muthithi Rd, Westlands<br/>Nairobi, Kenya</p>
               </div>
             </button>
-            <a href="tel:+254722827458" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
+            <a href="tel:+254751555544" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
               <Phone className="w-5 h-5 text-red-600" />
               <div>
-                <p className="font-bold">Hotline</p>
-                <p className="text-xs text-muted-foreground group-hover:text-red-600">0722 827 458</p>
+                <p className="font-bold">Main Sales Line</p>
+                <p className="text-xs text-muted-foreground group-hover:text-red-600">0751 555 544</p>
               </div>
             </a>
-            <a href="mailto:support@ultimateplatinumcarsltd.com" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
+            <a href="mailto:info@justiceultimateautomobiles.com" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
               <Mail className="w-5 h-5 text-red-600" />
               <div>
-                <p className="font-bold">Email</p>
-                <p className="text-xs text-muted-foreground group-hover:text-red-600 truncate">support@ultimateplatinumcarsltd.com</p>
+                <p className="font-bold">General Email</p>
+                <p className="text-xs text-muted-foreground group-hover:text-red-600 truncate">info@justiceultimateautomobiles.com</p>
               </div>
             </a>
           </div>
@@ -138,7 +138,7 @@ const Footer = () => {
               <Headphones className="h-6 w-6 text-red-600" />
               <div>
                 <p className="font-bold text-xs">24/7 SUPPORT</p>
-                <p className="text-[10px] text-muted-foreground">+254 722 827 458</p>
+                <p className="text-[10px] text-muted-foreground">+254 751 555 544</p>
               </div>
             </div>
           </div>
