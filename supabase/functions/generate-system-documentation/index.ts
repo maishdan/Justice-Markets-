@@ -110,7 +110,7 @@ async function gatherSystemMetadata(supabase: any) {
     version: "v2.0",
     developer: "Daniwest Tech Sol",
     developerContact: {
-      phone: "0701460110",
+      phone: "0722827458",
       email: "Daniwesttechnologies@gmail.com"
     },
     company: {
@@ -859,7 +859,7 @@ function generateDocumentationHTML(content: string): string {
     </div>
     <div style="margin-top: 60px; opacity: 0.7;">
       <p>Developed by Daniwest Tech Sol</p>
-      <p>Contact: Daniwesttechnologies@gmail.com | 0701460110</p>
+      <p>Contact: Daniwesttechnologies@gmail.com | 0722827458</p>
     </div>
   </div>
 
@@ -877,7 +877,7 @@ function generateDocumentationHTML(content: string): string {
   <!-- Footer -->
   <div class="footer">
     <p><strong>Ultimate Platinum Cars Ltd</strong> | www.ultimateplatinumcarsltd.com | Phone: 0722827458</p>
-    <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0701460110</p>
+    <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0722827458</p>
     <p>© ${new Date().getFullYear()} All Rights Reserved</p>
   </div>
 </body>

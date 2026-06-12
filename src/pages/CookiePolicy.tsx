@@ -74,7 +74,7 @@ const CookiePolicy = () => {
           </div>
 
           <div className="text-center pt-10 text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-             Ultimate Platinum Cars Ltd // Muthithi Rd, Westlands // Revision: UPC-COOK-2026
+             Justice Automotive Kenya // Muthithi Rd, Westlands // Revision: JAK-COOK-2026
           </div>
         </div>
       </div>

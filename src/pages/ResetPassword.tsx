@@ -493,10 +493,10 @@ const ResetPassword = () => {
         {/* Company Footer */}
         <div className="mt-8 pt-6 border-t border-border text-center">
           <p className="text-xs text-muted-foreground">
-            <strong>Ultimate Platinum Cars Ltd</strong>
+            <strong>Justice Automotive Kenya</strong>
           </p>
           <p className="text-xs text-muted-foreground">
-            Phone: 0736464646 | Website: www.ultimateplatinumcarsltd.com
+            Phone: 0722827458 | Website: www.justiceautomotivekenya.com
           </p>
         </div>
       </div>

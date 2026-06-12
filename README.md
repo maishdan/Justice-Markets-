@@ -1,30 +1,33 @@
-<<<<<<< HEAD
-<!-- Ultimate Platinum Cars Ltd System - FULL ENTERPRISE README -->
+<!-- Justice Automotive Kenya System - FULL ENTERPRISE README -->
 
 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 1100px; margin: auto; padding: 30px; background: rgba(0,0,0,0.85); border-radius: 20px; backdrop-filter: blur(25px); color: #ffffff; line-height: 1.8;">
 
-<h1 style="color:#00bfff;"> Ultimate Platinum Cars Ltd System (UPC)</h1>
+<div style="text-align: center; margin-bottom: 20px;">
+  <img src="https://justiceautomotivekenya.vercel.app/logo-brand.png" alt="Justice Automotive Kenya Logo" style="max-height: 150px; width: auto;">
+</div>
 
-<p><strong>Ultimate Systems • Trusted Car Masters • Enterprise Automotive Intelligence</strong></p>
+<h1 style="color:#00bfff; text-align: center;"> Justice Automotive Kenya System</h1>
+
+<p><strong>Justice Systems • Trusted Car Masters • Enterprise Automotive Intelligence</strong></p>
 
 ---
 
 <h2 style="color:#ffa500;"> Official Domains</h2>
 
-* 🌍 https://ultimateplatinumcarsltd.com
-* 🇰🇪 https://ultimateplatinumcarsltd.co.ke *(Launching Soon)*
+* 🌍 https://justiceautomotivekenya.com
+* 🇰🇪 https://justiceautomotivekenya.co.ke *(Launching Soon)*
 
 ---
 
 <h2 style="color:#ffa500;"> Company Overview</h2>
 
 <p>
-<strong>Ultimate Platinum Cars Ltd</strong> is a next-generation automotive and logistics technology company built by <strong>Daniwest Tech Sol</strong>.
+<strong>Justice Automotive Kenya</strong> is a next-generation automotive and logistics technology company built by <strong>Daniwest Tech Sol</strong>.
 </p>
 
 <ul>
 <li> Automotive Sales & Dealership Systems</li>
-<li> Logistics Division: <strong>Ultimate Corporate Logistics Kenya</strong></li>
+<li> Logistics Division: <strong>Justice Corporate Logistics Kenya</strong></li>
 <li> HR, Staff & Customer Ecosystem</li>
 <li> AI Business Intelligence Systems</li>
 <li> Advanced Cybersecurity Infrastructure</li>
@@ -247,7 +250,7 @@ G --> H[Auto Response System]
 
 <pre>
 git clone https://github.com/your-repo.git
-cd ultimate-platinum-cars-ltd
+cd justice-automotive-kenya
 npm install
 npm run dev
 </pre>
@@ -278,9 +281,8 @@ npm run dev
 <h2 style="color:#ffa500;">📞 CONTACT</h2>
 
 <p>
-📞 0736464646<br>
-📞 0701460110<br>
- support@ultimateplatinumcarsltd.com
+📞 0722827458<br>
+ support@justiceautomotivekenya.com
 </p>
 
 ---
@@ -288,7 +290,7 @@ npm run dev
 <h2 style="color:#ffa500;"> LICENSE</h2>
 
 <p>
-This system is proprietary and owned by <strong>Ultimate Platinum Cars Ltd</strong>.
+This system is proprietary and owned by <strong>Justice Automotive Kenya</strong>.
 Unauthorized use or distribution is strictly prohibited.
 </p>
 
@@ -299,7 +301,3 @@ Unauthorized use or distribution is strictly prohibited.
 </p>
 
 </div>
-=======
-# Ultimate-Platinum-Cars-Ltd
-Top Car Seller in East Africa
-

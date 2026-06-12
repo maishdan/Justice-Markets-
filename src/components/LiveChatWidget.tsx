@@ -17,7 +17,7 @@ export const LiveChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: 'Hello! Welcome to Ultimate Platinum Cars Ltd. How can I help you today?',
+      text: 'Hello! Welcome to Justice Automotive Kenya. How can I help you today?',
       sender: 'agent',
       timestamp: new Date()
     }

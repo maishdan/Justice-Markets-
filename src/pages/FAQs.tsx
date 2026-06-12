@@ -38,11 +38,11 @@ const FAQs = () => {
             <Accordion type="single" collapsible className="w-full space-y-4">
               <AccordionItem value="certified" className="bg-white dark:bg-zinc-900 border border-border px-6 py-2 shadow-sm rounded-none">
                 <AccordionTrigger className="text-lg font-bold uppercase tracking-tight hover:no-underline hover:text-red-600 transition-colors">
-                  Is Ultimate Platinum Cars Ltd certified?
+                  Is Justice Automotive Kenya certified?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
                   <p className="mb-4">
-                    Yes. Ultimate Platinum Cars Ltd is a fully certified automotive enterprise in Kenya, operating under strict regulatory compliance and recognized business standards.
+                    Yes. Justice Automotive Kenya is a fully certified automotive enterprise in Kenya, operating under strict regulatory compliance and recognized business standards.
                   </p>
                   <Button
                     onClick={handleCertificateClick}

@@ -93,11 +93,11 @@ const SalesProspects = () => {
         body: {
           type: "prospect_reminder",
           to: prospect.email,
-          subject: "Follow-Up from Ultimate Platinum Cars Ltd",
+          subject: "Follow-Up from Justice Automotive Kenya",
           html: `
             <div style="font-family:Arial;max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">
               <div style="background:linear-gradient(135deg,#f59e0b,#ea580c);padding:30px;text-align:center">
-                <h1 style="color:#fff;margin:0">🚗 Ultimate Platinum Cars Ltd</h1>
+                <h1 style="color:#fff;margin:0">🚗 Justice Automotive Kenya</h1>
               </div>
               <div style="padding:30px">
                 <h2 style="color:#1f2937">Hello ${prospect.name}! 👋</h2>
@@ -113,11 +113,11 @@ const SalesProspects = () => {
                   </a>
                 </div>
                 <div style="background:#f9fafb;padding:20px;border-radius:8px;margin-top:20px">
-                  <p style="color:#6b7280;margin:0">📍 Westlands, Muthithi Road, Nairobi<br>📞 <a href="tel:0736464646" style="color:#f59e0b">0736464646</a></p>
+                  <p style="color:#6b7280;margin:0">📍 Westlands, Muthithi Road, Nairobi<br>📞 <a href="tel:0722827458" style="color:#f59e0b">0722827458</a></p>
                 </div>
               </div>
               <div style="background:#1f2937;padding:20px;text-align:center">
-                <p style="color:#9ca3af;margin:0;font-size:13px">© 2026 Ultimate Platinum Cars Ltd</p>
+                <p style="color:#9ca3af;margin:0;font-size:13px">© 2026 Justice Automotive Kenya</p>
               </div>
             </div>
           `,

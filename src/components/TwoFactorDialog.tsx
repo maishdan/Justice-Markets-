@@ -269,7 +269,7 @@ export const TwoFactorDialog = ({
         }
 
         await NativeBiometric.verifyIdentity({
-          reason: "Log in securely to your Ultimate Platinum Cars Ltd account",
+          reason: "Log in securely to your Justice Automotive Kenya account",
           title: "Biometric Authentication",
           subtitle: "Verify your identity using fingerprint or Face ID",
           description: "Place your finger on the device sensor to continue",

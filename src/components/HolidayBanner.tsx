@@ -187,7 +187,7 @@ const HolidayBanner = () => {
             </span>
             <span className="text-white/50 text-xs px-3">•</span>
             <span className="text-yellow-300 font-bold text-xs md:text-sm px-4 drop-shadow-lg animate-pulse">
-              🎁 Get Exclusive Offers at Ultimate Platinum Cars Ltd as we celebrate {holiday.name}! 🎁
+              🎁 Get Exclusive Offers at Justice Automotive Kenya as we celebrate {holiday.name}! 🎁
             </span>
             <span className="text-white/50 text-xs px-3">•</span>
             <span className="text-white/80 text-xs italic px-4 drop-shadow-md">
@@ -203,7 +203,7 @@ const HolidayBanner = () => {
             </span>
             <span className="text-white/50 text-xs px-3">•</span>
             <span className="text-yellow-300 font-bold text-xs md:text-sm px-4 drop-shadow-lg animate-pulse">
-              🎁 Get Exclusive Offers at Ultimate Platinum Cars Ltd as we celebrate {holiday.name}! 🎁
+              🎁 Get Exclusive Offers at Justice Automotive Kenya as we celebrate {holiday.name}! 🎁
             </span>
             <span className="text-white/50 text-xs px-3">•</span>
             <span className="text-white/80 text-xs italic px-4 drop-shadow-md">

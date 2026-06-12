@@ -335,8 +335,8 @@ const AdminDashboard = () => {
             <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
               <div className="flex items-center gap-2 sm:gap-4 min-w-0">
                 <SidebarTrigger />
-                <img src={logo} alt="Ultimate Platinum Cars Ltd" className="h-8 sm:h-10 w-auto shrink-0" />
-                <h1 className="text-sm sm:text-xl font-bold truncate hidden sm:block">Ultimate Platinum Cars Ltd Admin Dashboard</h1>
+                <img src="/logo-brand.png" alt="Justice Automotive Kenya" className="h-8 sm:h-10 w-auto shrink-0" />
+                <h1 className="text-sm sm:text-xl font-bold truncate hidden sm:block">Justice Automotive Kenya Admin Dashboard</h1>
                 <h1 className="text-sm font-bold truncate sm:hidden">Admin Dashboard</h1>
               </div>
               <div className="flex items-center gap-1 sm:gap-2 flex-wrap">

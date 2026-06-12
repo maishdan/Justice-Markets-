@@ -45,7 +45,7 @@ const PayrollManagement = () => {
 
   const generatePayslip = async (payrollItem: any) => {
     const doc = new jsPDF();
-    const companyName = "Ultimate Platinum Cars Ltd";
+    const companyName = "Justice Automotive Kenya";
     
     // Header
     doc.setFontSize(20);

@@ -77,27 +77,27 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Direct Hotline",
-      value: "0736 464 646",
-      href: "tel:+254736464646",
+      value: "0722 827 458",
+      href: "tel:+254722827458",
     },
     {
       icon: MessageCircle,
       title: "WhatsApp Support",
-      value: "0736 464 646",
-      href: "https://wa.me/254736464646",
+      value: "0722 827 458",
+      href: "https://wa.me/254722827458",
     },
     {
       icon: Headphones,
       title: "24/7 Concierge",
-      value: "0736 464 646",
-      href: "tel:+254736464646",
+      value: "0722 827 458",
+      href: "tel:+254722827458",
     },
   ];
 
   const departments = [
-    { icon: Mail, label: "General Inquiries", email: "info@ultimateplatinumcarsltd.com", color: "text-blue-500" },
-    { icon: Headphones, label: "Customer Support", email: "support@ultimateplatinumcarsltd.com", color: "text-green-500" },
-    { icon: ShoppingBag, label: "Sales Department", email: "sales@ultimateplatinumcarsltd.com", color: "text-amber-500" },
+    { icon: Mail, label: "General Inquiries", email: "info@justiceautomotivekenya.com", color: "text-blue-500" },
+    { icon: Headphones, label: "Customer Support", email: "support@justiceautomotivekenya.com", color: "text-green-500" },
+    { icon: ShoppingBag, label: "Sales Department", email: "sales@justiceautomotivekenya.com", color: "text-amber-500" },
   ];
 
   return (
@@ -258,22 +258,22 @@ const Contact = () => {
             {/* Quick Reach */}
             <div className="bg-zinc-950 text-white p-8 space-y-6">
               <h3 className="text-xl font-bold uppercase tracking-tight">Rapid Communications</h3>
-              <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+              <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
                 <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">WhatsApp Console</p>
-                  <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 736 464 646</p>
+                  <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 722 827 458</p>
                 </div>
               </a>
-              <a href="tel:+254736464646" className="flex items-center gap-4 group">
+              <a href="tel:+254722827458" className="flex items-center gap-4 group">
                 <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Voice Terminal</p>
-                  <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 736 464 646</p>
+                  <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 722 827 458</p>
                 </div>
               </a>
             </div>

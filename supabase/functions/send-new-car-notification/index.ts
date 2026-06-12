@@ -257,7 +257,7 @@ serve(async (req: Request) => {
                 Justice Vincent: 0722827458
               </p>
               <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
-                Daniel Maina: 0701460110
+                Daniel Maina: 0722827458
               </p>
             </td>
           </tr>
@@ -365,7 +365,7 @@ ${carData.transmission ? `⚙️ Transmission: ${carData.transmission}` : ''}
 
 📞 Contact Us:
 Justice Vincent: 0722827458
-Daniel Maina: 0701460110
+Daniel Maina: 0722827458
 
 🌐 www.justiceultimateautomobiles.com`;
 

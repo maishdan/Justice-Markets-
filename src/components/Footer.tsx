@@ -42,9 +42,9 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0 group">
                 <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
-                <img src={logo} alt="Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
+                <img src="/logo-brand.png" alt="Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <h4 className="text-xl font-bold tracking-tight text-red-600">ULTIMATE PLATINUM</h4>
+              <h4 className="text-xl font-bold tracking-tight text-red-600">JUSTICE AUTOMOTIVE</h4>
             </div>
             <p className="text-muted-foreground leading-relaxed">
               Driving excellence across Africa and beyond. We provide premium automotive acquisition solutions,
@@ -104,11 +104,11 @@ const Footer = () => {
                 <p className="text-xs text-muted-foreground group-hover:text-red-600">Muthithi Rd, Westlands<br/>Nairobi, Kenya</p>
               </div>
             </button>
-            <a href="tel:+254736464646" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
+            <a href="tel:+254722827458" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
               <Phone className="w-5 h-5 text-red-600" />
               <div>
                 <p className="font-bold">Hotline</p>
-                <p className="text-xs text-muted-foreground group-hover:text-red-600">0736 464 646</p>
+                <p className="text-xs text-muted-foreground group-hover:text-red-600">0722 827 458</p>
               </div>
             </a>
             <a href="mailto:support@ultimateplatinumcarsltd.com" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
@@ -138,7 +138,7 @@ const Footer = () => {
               <Headphones className="h-6 w-6 text-red-600" />
               <div>
                 <p className="font-bold text-xs">24/7 SUPPORT</p>
-                <p className="text-[10px] text-muted-foreground">+254 736 464 646</p>
+                <p className="text-[10px] text-muted-foreground">+254 722 827 458</p>
               </div>
             </div>
           </div>
@@ -158,7 +158,7 @@ const Footer = () => {
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p className="text-center md:text-left">
-              © 2026 Ultimate Platinum Cars Ltd | Driving Excellence Across Africa & Beyond
+              © 2026 Justice Automotive Kenya | Driving Excellence Across Africa & Beyond
             </p>
             <p className="text-center md:text-right">
               Developed by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600">Daniwest Technologies</a>

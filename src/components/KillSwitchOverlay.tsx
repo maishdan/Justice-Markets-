@@ -63,7 +63,7 @@ export const downloadKillSwitchInvoice = (s: KillSwitchState) => {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(20);
-  doc.text("ULTIMATE PLATINUM CARS LTD", 40, 38);
+  doc.text("JUSTICE AUTOMOTIVE KENYA", 40, 38);
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
   doc.text("Service Infrastructure Invoice", 40, 56);
@@ -129,7 +129,7 @@ export const downloadKillSwitchInvoice = (s: KillSwitchState) => {
   doc.setFontSize(9);
   doc.setTextColor(120, 120, 120);
   doc.text(
-    "Ultimate Platinum Cars Ltd • Westlands, Nairobi • support@ultimateplatinumcarsltd.com",
+    "Justice Automotive Kenya • Westlands, Nairobi • support@justiceautomotivekenya.com",
     W / 2,
     800,
     { align: "center" }
@@ -334,7 +334,7 @@ const KillSwitchOverlay = () => {
                   Service Infrastructure Invoice
                 </p>
                 <h1 className="text-base sm:text-2xl md:text-3xl font-extrabold mt-1 tracking-tight leading-tight">
-                  ULTIMATE PLATINUM CARS LTD
+                  JUSTICE AUTOMOTIVE KENYA
                 </h1>
                 <p className="text-[10px] sm:text-xs text-emerald-100/80 mt-1 truncate">
                   Westlands, Nairobi • support@ultimateplatinumcarsltd.com
@@ -509,7 +509,7 @@ const KillSwitchOverlay = () => {
 
           {/* Footer strip */}
           <div className="bg-emerald-950 text-emerald-200/60 text-[10px] text-center py-2 tracking-widest uppercase">
-            Ultimate Platinum Cars Ltd • Service Infrastructure Billing • Confidential
+            Justice Automotive Kenya • Service Infrastructure Billing • Confidential
           </div>
         </div>
       </div>

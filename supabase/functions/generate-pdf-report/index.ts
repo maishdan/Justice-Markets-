@@ -418,7 +418,7 @@ serve(async (req) => {
           <div class="footer">
             <p><strong>Justice Ultimate Automobiles</strong></p>
             <p>Generated on ${new Date().toLocaleString()}</p>
-            <p>Contact: Justice Vincent (GM) - 0722827458 | Daniel Maina (Sales Manager) - 0701460110</p>
+            <p>Contact: Justice Vincent (GM) - 0722827458 | Daniel Maina (Sales Manager) - 0722827458</p>
             <p>Nairobi, Kenya | www.justiceultimateautomobiles.com</p>
           </div>
         </div>

@@ -1,5 +1,5 @@
 const FloatingWhatsApp = () => {
-  const phoneNumber = "254736464646";
+  const phoneNumber = "254722827458";
   const message = "Hello! I'm interested in your vehicles.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

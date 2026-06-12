@@ -266,7 +266,7 @@ export const PaymentMethodsModal = ({ open, onOpenChange }: PaymentMethodsModalP
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary mt-0.5" />
                   <div>
-                    <p className="font-semibold">Ultimate Platinum Cars Ltd</p>
+                    <p className="font-semibold">Justice Automotive Kenya</p>
                     <p className="text-sm text-muted-foreground">Mpesi Lane 11, Westlands, Nairobi</p>
                     <a 
                       href="https://maps.app.goo.gl/92DgyWn62UNSR26p8" 
@@ -280,7 +280,7 @@ export const PaymentMethodsModal = ({ open, onOpenChange }: PaymentMethodsModalP
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-primary" />
-                  <a href="tel:0736464646" className="text-sm hover:text-primary">0736 464 646</a>
+                  <a href="tel:0722827458" className="text-sm hover:text-primary">0722 827 458</a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-primary" />

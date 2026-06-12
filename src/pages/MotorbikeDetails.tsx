@@ -72,13 +72,13 @@ const MotorbikeDetails = () => {
         { make: bike.make, model: bike.model, year: bike.year },
         `${bike.stock_id || bike.id}_image_${idx + 1}.jpg`
       );
-      toast({ title: "Image Downloaded", description: "Saved with Ultimate Platinum watermark" });
+      toast({ title: "Image Downloaded", description: "Saved with Justice Automotive watermark" });
     } catch {
       toast({ title: "Download Failed", variant: "destructive" });
     }
   };
 
-  const enquireUrl = `https://wa.me/254736464646?text=${encodeURIComponent(`Hi, I'm interested in the ${bike.year} ${bike.make} ${bike.model} (${bike.stock_id || bike.id})`)}`;
+  const enquireUrl = `https://wa.me/254722827458?text=${encodeURIComponent(`Hi, I'm interested in the ${bike.year} ${bike.make} ${bike.model} (${bike.stock_id || bike.id})`)}`;
 
   return (
     <div className="min-h-screen bg-background select-none">

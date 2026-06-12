@@ -296,7 +296,7 @@ const MobileAppDownload = ({ variant = "full" }: Props) => {
           <Smartphone className="h-6 w-6 text-primary" />
           <h3 className="text-2xl font-bold">Get Our Mobile App</h3>
           <span className="ml-auto inline-flex items-center gap-1 text-xs bg-green-500/15 text-green-700 dark:text-green-400 px-2 py-1 rounded-full">
-            <ShieldCheck className="h-3 w-3" /> Verified by Ultimate Platinum
+            <ShieldCheck className="h-3 w-3" /> Verified by Justice Automotive
           </span>
         </div>
         <p className="text-muted-foreground mb-6 max-w-2xl">

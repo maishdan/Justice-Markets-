@@ -128,7 +128,7 @@ const SMSManagement = () => {
       const { data, error } = await supabase.functions.invoke("send-sms", {
         body: {
           phone: testPhone,
-          message: "This is a test SMS from Ultimate Platinum Cars Ltd SMS system. If you received this, SMS is working correctly!",
+          message: "This is a test SMS from Justice Automotive Kenya SMS system. If you received this, SMS is working correctly!",
           sms_type: "test",
         },
       });
@@ -296,7 +296,7 @@ const SMSManagement = () => {
                         onChange={(e) =>
                           setSettings((prev) => (prev ? { ...prev, admin_phone: e.target.value } : null))
                         }
-                        placeholder="0736464646"
+                        placeholder="0722827458"
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">Receives staff alerts and notifications</p>
@@ -378,7 +378,7 @@ const SMSManagement = () => {
                       id="test_phone"
                       value={testPhone}
                       onChange={(e) => setTestPhone(e.target.value)}
-                      placeholder="0736464646"
+                      placeholder="0722827458"
                       className="max-w-xs"
                     />
                     <Button onClick={sendTestSMS} disabled={sendingTest}>
@@ -396,14 +396,14 @@ const SMSManagement = () => {
                     </Button>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Enter a Kenyan phone number (e.g., 0736464646 or 722827458)
+                    Enter a Kenyan phone number (e.g., 0722827458)
                   </p>
                 </div>
 
                 <div className="bg-muted p-4 rounded-lg">
                   <p className="text-sm font-medium mb-2">Test Message Preview:</p>
                   <p className="text-sm text-muted-foreground">
-                    "This is a test SMS from Ultimate Platinum Cars Ltd SMS system. If you received this,
+                    "This is a test SMS from Justice Automotive Kenya SMS system. If you received this,
                     SMS is working correctly!"
                   </p>
                 </div>

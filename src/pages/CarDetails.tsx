@@ -295,7 +295,7 @@ const CarDetails = () => {
             {/* Action Buttons */}
             <div className="flex flex-col gap-4 pt-6">
               <a
-                href={`https://wa.me/254736464646?text=Interested in ${car.year} ${car.make} ${car.model} (Stock ID: ${car.stock_id})`}
+                href={`https://wa.me/254722827458?text=Interested in ${car.year} ${car.make} ${car.model} (Stock ID: ${car.stock_id})`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -304,7 +304,7 @@ const CarDetails = () => {
                 </Button>
               </a>
               <div className="grid grid-cols-2 gap-4">
-                <a href="tel:+254736464646" className="block">
+                <a href="tel:+254722827458" className="block">
                   <Button variant="outline" size="lg" className="w-full h-14 font-bold border-border rounded-none gap-2">
                     <Phone className="h-5 w-5 text-red-600" /> Direct Call
                   </Button>
@@ -335,7 +335,7 @@ const CarDetails = () => {
               {[
                 { label: "Engine Intelligence", value: car.engine || "Standard Configuration" },
                 { label: "Drivetrain Logic", value: car.drive_type || "AWD System" },
-                { label: "Identification ID", value: car.stock_id || "UPC-UNIT-000" },
+                { label: "Identification ID", value: car.stock_id || "JAK-UNIT-000" },
                 { label: "Statutory Status", value: "Verified / Ready for Transfer" }
               ].map((spec, idx) => (
                 <div key={idx} className="flex justify-between items-center border-b border-zinc-100 dark:border-zinc-800 pb-2">
@@ -352,7 +352,7 @@ const CarDetails = () => {
            <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-600/10 rounded-full blur-3xl -ml-32 -mb-32" />
            <div className="relative z-10 max-w-4xl mx-auto space-y-8">
               <ShieldCheck className="w-16 h-16 text-red-600 mx-auto mb-8" />
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight">The <span className="text-red-600">Ultimate</span> Verification Protocol</h2>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight">The <span className="text-red-600">Justice</span> Verification Protocol</h2>
               <p className="text-zinc-400 text-lg leading-relaxed">
                 Every unit in our archive undergoes a 150-point professional inspection. We guarantee chassis integrity,
                 mileage authenticity, and complete statutory documentation for all acquisitions.

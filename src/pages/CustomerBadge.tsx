@@ -132,13 +132,13 @@ const CustomerBadge = () => {
           {/* Badge Content */}
           <div className="relative p-12 text-center">
             <div className="mb-6">
-              <img src={logo} alt="Ultimate Platinum Cars Ltd" className="h-24 mx-auto" />
+              <img src="/logo-brand.png" alt="Justice Automotive Kenya" className="h-24 mx-auto" />
             </div>
 
             <h1 className="text-4xl font-bold text-foreground mb-2">
               {badge.badge_type.toUpperCase()} BADGE
             </h1>
-            <p className="text-muted-foreground mb-8">Ultimate Platinum Cars Ltd</p>
+            <p className="text-muted-foreground mb-8">Justice Automotive Kenya</p>
 
             <div className="space-y-4 mb-8">
               <div className="glass-strong p-6 rounded-lg">
@@ -175,7 +175,7 @@ const CustomerBadge = () => {
         </Card>
 
         <p className="text-center text-sm text-muted-foreground mt-6">
-          This badge certifies your membership with Ultimate Platinum Cars Ltd
+          This badge certifies your membership with Justice Automotive Kenya
         </p>
       </div>
     </div>

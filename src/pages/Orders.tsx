@@ -235,7 +235,7 @@ const Orders = () => {
       doc.setFontSize(22);
       doc.setFont("helvetica", "bold");
       doc.setTextColor(...brandRed);
-      doc.text("ULTIMATE PLATINUM CARS LTD", 55, 18);
+      doc.text("JUSTICE AUTOMOTIVE KENYA", 55, 18);
       
       // Subtitle
       doc.setFontSize(14);
@@ -300,7 +300,7 @@ const Orders = () => {
         doc.setFontSize(55);
         doc.setTextColor(240, 240, 240);
         doc.setFont("helvetica", "bold");
-        doc.text("ULTIMATE PLATINUM CARS LTD", pageWidth / 2, pageHeight / 2, {
+        doc.text("JUSTICE AUTOMOTIVE KENYA", pageWidth / 2, pageHeight / 2, {
           align: "center",
           angle: 45,
         });
@@ -314,7 +314,7 @@ const Orders = () => {
         doc.setFontSize(8);
         doc.setFont("helvetica", "normal");
         doc.setTextColor(100, 100, 100);
-        doc.text("Ultimate Platinum Cars Ltd | Premier Car Dealership in Kenya", 14, pageHeight - 20);
+        doc.text("Justice Automotive Kenya | Premier Car Dealership in Kenya", 14, pageHeight - 20);
         doc.text("Phone: 0736 464 646 | 0736 464 646", 14, pageHeight - 15);
         doc.text("Email: info@ultimateplatinumcarsltd.com | Web: www.ultimateplatinumcarsltd.com", 14, pageHeight - 10);
         

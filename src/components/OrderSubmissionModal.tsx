@@ -130,7 +130,7 @@ export const OrderSubmissionModal = ({ open, onOpenChange, car }: OrderSubmissio
             </p>
             <div className="bg-accent/50 p-4 rounded-lg space-y-2">
               <p className="text-sm font-medium">For more information, contact us:</p>
-              <p className="text-sm">📞 Phone: 0736464646</p>
+              <p className="text-sm">📞 Phone: 0722827458</p>
               <p className="text-sm">📧 Email: support@ultimateplatinumcarsltd.com</p>
               <p className="text-sm text-muted-foreground">Response within 24 hours ⏳</p>
             </div>
@@ -172,7 +172,7 @@ export const OrderSubmissionModal = ({ open, onOpenChange, car }: OrderSubmissio
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               required
-              placeholder="0736464646"
+              placeholder="0722827458"
             />
           </div>
 

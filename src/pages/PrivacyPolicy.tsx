@@ -97,7 +97,7 @@ const PrivacyPolicy = () => {
           </div>
 
           <div className="text-center pt-10 text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-             Ultimate Platinum Cars Ltd // Muthithi Rd, Westlands // Revision: UPC-PRIV-2026
+             Justice Automotive Kenya // Muthithi Rd, Westlands // Revision: JAK-PRIV-2026
           </div>
         </div>
       </div>

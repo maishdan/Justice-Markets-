@@ -111,7 +111,7 @@ const Home = () => {
           <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
             <div className="flex flex-col items-center justify-center gap-4">
               <p className="text-red-500 font-bold uppercase tracking-[0.3em] text-sm animate-pulse">
-                {greeting}, Welcome to the Platinum Experience
+                {greeting}, Welcome to Justice Automotive Kenya
               </p>
               <div className="flex items-center gap-4">
                 <Badge variant="outline" className="text-red-500 border-red-500 bg-white/5 backdrop-blur-sm px-4 py-1.5 uppercase tracking-widest text-xs font-bold">
@@ -120,7 +120,7 @@ const Home = () => {
                 <div className="relative group">
                   <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
                   <img
-                    src={logo}
+                    src="/logo-brand.png"
                     alt="Logo"
                     className="h-12 w-12 object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.5)] transition-transform duration-500 group-hover:scale-110"
                   />
@@ -129,7 +129,7 @@ const Home = () => {
             </div>
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">
               Driving Excellence <br/>
-              <span className="text-red-600">Across Africa & Beyond</span>
+              <span className="text-red-600">Justice Automotive Kenya</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto font-light leading-relaxed">
               Experience the pinnacle of automotive acquisition. Premium inventory,
@@ -298,7 +298,7 @@ const Home = () => {
         <div className="bg-red-600 p-12 md:p-20 text-center text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl" />
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">Ready to Experience <br/>The Platinum Standard?</h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">Ready to Experience <br/>The Ultimate Standard?</h2>
             <p className="text-white/80 text-lg">Connect with our specialists today and secure your automotive future.</p>
             <div className="flex flex-wrap gap-4 justify-center pt-6">
               <Button size="lg" className="bg-white text-red-600 hover:bg-zinc-100 px-10 h-14 font-bold rounded-none" onClick={() => navigate("/contact")}>

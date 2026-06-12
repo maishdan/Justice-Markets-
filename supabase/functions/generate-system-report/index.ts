@@ -200,7 +200,7 @@ async function gatherSystemData(supabase: any) {
     developerInfo: {
       company: "Daniwest Tech Sol",
       email: "Daniwesttechnologies@gmail.com",
-      phone: "0701460110"
+      phone: "0722827458"
     }
   };
 }
@@ -684,7 +684,7 @@ function generateReportHTML(content: string, data: any): string {
     
     <div style="margin-top: 60px; opacity: 0.7;">
       <p>Developed by Daniwest Tech Sol</p>
-      <p>Contact: Daniwesttechnologies@gmail.com | 0701460110</p>
+      <p>Contact: Daniwesttechnologies@gmail.com | 0722827458</p>
     </div>
   </div>
 
@@ -702,7 +702,7 @@ function generateReportHTML(content: string, data: any): string {
   <!-- Footer -->
   <div class="footer">
     <p><strong>Ultimate Platinum Cars Ltd</strong> | www.ultimateplatinumcarsltd.com | Phone: 0722827458</p>
-    <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0701460110</p>
+    <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0722827458</p>
     <p>© ${new Date().getFullYear()} All Rights Reserved | Generated using AI-Powered Analysis</p>
   </div>
 </body>
