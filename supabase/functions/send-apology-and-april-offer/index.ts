@@ -95,7 +95,7 @@ serve(async (req: Request) => {
   </td></tr>
   <tr><td style="background:#1f2937;padding:22px 28px;text-align:center;">
     <p style="color:#9ca3af;font-size:12px;margin:0 0 6px;"><strong>Justice Ultimate Automobiles</strong></p>
-    <p style="color:#9ca3af;font-size:12px;margin:0;">📞 0722 827 458 &nbsp;|&nbsp; 🌐 www.justiceultimateautomobiles.com</p>
+    <p style="color:#9ca3af;font-size:12px;margin:0;">📞 0751 555 544 &nbsp;|&nbsp; 🌐 www.justiceultimateautomobiles.com</p>
     <p style="color:#6b7280;font-size:11px;margin:10px 0 0;">Westlands, Nairobi, Kenya</p>
   </td></tr>
 </table>

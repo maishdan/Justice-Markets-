@@ -152,7 +152,7 @@ const handler = async (req: Request): Promise<Response> => {
           </div>
           <div class="footer">
             <p><strong>Justice Ultimate Automobiles</strong></p>
-            <p>Phone: 0722 827 458 | 0701 460 110</p>
+            <p>Phone: 0751 555 544 | 0701 460 110</p>
             <p>Email: <a href="mailto:info@justiceultimateautomobiles.com">info@justiceultimateautomobiles.com</a></p>
           </div>
         </div>

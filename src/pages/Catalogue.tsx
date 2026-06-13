@@ -71,6 +71,14 @@ const Catalogue = () => {
   const [fullscreen, setFullscreen] = useState<{ images: string[]; title: string } | null>(null);
 
   useEffect(() => {
+    document.title = "Cars for Sale in Kenya – Buy Affordable Used Cars | Justice Automotive Kenya";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", "Browse our extensive catalogue of verified cars for sale in Nairobi and across Kenya. From Toyota to Mercedes, we source only the best units with flexible payment plans.");
+    }
+  }, []);
+
+  useEffect(() => {
     const q = searchQuery.trim();
     if (!q) return;
     const t = setTimeout(() => {
@@ -196,12 +204,12 @@ const Catalogue = () => {
             Experience premium automotive acquisition with our verified live archive. Up to 90% asset financing available.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-             <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer">
+             <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer">
                 <Button className="bg-red-600 hover:bg-red-700 text-white font-bold h-12 px-8 rounded-none">
                   WhatsApp Specialist
                 </Button>
              </a>
-             <a href="tel:+254736464646">
+             <a href="tel:+254751555544">
                 <Button variant="outline" className="border-border font-bold h-12 px-8 rounded-none">
                   Call Now
                 </Button>
@@ -313,7 +321,7 @@ const Catalogue = () => {
                     </div>
                     <div className="grid grid-cols-2 gap-3 mt-auto">
                       <Button variant="outline" className="h-11 font-bold text-xs uppercase tracking-widest border-border hover:bg-zinc-50 rounded-none" onClick={() => navigate(`/car/${car.id}`)}>Details</Button>
-                      <a href={`https://wa.me/254736464646?text=Interested in ${car.year} ${car.make} ${car.model}`} target="_blank" rel="noopener noreferrer" className="block">
+                      <a href={`https://wa.me/254722827458?text=Interested in ${car.year} ${car.make} ${car.model}`} target="_blank" rel="noopener noreferrer" className="block">
                         <Button className="w-full h-11 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest rounded-none">WhatsApp</Button>
                       </a>
                     </div>

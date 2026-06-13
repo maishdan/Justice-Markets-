@@ -93,7 +93,7 @@ serve(async (req: Request) => {
       
       <div class="footer">
         <p><strong>Justice Ultimate Automobiles</strong></p>
-        <p>📞 0722 827 458 | 📧 info@justiceultimateautomobiles.com</p>
+        <p>📞 0751 555 544 | 📧 info@justiceultimateautomobiles.com</p>
         <p>Trusted. Reliable. With you every step of the way.</p>
       </div>
     </div>
@@ -155,7 +155,7 @@ Your invoice is ready:
 💰 *Amount Due: ${formatCurrency(invoice.grand_total)}*
 
 For payment or queries:
-📞 0722 827 458
+📞 0751 555 544
 🌐 www.justiceultimateautomobiles.com
 
 Thank you for choosing us!

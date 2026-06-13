@@ -134,7 +134,7 @@ export const LiveChatWidget = () => {
                   variant="ghost"
                   size="sm"
                   className="text-xs"
-                  onClick={() => window.open('https://wa.me/254736464646', '_blank')}
+                  onClick={() => window.open('https://wa.me/254722827458', '_blank')}
                 >
                   <MessageCircle className="h-3 w-3 mr-1" />
                   WhatsApp

@@ -141,7 +141,7 @@ serve(async (req: Request) => {
     const barcodeBase64 = btoa(unescape(encodeURIComponent(barcodeSVG)));
 
     // Company logo URL
-    const logoUrl = "https://www.ultimateplatinumcarsltd.com/images/company-logo.png";
+    const logoUrl = "https://www.justiceultimateautomobiles.com/images/company-logo.png";
 
     // Generate items rows
     const itemsRows = data.items.map((item, index) => `
@@ -495,7 +495,7 @@ serve(async (req: Request) => {
     <div class="footer">
       <p class="footer-company">Justice Ultimate Automobiles | Premier Car Dealership in Kenya</p>
       <p class="footer-contacts">
-        📞 Phone: 0722 827 458 | 0751555544<br>
+        📞 Phone: 0751 555 544 | 0722 827 458<br>
         ✉️ Email: info@justiceultimateautomobiles.com<br>
         🌐 Web: www.justiceultimateautomobiles.com
       </p>

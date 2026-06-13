@@ -21,7 +21,7 @@ const BrandMarquee = () => {
 
   return (
     <div className="overflow-hidden">
-      <div className="flex animate-marquee gap-8 items-center">
+      <div className="flex animate-[marquee_150s_linear_infinite] hover:[animation-play-state:paused] gap-8 items-center">
         {[...Array(2)].map((_, groupIndex) => (
           <div key={groupIndex} className="flex gap-8 items-center flex-shrink-0">
             {brands.map((brand) => (

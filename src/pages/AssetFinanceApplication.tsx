@@ -228,7 +228,7 @@ const AssetFinanceApplication = () => {
                     <FormField control={form.control} name="phone" render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Contact Hotline</FormLabel>
-                        <FormControl><Input placeholder="0736 464 646" {...field} className="bg-zinc-50 dark:bg-zinc-800 border-border rounded-none h-12" /></FormControl>
+                        <FormControl><Input placeholder="0751 555 544" {...field} className="bg-zinc-50 dark:bg-zinc-800 border-border rounded-none h-12" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )} />
@@ -373,8 +373,8 @@ const AssetFinanceApplication = () => {
 
               <div className="pt-8 border-t border-white/10">
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-red-600 mb-4">Direct Concierge</h4>
-                <p className="text-lg font-bold">+254 736 464 646</p>
-                <p className="text-[10px] text-zinc-500 font-bold uppercase mt-1">support@ultimateplatinumcarsltd.com</p>
+                <p className="text-lg font-bold">+254 751 555 544</p>
+                <p className="text-[10px] text-zinc-500 font-bold uppercase mt-1">support@justiceultimateautomobiles.com</p>
               </div>
             </div>
 

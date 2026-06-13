@@ -117,7 +117,7 @@ const handler = async (req: Request): Promise<Response> => {
                       Justice Ultimate Automobiles
                     </p>
                     <p style="margin: 0 0 5px 0; font-size: 14px; color: #9ca3af;">
-                      📞 0722 827 458 | 0701 460 110
+                      📞 0751 555 544 | 0701 460 110
                     </p>
                     <p style="margin: 0 0 5px 0; font-size: 14px; color: #9ca3af;">
                       📧 info@justiceultimateautomobiles.com

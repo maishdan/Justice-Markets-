@@ -115,7 +115,7 @@ export const PaymentReceiptsTab = () => {
     doc.setTextColor(100, 100, 100);
     doc.setFont("helvetica", "normal");
     doc.text("Premier Car Dealership in Kenya", 60, 25);
-    doc.text("Phone: 0722 827 458 | Email: info@justiceautomotivekenya.com", 60, 30);
+    doc.text("Phone: 0751 555 544 | Email: info@justiceultimateautomobiles.com", 60, 30);
     
     // Separator line
     doc.setDrawColor(...brandRed);
@@ -233,7 +233,7 @@ export const PaymentReceiptsTab = () => {
     doc.setTextColor(100, 100, 100);
     doc.setFont("helvetica", "normal");
     doc.text("Thank you for your business!", pageWidth / 2, pageHeight - 28, { align: "center" });
-    doc.text("Justice Automotive Kenya | www.justiceautomotivekenya.com", pageWidth / 2, pageHeight - 22, { align: "center" });
+    doc.text("Justice Automotive Kenya | www.justiceultimateautomobiles.com", pageWidth / 2, pageHeight - 22, { align: "center" });
     doc.text("This is a computer-generated receipt and does not require a signature.", pageWidth / 2, pageHeight - 16, { align: "center" });
     
     // Watermark

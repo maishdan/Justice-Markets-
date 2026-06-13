@@ -105,7 +105,7 @@ serve(async (req) => {
                   <h3 style="color: #374151; margin: 0 0 15px; font-size: 16px;">📍 Visit Our Showroom</h3>
                   <p style="color: #6b7280; margin: 0 0 10px; line-height: 1.6;">
                     <strong>Location:</strong> Westlands, Muthithi Road, Nairobi, Kenya<br>
-                    <strong>Phone:</strong> <a href="tel:0722827458" style="color: #f59e0b;">0722827458</a><br>
+                    <strong>Phone:</strong> <a href="tel:0751555544" style="color: #f59e0b;">0751 555 544</a><br>
                     <strong>Website:</strong> <a href="https://www.justiceultimateautomobiles.com" style="color: #f59e0b;">justiceultimateautomobiles.com</a>
                   </p>
                 </div>

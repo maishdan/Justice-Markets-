@@ -6,7 +6,7 @@ import { ArrowLeft, Eye, EyeOff, Mail, CheckCircle, Loader2 } from "lucide-react
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
-const PRODUCTION_URL = "https://www.ultimateplatinumcarsltd.com";
+const PRODUCTION_URL = "https://www.justiceultimateautomobiles.com";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -496,7 +496,7 @@ const ResetPassword = () => {
             <strong>Justice Automotive Kenya</strong>
           </p>
           <p className="text-xs text-muted-foreground">
-            Phone: 0722827458 | Website: www.justiceautomotivekenya.com
+            Phone: 0751 555 544 | Website: www.justiceultimateautomobiles.com
           </p>
         </div>
       </div>

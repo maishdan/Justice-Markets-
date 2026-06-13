@@ -25,6 +25,12 @@ const Contact = () => {
   const { toast } = useToast();
 
   useEffect(() => {
+    document.title = "Contact Justice Automotive Kenya – Nairobi | Nyeri | Kisii | Kiambu";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", "Get in touch with Justice Automotive Kenya for car sales, rentals, trade-ins, financing. Nairobi Showroom at Muthithi Rd, Westlands. Call 0751 555 544.");
+    }
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % 3);
     }, 6000);
@@ -258,13 +264,13 @@ const Contact = () => {
             {/* Quick Reach */}
             <div className="bg-zinc-950 text-white p-8 space-y-6">
               <h3 className="text-xl font-bold uppercase tracking-tight">Rapid Communications</h3>
-              <a href="https://wa.me/254751555544" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+              <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
                 <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">WhatsApp Console</p>
-                  <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 751 555 544</p>
+                  <p className="font-bold text-lg group-hover:text-red-500 transition-colors">+254 722 827 458</p>
                 </div>
               </a>
               <a href="tel:+254751555544" className="flex items-center gap-4 group">

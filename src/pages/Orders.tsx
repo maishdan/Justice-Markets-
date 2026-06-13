@@ -315,8 +315,8 @@ const Orders = () => {
         doc.setFont("helvetica", "normal");
         doc.setTextColor(100, 100, 100);
         doc.text("Justice Automotive Kenya | Premier Car Dealership in Kenya", 14, pageHeight - 20);
-        doc.text("Phone: 0736 464 646 | 0736 464 646", 14, pageHeight - 15);
-        doc.text("Email: info@ultimateplatinumcarsltd.com | Web: www.ultimateplatinumcarsltd.com", 14, pageHeight - 10);
+        doc.text("Phone: 0751 555 544 | 0722 827 458", 14, pageHeight - 15);
+        doc.text("Email: info@justiceultimateautomobiles.com | Web: www.justiceultimateautomobiles.com", 14, pageHeight - 10);
         
         // Page number
         doc.setFontSize(9);
@@ -624,7 +624,7 @@ const Orders = () => {
                   <iframe 
                     width="100%" 
                     height="100%" 
-                    src="https://store.pesapal.com/embed-code?pageUrl=https://store.pesapal.com/ultimateplatinumcarsltd"
+                    src="https://store.pesapal.com/embed-code?pageUrl=https://store.pesapal.com/justiceultimateautomobile"
                     frameBorder="0" 
                     allowFullScreen
                     className="rounded-lg"

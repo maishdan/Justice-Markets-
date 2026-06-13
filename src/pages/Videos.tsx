@@ -9,6 +9,12 @@ const Videos = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
+    document.title = "Car Videos Kenya | Vehicle Reviews & Tours | Justice Automotive Kenya";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", "Watch high-quality video tours and reviews of the latest vehicles in our showroom. See the interior and exterior of your dream car before you buy.");
+    }
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % 3);
     }, 6000);

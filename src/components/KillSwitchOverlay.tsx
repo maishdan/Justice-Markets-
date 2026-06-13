@@ -129,7 +129,7 @@ export const downloadKillSwitchInvoice = (s: KillSwitchState) => {
   doc.setFontSize(9);
   doc.setTextColor(120, 120, 120);
   doc.text(
-    "Justice Automotive Kenya • Westlands, Nairobi • support@justiceautomotivekenya.com",
+    "Justice Automotive Kenya • Westlands, Nairobi • support@justiceultimateautomobiles.com",
     W / 2,
     800,
     { align: "center" }
@@ -337,7 +337,7 @@ const KillSwitchOverlay = () => {
                   JUSTICE AUTOMOTIVE KENYA
                 </h1>
                 <p className="text-[10px] sm:text-xs text-emerald-100/80 mt-1 truncate">
-                  Westlands, Nairobi • support@ultimateplatinumcarsltd.com
+                  Westlands, Nairobi • support@justiceultimateautomobiles.com
                 </p>
               </div>
               <div className="text-right shrink-0">

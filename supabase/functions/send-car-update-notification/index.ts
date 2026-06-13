@@ -172,7 +172,7 @@ serve(async (req) => {
                   <!-- Footer -->
                   <div style="background: #1f2937; padding: 20px; text-align: center;">
                     <p style="color: #9ca3af; margin: 0; font-size: 12px;">
-                      Justice Ultimate Automobiles | Westlands, Nairobi | 0722827458
+                      Justice Ultimate Automobiles | Westlands, Nairobi | 0751 555 544
                     </p>
                   </div>
                 </div>

@@ -8,7 +8,7 @@
 
 ### Personal Brand Strategy
 
-**Position:** General Manager, Ultimate Platinum Cars Ltd
+**Position:** Chief Executive Officer (CEO), Justice Automotive Kenya
 **Phone:** 0722 827 458
 **Expertise:** Car Sales, Vehicle Importation, Business Management
 **Service Areas:** Nairobi, Nyeri, Kisii, All Kenya
@@ -18,8 +18,8 @@
 #### Primary Personal Brand Keywords:
 1. Justice Vincent car dealer Kenya
 2. Justice Vincent Nairobi car showroom
-3. Justice Vincent Ultimate Platinum Cars Ltd
-4. Call Justice Vincent 0722827458
+3. Justice Vincent Justice Automotive Kenya
+4. Call Justice Vincent 0722 827 458
 5. Justice Vincent GM car dealership Kenya
 6. Trusted car dealer Justice Vincent
 7. Justice Vincent automotive expert Kenya
@@ -50,7 +50,7 @@
 
 **About Section Mention:**
 ```
-Meet Justice Vincent, General Manager of Ultimate Platinum Cars Ltd. 
+Meet Justice Vincent, CEO of Justice Automotive Kenya. 
 With years of experience in Kenya's automotive industry, Justice Vincent 
 has helped thousands of Kenyans find their perfect vehicle. From car sales 
 to imports, rentals, and trade-ins, Justice is committed to excellence.
@@ -84,7 +84,7 @@ Leading Ultimate Platinum Cars Ltd with expertise in:
 
 ### Personal Brand Strategy
 
-**Position:** Sales Manager, Ultimate Platinum Cars Ltd
+**Position:** Sales Manager, Justice Automotive Kenya
 **Phone:** 0701 460 110
 **Expertise:** Vehicle Sales, Customer Relations, Market Analysis
 **Service Areas:** Nairobi, Nyeri, Kisii, All Kenya
@@ -93,8 +93,8 @@ Leading Ultimate Platinum Cars Ltd with expertise in:
 
 #### Primary Personal Brand Keywords:
 1. Daniel Maina car sales consultant Kenya
-2. Daniel Maina Ultimate Platinum Cars Ltd
-3. Contact Daniel Maina 0701460110
+2. Daniel Maina Justice Automotive Kenya
+3. Contact Daniel Maina 0701 460 110
 4. Daniel Maina automotive sales expert
 5. Daniel Maina car dealer Kenya
 6. Trusted sales manager Daniel Maina
@@ -126,7 +126,7 @@ Leading Ultimate Platinum Cars Ltd with expertise in:
 
 **About Section Mention:**
 ```
-Meet Daniel Maina, Sales Manager at Ultimate Platinum Cars Ltd. 
+Meet Daniel Maina, Sales Manager at Justice Automotive Kenya. 
 Daniel brings exceptional customer service and deep automotive knowledge 
 to every transaction. Whether you're buying your first car or upgrading, 
 Daniel ensures you get the best deal and experience.
@@ -186,9 +186,9 @@ Expert in connecting customers with perfect vehicles:
   "jobTitle": "General Manager",
   "worksFor": {
     "@type": "Organization",
-    "name": "Ultimate Platinum Cars Ltd"
+    "name": "Justice Automotive Kenya"
   },
-  "telephone": "+254722827458",
+  "telephone": "+254751555544",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Nairobi",

@@ -30,10 +30,10 @@ const HelpSupport = () => {
         {/* Rapid Contact Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20 max-w-7xl mx-auto">
           {[
-            { icon: Phone, title: "Voice Support", value: "+254 736 464 646", desc: "Available 09:00 - 18:00", href: "tel:+254736464646" },
-            { icon: Mail, title: "Digital Mail", value: "support@ultimate...", desc: "24-hour response cycle", href: "mailto:support@ultimateplatinumcarsltd.com" },
-            { icon: MessageCircle, title: "WhatsApp Console", value: "Live Transmission", desc: "Instant specialist routing", href: "https://wa.me/254736464646" },
-            { icon: MapPin, title: "Corporate HQ", value: "Muthithi Rd", desc: "Westlands, Nairobi", href: "https://maps.google.com" }
+            { icon: Phone, title: "Voice Support", value: "+254 751 555 544", desc: "Available 09:00 - 18:00", href: "tel:+254751555544" },
+            { icon: Mail, title: "Digital Mail", value: "support@justice...", desc: "24-hour response cycle", href: "mailto:support@justiceultimateautomobiles.com" },
+            { icon: MessageCircle, title: "WhatsApp Console", value: "Live Transmission", desc: "Instant specialist routing", href: "https://wa.me/254751555544" },
+            { icon: MapPin, title: "Corporate HQ", value: "Muthithi Rd", desc: "Westlands, Nairobi", href: "https://maps.app.goo.gl/1v2VTUAFEFXu5eP68" }
           ].map((item, idx) => (
             <a key={idx} href={item.href} target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-zinc-900 border border-border p-8 text-center group hover:border-red-600/30 transition-all shadow-sm">
               <div className="w-14 h-14 bg-red-600/10 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform">
@@ -128,7 +128,7 @@ const HelpSupport = () => {
               </p>
               <div className="pt-4 border-t border-red-200 dark:border-red-900/30">
                 <p className="text-[10px] uppercase font-black text-red-600 tracking-widest mb-2">Internal Hotline</p>
-                <p className="text-xl font-black">+254 736 464 646</p>
+                <p className="text-xl font-black">+254 751 555 544</p>
               </div>
             </div>
           </div>

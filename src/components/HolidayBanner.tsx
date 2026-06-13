@@ -177,7 +177,7 @@ const HolidayBanner = () => {
         
         {/* Scrolling content */}
         <div className="flex-1 overflow-hidden whitespace-nowrap">
-          <div className="inline-block animate-marquee">
+          <div className="inline-block animate-[marquee_120s_linear_infinite]">
             <span className="text-white font-bold text-xs md:text-sm px-4 drop-shadow-lg">
               {holiday.emoji} Happy {holiday.name}! — {formattedDate}
             </span>

@@ -37,10 +37,10 @@ const DURATION_OPTIONS = [
 const COMPANY = {
   name: "Justice Automotive Kenya",
   tagline: "Premier Car Dealership in Kenya",
-  phone1: "0736 464 646",
-  phone2: "0722827458",
-  email: "info@ultimateplatinumcarsltd.com",
-  web: "www.ultimateplatinumcarsltd.com",
+  phone1: "0751 555 544",
+  phone2: "0722 827 458",
+  email: "info@justiceultimateautomobiles.com",
+  web: "www.justiceultimateautomobiles.com",
 };
 
 const formatCurrency = (amount: number) => {

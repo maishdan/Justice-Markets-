@@ -153,7 +153,7 @@ export function BusinessHours() {
 
           <div className="pt-3 border-t border-border">
             <p className="text-sm font-semibold text-center text-red-600 dark:text-red-400">
-              Contact: 0722 827 458
+              Contact: 0751 555 544
             </p>
           </div>
         </div>

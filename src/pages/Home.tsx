@@ -31,6 +31,12 @@ const Home = () => {
   const { toast } = useToast();
 
   useEffect(() => {
+    document.title = "Justice Automotive Kenya – Best Car Dealers in Kenya | Nairobi, Nyeri, Kisii | Rentals, Sales, Trade-Ins";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", "Justice Automotive Kenya is Kenya's most trusted car dealership offering car rentals, car sales, import services, and up to 90% asset financing. Experience the Ultimate Standard in automotive.");
+    }
+
     const hours = new Date().getHours();
     if (hours < 12) setGreeting("Good Morning");
     else if (hours < 17) setGreeting("Good Afternoon");

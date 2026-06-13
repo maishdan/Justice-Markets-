@@ -107,13 +107,13 @@ const SalesProspects = () => {
                 </p>
                 <p style="color:#4b5563">Our expert team is ready to assist with financing, test drives, and more.</p>
                 <div style="text-align:center;margin:30px 0">
-                  <a href="https://www.ultimateplatinumcarsltd.com/catalogue"
+                  <a href="https://www.justiceultimateautomobiles.com/catalogue"
                      style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:14px 36px;text-decoration:none;border-radius:8px;font-weight:600">
                     Browse Cars Now →
                   </a>
                 </div>
                 <div style="background:#f9fafb;padding:20px;border-radius:8px;margin-top:20px">
-                  <p style="color:#6b7280;margin:0">📍 Westlands, Muthithi Road, Nairobi<br>📞 <a href="tel:0722827458" style="color:#f59e0b">0722827458</a></p>
+                  <p style="color:#6b7280;margin:0">📍 Westlands, Muthithi Road, Nairobi<br>📞 <a href="tel:0751555544" style="color:#f59e0b">0751 555 544</a></p>
                 </div>
               </div>
               <div style="background:#1f2937;padding:20px;text-align:center">

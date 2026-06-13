@@ -100,7 +100,7 @@ const FAQs = () => {
                   Asset Verification & Inspection
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed pt-4 border-t border-border mt-2">
-                  Physical inspections are standard protocol. Visit our corporate showroom at **Muthithi Rd, Westlands** for professional testing and technical evaluation. Schedule your window via support@ultimateplatinumcarsltd.com.
+                  Physical inspections are standard protocol. Visit our corporate showroom at **Muthithi Rd, Westlands** for professional testing and technical evaluation. Schedule your window via support@justiceultimateautomobiles.com.
                 </AccordionContent>
               </AccordionItem>
 
@@ -120,25 +120,25 @@ const FAQs = () => {
             <div className="bg-zinc-950 text-white p-8 space-y-6">
               <h3 className="text-xl font-bold uppercase tracking-tighter border-b border-white/10 pb-4">Direct Support</h3>
               <div className="space-y-4">
-                <a href="tel:+254736464646" className="flex items-center gap-4 group">
+                <a href="tel:+254751555544" className="flex items-center gap-4 group">
                   <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Call Specialist</p>
-                    <p className="font-bold">+254 736 464 646</p>
+                    <p className="font-bold">+254 751 555 544</p>
                   </div>
                 </a>
-                <a href="mailto:support@ultimateplatinumcarsltd.com" className="flex items-center gap-4 group">
+                <a href="mailto:support@justiceultimateautomobiles.com" className="flex items-center gap-4 group">
                   <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Email Console</p>
-                    <p className="font-bold text-sm">support@ultimateplatinum...</p>
+                    <p className="font-bold text-sm">support@justiceultimate...</p>
                   </div>
                 </a>
-                <a href="https://wa.me/254736464646" className="flex items-center gap-4 group">
+                <a href="https://wa.me/254751555544" className="flex items-center gap-4 group">
                   <div className="w-10 h-10 bg-white/10 rounded flex items-center justify-center group-hover:bg-red-600 transition-colors">
                     <MessageCircle className="w-5 h-5" />
                   </div>
@@ -159,7 +159,7 @@ const FAQs = () => {
               <Button
                 variant="outline"
                 className="w-full rounded-none border-border font-bold uppercase text-[10px] tracking-widest"
-                onClick={() => window.open("https://maps.google.com", "_blank")}
+                onClick={() => window.open("https://maps.app.goo.gl/1v2VTUAFEFXu5eP68", "_blank")}
               >
                 Open Navigation
               </Button>

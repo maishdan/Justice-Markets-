@@ -155,7 +155,7 @@ serve(async (req: Request) => {
                         Justice Ultimate Automobiles
                       </p>
                       <p style="color: #9ca3af; font-size: 12px; margin: 0;">
-                        📞 0722827458 | 🌐 www.justiceultimateautomobiles.com
+                        📞 0751 555 544 | 🌐 www.justiceultimateautomobiles.com
                       </p>
                     </td>
                   </tr>
@@ -176,7 +176,7 @@ serve(async (req: Request) => {
       if (brevoApiKey && customer.phone && validatePhone(customer.phone)) {
         try {
           const formattedPhone = formatPhoneNumber(customer.phone);
-          const smsMessage = `${holiday.emoji} Happy ${holiday.name}! ${holiday.message} Exclusive holiday offers at Justice Ultimate Automobiles! Visit www.justiceultimateautomobiles.com — 0722827458`;
+          const smsMessage = `${holiday.emoji} Happy ${holiday.name}! ${holiday.message} Exclusive holiday offers at Justice Ultimate Automobiles! Visit www.justiceultimateautomobiles.com — 0751 555 544`;
           
           const smsResponse = await fetch("https://api.brevo.com/v3/transactionalSMS/sms", {
             method: "POST",
@@ -223,7 +223,7 @@ Celebrate with amazing deals on:
 🚘 All Car Levels
 
 Visit: www.justiceultimateautomobiles.com
-📞 Call: 0722827458
+📞 Call: 0751 555 544
 
 _Trusted. Reliable. With you every step of the way._`;
 

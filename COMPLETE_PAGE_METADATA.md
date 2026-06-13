@@ -41,7 +41,7 @@ This document contains all the SEO titles, meta descriptions, and keywords for e
 
 ## 📞 CONTACT US (/contact)
 - **Title:** Contact Justice Automotive Kenya – Nairobi | Nyeri | Kisii | Kiambu
-- **Meta Description:** Get in touch with Justice Automotive Kenya for car sales, rentals, trade-ins, financing. Nairobi Showroom at Muthithi Rd, Westlands. Call 0722 827 458.
+- **Meta Description:** Get in touch with Justice Automotive Kenya for car sales, rentals, trade-ins, financing. Nairobi Showroom at Muthithi Rd, Westlands. Call 0751 555 544.
 - **Keywords:** contact Justice Automotive Kenya, car dealer contact kenya, nairobi car showroom contact, justice automotive phone number.
 
 ---
@@ -91,8 +91,9 @@ This document contains all the SEO titles, meta descriptions, and keywords for e
 - **Justice Vincent** — Chief Executive Officer (CEO)
 - **Justice Vincent** — Justice Automotive Kenya GM
 - **Daniel Maina** — Lead DevOps Engineer (System Architect)
-- **Contact Justice Vincent** — 0722827458
-- **Contact Daniel Maina** — 0722827458
+- **Contact Justice Vincent** — 0722 827 458
+- **Contact Daniel Maina** — 0701 460 110
+- **Main Sales Line** — 0751 555 544
 
 ---
 

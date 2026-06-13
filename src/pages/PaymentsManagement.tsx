@@ -150,7 +150,7 @@ const generateIPNLogsPdf = (logs: IPNLog[]) => {
       105, 285, { align: 'center' }
     );
     pdf.text(
-      'Phone: 0722 827 458 | 0722827458 | Email: info@justiceautomotivekenya.com',
+      'Phone: 0751 555 544 | 0722 827 458 | Email: info@justiceultimateautomobiles.com',
       105, 290, { align: 'center' }
     );
     pdf.text(`Page ${i} of ${pageCount}`, 195, 290, { align: 'right' });

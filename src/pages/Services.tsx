@@ -1,10 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Car, Wrench, Package, Search, Calendar, Globe } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { getCurrentSale } from "@/lib/currentSale";
 
 const Services = () => {
+  useEffect(() => {
+    document.title = "Car Services Kenya | Rentals, Sales, Imports & Financing | Justice Automotive Kenya";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", "From vehicle sourcing in Japan to up to 90% asset financing in Kenya, Justice Automotive Kenya provides comprehensive automotive lifecycle solutions.");
+    }
+  }, []);
+
   const sale = getCurrentSale();
   const [flippedCard, setFlippedCard] = useState<number | null>(null);
 
@@ -143,9 +151,9 @@ const Services = () => {
                 Apply for Asset Finance
               </Button>
             </Link>
-            <a href="tel:+254722827458">
+            <a href="tel:+254751555544">
               <Button size="lg" variant="outline">
-                📞 Call: 0722 827 458
+                📞 Call: 0751 555 544
               </Button>
             </a>
           </div>

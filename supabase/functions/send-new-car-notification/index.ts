@@ -254,10 +254,13 @@ serve(async (req: Request) => {
                 📞 Contact Us Today:
               </p>
               <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
-                Justice Vincent: 0722827458
+                Main Sales Line: 0751 555 544
               </p>
               <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
-                Daniel Maina: 0722827458
+                Justice Vincent (CEO): 0722 827 458
+              </p>
+              <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
+                Daniel Maina (Admin): 0701 460 110
               </p>
             </td>
           </tr>
@@ -364,8 +367,9 @@ ${carData.transmission ? `⚙️ Transmission: ${carData.transmission}` : ''}
 👉 View Details: ${carLink}
 
 📞 Contact Us:
-Justice Vincent: 0722827458
-Daniel Maina: 0722827458
+Main Sales Line: 0751 555 544
+Justice Vincent (CEO): 0722 827 458
+Daniel Maina (Admin): 0701 460 110
 
 🌐 www.justiceultimateautomobiles.com`;
 

@@ -171,7 +171,7 @@ serve(async (req: Request) => {
                                 Justice Ultimate Automobiles
                               </p>
                               <p style="color: #6b7280; margin: 0 0 5px 0; font-size: 14px;">
-                                Phone: 0722827458 | 0751555544
+                                Phone: 0751 555 544 | 0722 827 458
                               </p>
                               <p style="color: #6b7280; margin: 0 0 15px 0; font-size: 14px;">
                                 Website: <a href="https://www.justiceultimateautomobiles.com" style="color: #b91c1c; text-decoration: none;">www.justiceultimateautomobiles.com</a>
@@ -194,7 +194,7 @@ serve(async (req: Request) => {
                       <td style="text-align: center; padding: 0 40px;">
                         <p style="color: #9ca3af; margin: 0; font-size: 11px;">
                           This email was sent by Justice Ultimate Automobiles, a registered car dealership in Nairobi, Kenya.<br>
-                          If you have any questions, please contact us at 0722827458.
+                          If you have any questions, please contact us at 0751 555 544.
                         </p>
                       </td>
                     </tr>

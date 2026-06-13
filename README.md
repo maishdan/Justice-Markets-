@@ -14,7 +14,7 @@
 
 <h2 style="color:#ffa500;"> Official Domains</h2>
 
-* 🌍 https://justiceautomotivekenya.com
+* 🌍 https://www.justiceultimateautomobiles.com
 * 🇰🇪 https://justiceautomotivekenya.co.ke *(Launching Soon)*
 
 ---
@@ -281,8 +281,8 @@ npm run dev
 <h2 style="color:#ffa500;">📞 CONTACT</h2>
 
 <p>
-📞 0722827458<br>
- support@justiceautomotivekenya.com
+📞 0751 555 544<br>
+ support@justiceultimateautomobiles.com
 </p>
 
 ---

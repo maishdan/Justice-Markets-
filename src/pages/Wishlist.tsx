@@ -252,7 +252,7 @@ const Wishlist = () => {
                 </div>
              </div>
              <div className="flex gap-4">
-                <a href="https://wa.me/254736464646" target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/254722827458" target="_blank" rel="noopener noreferrer">
                    <Button className="bg-white text-black hover:bg-zinc-200 font-bold rounded-none h-12 px-8 uppercase tracking-widest text-xs">
                      WhatsApp Concierge
                    </Button>

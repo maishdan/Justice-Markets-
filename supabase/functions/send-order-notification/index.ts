@@ -62,8 +62,8 @@ const handler = async (req: Request): Promise<Response> => {
             <div style="background: #1f2937; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
               <p style="color: #9ca3af; margin: 0 0 10px 0; font-size: 14px;">Need Help?</p>
               <p style="color: #f3f4f6; margin: 0; font-size: 14px;">
-                📞 Call: 0722827458<br>
-                📧 Email: justicevincentt@gmail.com
+                📞 Call: 0751 555 544<br>
+                📧 Email: info@justiceultimateautomobiles.com
               </p>
             </div>
             
@@ -104,15 +104,15 @@ const handler = async (req: Request): Promise<Response> => {
               ` : ''}
               
               <p style="font-size: 14px; color: #6b7280; margin-top: 20px;">
-                If you missed our call or message, please contact us at 0722827458.
+                If you missed our call or message, please contact us at 0751 555 544.
               </p>
             </div>
             
             <div style="background: #1f2937; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
               <p style="color: #9ca3af; margin: 0 0 10px 0; font-size: 14px;">Contact Us Anytime</p>
               <p style="color: #f3f4f6; margin: 0; font-size: 14px;">
-                📞 Call: 0722827458<br>
-                📧 Email: justicevincentt@gmail.com
+                📞 Call: 0751 555 544<br>
+                📧 Email: info@justiceultimateautomobiles.com
               </p>
             </div>
             
@@ -158,8 +158,8 @@ const handler = async (req: Request): Promise<Response> => {
             <div style="background: #1f2937; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
               <p style="color: #9ca3af; margin: 0 0 10px 0; font-size: 14px;">Stay Connected</p>
               <p style="color: #f3f4f6; margin: 0; font-size: 14px;">
-                📞 Call: 0722827458<br>
-                📧 Email: justicevincentt@gmail.com
+                📞 Call: 0751 555 544<br>
+                📧 Email: info@justiceultimateautomobiles.com
               </p>
             </div>
             
