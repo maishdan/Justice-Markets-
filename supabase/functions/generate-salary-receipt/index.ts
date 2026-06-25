@@ -74,7 +74,7 @@ const handler = async (req: Request): Promise<Response> => {
         <style>
           body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
           .receipt { max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-          .header { background: linear-gradient(135deg, #dc2626, #991b1b); color: white; padding: 30px; text-align: center; }
+          .header { background: linear-gradient(135deg, #ff0000, #990000); color: white; padding: 30px; text-align: center; }
           .header h1 { margin: 0; font-size: 22px; }
           .header p { margin: 5px 0 0; opacity: 0.9; font-size: 14px; }
           .badge { background: #22c55e; color: white; padding: 8px 20px; border-radius: 50px; display: inline-block; font-weight: bold; font-size: 14px; margin: 15px 0; }
@@ -83,20 +83,20 @@ const handler = async (req: Request): Promise<Response> => {
           .info-row:last-child { border-bottom: none; }
           .info-label { color: #6b7280; font-size: 14px; }
           .info-value { font-weight: 600; font-size: 14px; }
-          .total-box { background: #dc2626; color: white; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; }
+          .total-box { background: #ff0000; color: white; padding: 20px; border-radius: 8px; text-align: center; margin: 20px 0; }
           .total-box .label { font-size: 14px; opacity: 0.9; }
           .total-box .value { font-size: 28px; font-weight: bold; margin-top: 5px; }
           .breakdown { background: #f9fafb; border-radius: 8px; padding: 20px; margin: 15px 0; }
           .footer { background: #f9fafb; padding: 20px; text-align: center; color: #6b7280; font-size: 12px; }
-          .footer a { color: #dc2626; }
+          .footer a { color: #ff0000; }
           .watermark { position: relative; }
-          .watermark::after { content: "JUSTICE ULTIMATE AUTOMOBILES"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 48px; opacity: 0.03; font-weight: bold; pointer-events: none; }
+          .watermark::after { content: "JUSTICE AUTOMOTIVE KENYA"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 48px; opacity: 0.03; font-weight: bold; pointer-events: none; }
         </style>
       </head>
       <body>
         <div class="receipt">
           <div class="header">
-            <h1>JUSTICE ULTIMATE AUTOMOBILES</h1>
+            <h1>JUSTICE AUTOMOTIVE KENYA</h1>
             <p>Salary Receipt</p>
             <div class="badge">✓ SALARY PAID</div>
           </div>
@@ -147,12 +147,12 @@ const handler = async (req: Request): Promise<Response> => {
             </div>
             
             <p style="color: #6b7280; font-size: 13px; text-align: center;">
-              This is an official salary receipt from Justice Ultimate Automobiles. Please keep it for your records.
+              This is an official salary receipt from JUSTICE AUTOMOTIVE KENYA. Please keep it for your records.
             </p>
           </div>
           <div class="footer">
-            <p><strong>Justice Ultimate Automobiles</strong></p>
-            <p>Phone: 0751 555 544 | 0701 460 110</p>
+            <p><strong>JUSTICE AUTOMOTIVE KENYA</strong></p>
+            <p>Phone: 0722 827 458 | 0701 460 110</p>
             <p>Email: <a href="mailto:info@justiceultimateautomobiles.com">info@justiceultimateautomobiles.com</a></p>
           </div>
         </div>
@@ -169,7 +169,7 @@ const handler = async (req: Request): Promise<Response> => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+          from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
           to: [staffData.email],
           subject: `Salary Receipt - ${receiptNumber} | ${periodStart} — ${periodEnd}`,
           html: receiptHtml,

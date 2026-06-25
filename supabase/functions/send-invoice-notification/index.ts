@@ -72,12 +72,12 @@ serve(async (req: Request) => {
 <body>
   <div class="container">
     <div class="header">
-      <h1 style="margin: 0;">🚗 Justice Ultimate Automobiles</h1>
+      <h1 style="margin: 0;">🚗 JUSTICE AUTOMOTIVE KENYA</h1>
       <p style="margin: 10px 0 0 0;">Your Invoice is Ready</p>
     </div>
     <div class="content">
       <p>Dear <strong>${invoice.customer_name}</strong>,</p>
-      <p>Thank you for choosing Justice Ultimate Automobiles. Please find your invoice details below:</p>
+      <p>Thank you for choosing JUSTICE AUTOMOTIVE KENYA. Please find your invoice details below:</p>
       
       <div class="invoice-box">
         <p><strong>Invoice Number:</strong> ${invoice.invoice_no}</p>
@@ -92,8 +92,8 @@ serve(async (req: Request) => {
       <a href="https://www.justiceultimateautomobiles.com" class="btn">Visit Our Website</a>
       
       <div class="footer">
-        <p><strong>Justice Ultimate Automobiles</strong></p>
-        <p>📞 0751 555 544 | 📧 info@justiceultimateautomobiles.com</p>
+        <p><strong>JUSTICE AUTOMOTIVE KENYA</strong></p>
+        <p>📞 0722 827 458 | 📧 info@justiceultimateautomobiles.com</p>
         <p>Trusted. Reliable. With you every step of the way.</p>
       </div>
     </div>
@@ -109,9 +109,9 @@ serve(async (req: Request) => {
             "Authorization": `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+            from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
             to: [invoice.customer_email],
-            subject: `Your Invoice ${invoice.invoice_no} - Justice Ultimate Automobiles`,
+            subject: `Your Invoice ${invoice.invoice_no} - JUSTICE AUTOMOTIVE KENYA`,
             html: emailHtml,
           }),
         });
@@ -144,7 +144,7 @@ serve(async (req: Request) => {
           phone = '254' + phone;
         }
 
-        const message = `🚗 *JUSTICE ULTIMATE AUTOMOBILES*
+        const message = `🚗 *JUSTICE AUTOMOTIVE KENYA*
 
 📄 *Invoice ${invoice.invoice_no}*
 
@@ -155,7 +155,7 @@ Your invoice is ready:
 💰 *Amount Due: ${formatCurrency(invoice.grand_total)}*
 
 For payment or queries:
-📞 0751 555 544
+📞 0722 827 458
 🌐 www.justiceultimateautomobiles.com
 
 Thank you for choosing us!

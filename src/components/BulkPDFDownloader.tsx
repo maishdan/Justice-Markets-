@@ -68,7 +68,7 @@ export const BulkPDFDownloader = ({ type, onDownloadStart, onDownloadComplete }:
       align: "center",
       angle: 45,
     });
-    pdf.text("AUTOMOBILES", pageWidth / 2, pageHeight / 2 + 20, {
+    pdf.text("KENYA", pageWidth / 2, pageHeight / 2 + 20, {
       align: "center",
       angle: 45,
     });

@@ -69,21 +69,30 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+        from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
         to: [profile.email],
         subject: "Your Login Verification Code",
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #1a1a1a;">Two-Factor Authentication</h2>
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <div style="text-align: center; margin-bottom: 30px;">
+              <h1 style="color: #ff0000; margin: 0; font-size: 24px;">JUSTICE AUTOMOTIVE KENYA</h1>
+              <p style="color: #666; font-size: 14px; margin-top: 5px;">Security Verification</p>
+            </div>
+
+            <h2 style="color: #1a1a1a; font-size: 20px; text-align: center;">Two-Factor Authentication</h2>
             <p>Hello ${profile.full_name || ''},</p>
             <p>Your one-time verification code for logging in is:</p>
-            <div style="background: #f0f0f0; padding: 20px; text-align: center; font-size: 32px; font-weight: bold; letter-spacing: 8px; margin: 20px 0;">
+            <div style="background: #f8fafc; border: 2px dashed #ff0000; color: #ff0000; padding: 20px; text-align: center; font-size: 36px; font-weight: bold; letter-spacing: 8px; margin: 25px 0; border-radius: 8px;">
               ${code}
             </div>
-            <p style="color: #666;">This code will expire in 10 minutes.</p>
-            <p style="color: #666;">If you didn't request this code, please secure your account immediately.</p>
-            <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-            <p style="color: #999; font-size: 12px;">Justice Ultimate Automobiles - Security Team</p>
+            <p style="color: #666; font-size: 14px;">This code will expire in 10 minutes.</p>
+            <p style="color: #666; font-size: 14px;">If you didn't request this code, please secure your account immediately.</p>
+
+            <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
+            <p style="color: #999; font-size: 11px; text-align: center;">
+              JUSTICE AUTOMOTIVE KENYA - Security Team<br>
+              Nairobi, Kenya | www.justiceultimateautomobiles.com
+            </p>
           </div>
         `,
       }),

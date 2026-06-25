@@ -23,29 +23,29 @@ const getEmailContent = (status: string, recipientName: string, vehicleName?: st
   switch (status) {
     case "pending":
       return {
-        subject: "Asset Finance Application Received – Justice Ultimate Automobiles",
+        subject: "Asset Finance Application Received – JUSTICE AUTOMOTIVE KENYA",
         body: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <div style="background: linear-gradient(135deg, #f59e0b, #ea580c); padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
+            <div style="background: linear-gradient(135deg, #ff0000, #990000); padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
               <h1 style="color: white; margin: 0;">🚗 Application Received</h1>
             </div>
             <div style="background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px;">
               <p>Dear <strong>${recipientName}</strong>,</p>
-              <p>Thank you for submitting your asset finance application with <strong>Justice Ultimate Automobiles</strong>.</p>
+              <p>Thank you for submitting your asset finance application with <strong>JUSTICE AUTOMOTIVE KENYA</strong>.</p>
               ${vehicleName ? `<p>Vehicle: <strong>${vehicleName}</strong></p>` : ""}
               ${formattedAmount ? `<p>Finance Amount: <strong>${formattedAmount}</strong></p>` : ""}
               <p>Your application is now <strong>under review</strong>. We will respond within <strong>3 working days</strong>.</p>
               <p style="margin-top: 20px;">If you have any questions, please contact us:</p>
-              <p>📞 Phone: <a href="tel:+254751555544">0751 555 544</a></p>
+              <p>📞 Phone: <a href="tel:+254722827458">0722 827 458</a></p>
               <p>📧 Email: <a href="mailto:info@justiceultimateautomobiles.com">info@justiceultimateautomobiles.com</a></p>
-              <p style="margin-top: 30px;">Best regards,<br><strong>Justice Ultimate Automobiles Team</strong></p>
+              <p style="margin-top: 30px;">Best regards,<br><strong>JUSTICE AUTOMOTIVE KENYA Team</strong></p>
             </div>
           </div>
         `,
       };
     case "under_review":
       return {
-        subject: "Your Application is Under Review – Justice Ultimate Automobiles",
+        subject: "Your Application is Under Review – JUSTICE AUTOMOTIVE KENYA",
         body: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
@@ -58,14 +58,14 @@ const getEmailContent = (status: string, recipientName: string, vehicleName?: st
               ${formattedAmount ? `<p>Finance Amount: <strong>${formattedAmount}</strong></p>` : ""}
               <p>We are verifying your documents and assessing your application. You will receive an update shortly.</p>
               <p style="margin-top: 20px;">Thank you for your patience.</p>
-              <p style="margin-top: 30px;">Best regards,<br><strong>Justice Ultimate Automobiles Team</strong></p>
+              <p style="margin-top: 30px;">Best regards,<br><strong>JUSTICE AUTOMOTIVE KENYA Team</strong></p>
             </div>
           </div>
         `,
       };
     case "approved":
       return {
-        subject: "🎉 Congratulations! Your Finance Application is Approved – Justice Ultimate Automobiles",
+        subject: "🎉 Congratulations! Your Finance Application is Approved – JUSTICE AUTOMOTIVE KENYA",
         body: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #22c55e, #16a34a); padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
@@ -86,15 +86,15 @@ const getEmailContent = (status: string, recipientName: string, vehicleName?: st
                   <li>Collect your new vehicle!</li>
                 </ol>
               </div>
-              <p>📞 Contact us: <a href="tel:+254751555544">0751 555 544</a></p>
-              <p style="margin-top: 30px;">Best regards,<br><strong>Justice Ultimate Automobiles Team</strong></p>
+              <p>📞 Contact us: <a href="tel:+254722827458">0722 827 458</a></p>
+              <p style="margin-top: 30px;">Best regards,<br><strong>JUSTICE AUTOMOTIVE KENYA Team</strong></p>
             </div>
           </div>
         `,
       };
     case "rejected":
       return {
-        subject: "Asset Finance Application Update – Justice Ultimate Automobiles",
+        subject: "Asset Finance Application Update – JUSTICE AUTOMOTIVE KENYA",
         body: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <div style="background: linear-gradient(135deg, #6b7280, #4b5563); padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
@@ -102,7 +102,7 @@ const getEmailContent = (status: string, recipientName: string, vehicleName?: st
             </div>
             <div style="background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px;">
               <p>Dear <strong>${recipientName}</strong>,</p>
-              <p>Thank you for your interest in asset financing with Justice Ultimate Automobiles.</p>
+              <p>Thank you for your interest in asset financing with JUSTICE AUTOMOTIVE KENYA.</p>
               <p>After careful review, we regret to inform you that your application was not successful at this time.</p>
               <p>This decision may be due to various factors, and we encourage you to:</p>
               <ul>
@@ -111,8 +111,8 @@ const getEmailContent = (status: string, recipientName: string, vehicleName?: st
                 <li>Reapply after 3-6 months</li>
               </ul>
               <p>If you have any questions or would like to explore other options, please contact us:</p>
-              <p>📞 Phone: <a href="tel:+254751555544">0751 555 544</a></p>
-              <p style="margin-top: 30px;">Best regards,<br><strong>Justice Ultimate Automobiles Team</strong></p>
+              <p>📞 Phone: <a href="tel:+254722827458">0722 827 458</a></p>
+              <p style="margin-top: 30px;">Best regards,<br><strong>JUSTICE AUTOMOTIVE KENYA Team</strong></p>
             </div>
           </div>
         `,
@@ -153,7 +153,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+        from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
         to: [recipientEmail],
         subject: emailContent.subject,
         html: emailContent.body,

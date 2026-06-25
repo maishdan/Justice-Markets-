@@ -39,7 +39,7 @@ serve(async (req) => {
       .insert({
         generated_by: admin_id,
         type: "report",
-        title: "Ultimate Platinum Cars Ltd - System Report",
+        title: "Justice Automotive Kenya - System Report",
         description: "Comprehensive system behavior and status report",
         version: "v2.0",
         pages: 25,
@@ -150,7 +150,7 @@ async function gatherSystemData(supabase: any) {
       end: now.toISOString()
     },
     systemInfo: {
-      name: "Ultimate Platinum Cars Ltd",
+      name: "Justice Automotive Kenya",
       version: "v2.0",
       environment: "Production",
       developer: "Daniwest Tech Sol",
@@ -191,7 +191,7 @@ async function gatherSystemData(supabase: any) {
         : "100"
     },
     company: {
-      name: "Ultimate Platinum Cars Ltd",
+      name: "Justice Automotive Kenya",
       website: "www.justiceultimateautomobiles.com",
       phone: "0722827458",
       manager: "Justice Vincent",
@@ -533,7 +533,7 @@ function generateReportHTML(content: string, data: any): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>System Report - Ultimate Platinum Cars Ltd</title>
+  <title>System Report - Justice Automotive Kenya</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
@@ -562,7 +562,7 @@ function generateReportHTML(content: string, data: any): string {
     }
     
     .cover-page::before {
-      content: "ULTIMATE PLATINUM REPORT";
+      content: "JUSTICE AUTOMOTIVE REPORT";
       position: absolute;
       font-size: 150px;
       font-weight: 700;
@@ -656,9 +656,9 @@ function generateReportHTML(content: string, data: any): string {
 <body>
   <!-- Cover Page -->
   <div class="cover-page">
-    <img src="https://www.ultimateplatinumcarsltd.com/images/company-logo.png" alt="Ultimate Platinum Cars Ltd Logo" style="width: 150px; height: auto; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23ff0000%22 width=%22200%22 height=%22200%22 rx=%2220%22/%3E%3Ctext x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-weight=%22bold%22%3EUPC%3C/text%3E%3C/svg%3E'">
+    <img src="https://www.justiceultimateautomobiles.com/images/company-logo.png" alt="Justice Automotive Kenya Logo" style="width: 150px; height: auto; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23ff0000%22 width=%22200%22 height=%22200%22 rx=%2220%22/%3E%3Ctext x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-weight=%22bold%22%3EJAK%3C/text%3E%3C/svg%3E'">
     <h1>SYSTEM REPORT</h1>
-    <h2>Ultimate Platinum Cars Ltd</h2>
+    <h2>Justice Automotive Kenya</h2>
     <h3>Comprehensive System Analysis & Status Report</h3>
     
     <div class="cover-stats">
@@ -690,7 +690,7 @@ function generateReportHTML(content: string, data: any): string {
 
   <!-- Header -->
   <div class="header">
-    <div>Ultimate Platinum Cars Ltd - System Report</div>
+    <div>Justice Automotive Kenya - System Report</div>
     <div>v2.0 | ${generatedDate}</div>
   </div>
 
@@ -701,7 +701,7 @@ function generateReportHTML(content: string, data: any): string {
 
   <!-- Footer -->
   <div class="footer">
-    <p><strong>Ultimate Platinum Cars Ltd</strong> | www.ultimateplatinumcarsltd.com | Phone: 0722827458</p>
+    <p><strong>Justice Automotive Kenya</strong> | www.justiceultimateautomobiles.com | Phone: 0722827458</p>
     <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0722827458</p>
     <p>© ${new Date().getFullYear()} All Rights Reserved | Generated using AI-Powered Analysis</p>
   </div>

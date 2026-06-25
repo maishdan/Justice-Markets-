@@ -61,7 +61,7 @@ serve(async (req) => {
       <html>
       <head>
         <meta charset="utf-8">
-        <title>Sales Report - Justice Ultimate Automobiles</title>
+        <title>Sales Report - JUSTICE AUTOMOTIVE KENYA</title>
         <style>
           @page { 
             size: A4; 
@@ -79,8 +79,8 @@ serve(async (req) => {
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) rotate(-45deg);
-            font-size: 120px;
-            color: rgba(0, 0, 0, 0.05);
+            font-size: 80px;
+            color: rgba(255, 0, 0, 0.05);
             font-weight: bold;
             z-index: -1;
             white-space: nowrap;
@@ -88,13 +88,13 @@ serve(async (req) => {
           .header { 
             text-align: center; 
             margin-bottom: 30px; 
-            border-bottom: 4px solid #1a1a1a; 
+            border-bottom: 4px solid #ff0000;
             padding-bottom: 20px; 
           }
           .logo { 
             font-size: 32px; 
             font-weight: bold; 
-            color: #1a1a1a; 
+            color: #ff0000;
             margin-bottom: 8px;
             letter-spacing: 1px;
           }
@@ -113,7 +113,7 @@ serve(async (req) => {
             justify-content: space-around; 
             margin: 30px 0; 
             padding: 25px; 
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            background: linear-gradient(135deg, #fee2e2 0%, #ffffff 100%);
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
           }
@@ -130,7 +130,7 @@ serve(async (req) => {
           .summary-value { 
             font-size: 32px; 
             font-weight: bold; 
-            color: #1a1a1a; 
+            color: #ff0000;
             margin-top: 8px;
           }
           table { 
@@ -140,7 +140,7 @@ serve(async (req) => {
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
           }
           th { 
-            background: #1a1a1a; 
+            background: #ff0000;
             color: white; 
             padding: 14px 12px; 
             text-align: left; 
@@ -155,21 +155,21 @@ serve(async (req) => {
             font-size: 13px;
           }
           tr:nth-child(even) { 
-            background: #f8f9fa; 
+            background: #f8fafc;
           }
           tr:hover { 
-            background: #e9ecef; 
+            background: #fee2e2;
           }
           .footer { 
             margin-top: 50px; 
             padding-top: 20px; 
-            border-top: 2px solid #ddd; 
+            border-top: 2px solid #ff0000;
             text-align: center; 
             color: #666; 
             font-size: 12px;
           }
           .footer strong {
-            color: #1a1a1a;
+            color: #ff0000;
             font-size: 14px;
           }
           .footer-powered {
@@ -181,9 +181,9 @@ serve(async (req) => {
         </style>
       </head>
       <body>
-        <div class="watermark">JUSTICE ULTIMATE</div>
+        <div class="watermark">JUSTICE AUTOMOTIVE</div>
         <div class="header">
-          <div class="logo">JUSTICE ULTIMATE AUTOMOBILES</div>
+          <div class="logo">JUSTICE AUTOMOTIVE KENYA</div>
           <div class="subtitle">Sales Performance Report</div>
           <div class="date">Generated on ${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
         </div>
@@ -232,9 +232,9 @@ serve(async (req) => {
         </table>
 
         <div class="footer">
-          <p><strong>Justice Ultimate Automobiles</strong></p>
-          <p>📍 Mpesi Lane 11, Westlands, Nairobi, Kenya</p>
-          <p>📞 +254 722 827 458 | ✉️ info@justiceultimateauto.com</p>
+          <p><strong>JUSTICE AUTOMOTIVE KENYA</strong></p>
+          <p>📍 Muthithi Road, Westlands, Nairobi, Kenya</p>
+          <p>📞 +254 722 827 458 | ✉️ info@justiceultimateautomobiles.com</p>
           <p style="margin-top: 15px; font-size: 11px;">This document is confidential and intended for internal use only.</p>
           <p class="footer-powered">Powered By Daniwest Tech Sol</p>
         </div>

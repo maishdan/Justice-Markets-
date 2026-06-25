@@ -51,7 +51,7 @@ const handler = async (req: Request): Promise<Response> => {
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Password Changed - Justice Ultimate Automobiles</title>
+        <title>Password Changed - JUSTICE AUTOMOTIVE KENYA</title>
       </head>
       <body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4;">
         <table role="presentation" style="width: 100%; border-collapse: collapse;">
@@ -61,7 +61,7 @@ const handler = async (req: Request): Promise<Response> => {
                 
                 <!-- Header -->
                 <tr>
-                  <td style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 30px; text-align: center;">
+                  <td style="background: linear-gradient(135deg, #ff0000 0%, #990000 100%); padding: 30px; text-align: center;">
                     <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: bold;">
                       🔐 Password Changed Successfully
                     </h1>
@@ -76,11 +76,11 @@ const handler = async (req: Request): Promise<Response> => {
                     </p>
                     
                     <p style="margin: 0 0 20px 0; font-size: 16px; color: #333333; line-height: 1.6;">
-                      Your password for your account at <strong>Justice Ultimate Automobiles</strong> was successfully changed.
+                      Your password for your account at <strong>JUSTICE AUTOMOTIVE KENYA</strong> was successfully changed.
                     </p>
                     
-                    <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px 20px; margin: 25px 0; border-radius: 0 8px 8px 0;">
-                      <p style="margin: 0; font-size: 14px; color: #92400e;">
+                    <div style="background-color: #fee2e2; border-left: 4px solid #ff0000; padding: 15px 20px; margin: 25px 0; border-radius: 0 8px 8px 0;">
+                      <p style="margin: 0; font-size: 14px; color: #991b1b;">
                         <strong>⚠️ Security Notice:</strong><br>
                         If you did not make this change, please contact our support team immediately.
                       </p>
@@ -103,7 +103,7 @@ const handler = async (req: Request): Promise<Response> => {
                     
                     <div style="text-align: center; margin-top: 30px;">
                       <a href="https://www.justiceultimateautomobiles.com/auth" 
-                         style="display: inline-block; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #ffffff; text-decoration: none; padding: 14px 35px; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                         style="display: inline-block; background: linear-gradient(135deg, #ff0000 0%, #990000 100%); color: #ffffff; text-decoration: none; padding: 14px 35px; border-radius: 8px; font-weight: bold; font-size: 16px;">
                         Login to Your Account
                       </a>
                     </div>
@@ -114,10 +114,10 @@ const handler = async (req: Request): Promise<Response> => {
                 <tr>
                   <td style="background-color: #1f2937; padding: 30px; text-align: center;">
                     <p style="margin: 0 0 10px 0; font-size: 18px; font-weight: bold; color: #ffffff;">
-                      Justice Ultimate Automobiles
+                      JUSTICE AUTOMOTIVE KENYA
                     </p>
                     <p style="margin: 0 0 5px 0; font-size: 14px; color: #9ca3af;">
-                      📞 0751 555 544 | 0701 460 110
+                      📞 0722 827 458 | 0701 460 110
                     </p>
                     <p style="margin: 0 0 5px 0; font-size: 14px; color: #9ca3af;">
                       📧 info@justiceultimateautomobiles.com
@@ -126,7 +126,7 @@ const handler = async (req: Request): Promise<Response> => {
                       🌐 www.justiceultimateautomobiles.com
                     </p>
                     <p style="margin: 0; font-size: 12px; color: #6b7280;">
-                      © ${new Date().getFullYear()} Justice Ultimate Automobiles. All rights reserved.
+                      © ${new Date().getFullYear()} JUSTICE AUTOMOTIVE KENYA. All rights reserved.
                     </p>
                   </td>
                 </tr>
@@ -146,9 +146,9 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+        from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
         to: [email],
-        subject: "🔐 Your Password Has Been Changed - Justice Ultimate Automobiles",
+        subject: "🔐 Your Password Has Been Changed - JUSTICE AUTOMOTIVE KENYA",
         html: emailHtml,
       }),
     });

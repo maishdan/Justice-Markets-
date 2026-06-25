@@ -156,12 +156,47 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-            <p className="text-center md:text-left">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-8 text-sm text-muted-foreground">
+            <p className="text-center md:text-left order-3 md:order-1">
               © 2026 Justice Automotive Kenya | Driving Excellence Across Africa & Beyond
             </p>
-            <p className="text-center md:text-right">
-              Developed by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600">Daniwest Technologies</a>
+
+            {/* Our Companies Tile */}
+            <div className="order-1 md:order-2 bg-white/10 dark:bg-zinc-900/40 backdrop-blur-md border border-white/20 dark:border-zinc-800/50 p-3 rounded-xl shadow-lg flex flex-col items-center gap-3 min-w-[280px]">
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-red-600">Our Companies</p>
+              <div className="flex items-center gap-6">
+                <a
+                  href="https://www.justicecorporatelogistics.co.ke"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110 active:scale-95"
+                  title="Justice Corporate Kenya"
+                >
+                  <img
+                    src="/companies/Justice Corporate Kenya.png"
+                    alt="Justice Corporate Kenya"
+                    className="h-8 w-auto object-contain"
+                  />
+                </a>
+                <div className="w-px h-6 bg-border/50" />
+                <a
+                  href="https://www.justiceultimateautomobiles.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110 active:scale-95"
+                  title="Justice Ultimate Automobiles"
+                >
+                  <img
+                    src="/companies/Justice Ultimate Automobiles.png"
+                    alt="Justice Ultimate Automobiles"
+                    className="h-8 w-auto object-contain"
+                  />
+                </a>
+              </div>
+            </div>
+
+            <p className="text-center md:text-right order-2 md:order-3">
+              Developed by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 font-bold">Daniwest Technologies</a>
             </p>
           </div>
         </div>

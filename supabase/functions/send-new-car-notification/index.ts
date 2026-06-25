@@ -135,9 +135,9 @@ serve(async (req: Request) => {
           
           <!-- Header -->
           <tr>
-            <td style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 30px; text-align: center;">
-              <h1 style="color: #f5c518; margin: 0; font-size: 28px; font-weight: bold;">
-                ⭐ Justice Ultimate Automobiles
+            <td style="background: linear-gradient(135deg, #000000 0%, #ff0000 100%); padding: 30px; text-align: center;">
+              <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: bold;">
+                ⭐ JUSTICE AUTOMOTIVE KENYA
               </h1>
               <p style="color: #ffffff; margin: 10px 0 0 0; font-size: 14px;">
                 Premium Quality Vehicles in Kenya
@@ -147,7 +147,7 @@ serve(async (req: Request) => {
 
           <!-- Action Badge -->
           <tr>
-            <td style="padding: 20px; text-align: center; background-color: ${carData.isUpdate ? '#2196F3' : '#4CAF50'};">
+            <td style="padding: 20px; text-align: center; background-color: ${carData.isUpdate ? '#b91c1c' : '#ff0000'};">
               <span style="color: #ffffff; font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">
                 🚗 ${actionText}!
               </span>
@@ -166,7 +166,7 @@ serve(async (req: Request) => {
           <!-- Car Details -->
           <tr>
             <td style="padding: 30px;">
-              <h2 style="color: #1a1a2e; margin: 0 0 20px 0; font-size: 24px; text-align: center;">
+              <h2 style="color: #000000; margin: 0 0 20px 0; font-size: 24px; text-align: center;">
                 ${carTitle}
               </h2>
 
@@ -176,7 +176,7 @@ serve(async (req: Request) => {
                     <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">
                       <strong style="color: #666;">Stock ID:</strong>
                     </td>
-                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #1a1a2e;">
+                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #000000;">
                       ${carData.stockId}
                     </td>
                   </tr>
@@ -184,7 +184,7 @@ serve(async (req: Request) => {
                     <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">
                       <strong style="color: #666;">Price:</strong>
                     </td>
-                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #4CAF50; font-weight: bold; font-size: 18px;">
+                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #ff0000; font-weight: bold; font-size: 18px;">
                       KSh ${formattedPrice}
                     </td>
                   </tr>
@@ -193,7 +193,7 @@ serve(async (req: Request) => {
                     <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">
                       <strong style="color: #666;">Color:</strong>
                     </td>
-                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #1a1a2e;">
+                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #000000;">
                       ${carData.color}
                     </td>
                   </tr>
@@ -203,7 +203,7 @@ serve(async (req: Request) => {
                     <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">
                       <strong style="color: #666;">Fuel Type:</strong>
                     </td>
-                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #1a1a2e;">
+                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #000000;">
                       ${carData.fuelType}
                     </td>
                   </tr>
@@ -213,7 +213,7 @@ serve(async (req: Request) => {
                     <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">
                       <strong style="color: #666;">Transmission:</strong>
                     </td>
-                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #1a1a2e;">
+                    <td style="padding: 8px 0; border-bottom: 1px solid #e9ecef; text-align: right; color: #000000;">
                       ${carData.transmission}
                     </td>
                   </tr>
@@ -223,7 +223,7 @@ serve(async (req: Request) => {
                     <td style="padding: 8px 0;">
                       <strong style="color: #666;">Mileage:</strong>
                     </td>
-                    <td style="padding: 8px 0; text-align: right; color: #1a1a2e;">
+                    <td style="padding: 8px 0; text-align: right; color: #000000;">
                       ${carData.mileage}
                     </td>
                   </tr>
@@ -233,16 +233,16 @@ serve(async (req: Request) => {
 
               <!-- CTA Button -->
               <div style="text-align: center; margin: 30px 0;">
-                <a href="${carLink}" style="display: inline-block; background: linear-gradient(135deg, #f5c518 0%, #e6b800 100%); color: #1a1a2e; padding: 15px 40px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; text-transform: uppercase; letter-spacing: 1px;">
+                <a href="${carLink}" style="display: inline-block; background: linear-gradient(135deg, #ff0000 0%, #990000 100%); color: #ffffff; padding: 15px 40px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; text-transform: uppercase; letter-spacing: 1px;">
                   View Full Details →
                 </a>
               </div>
 
               <!-- Features -->
               <div style="text-align: center; margin: 20px 0;">
-                <span style="display: inline-block; background-color: #e8f5e9; color: #2e7d32; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 12px;">✅ Quality Assured</span>
-                <span style="display: inline-block; background-color: #e3f2fd; color: #1565c0; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 12px;">✅ Financing Available</span>
-                <span style="display: inline-block; background-color: #fff3e0; color: #e65100; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 12px;">✅ Trade-ins Welcome</span>
+                <span style="display: inline-block; background-color: #fee2e2; color: #991b1b; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 12px;">✅ Quality Assured</span>
+                <span style="display: inline-block; background-color: #fee2e2; color: #991b1b; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 12px;">✅ Financing Available</span>
+                <span style="display: inline-block; background-color: #fee2e2; color: #991b1b; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 12px;">✅ Trade-ins Welcome</span>
               </div>
             </td>
           </tr>
@@ -253,13 +253,13 @@ serve(async (req: Request) => {
               <p style="color: #666; margin: 0 0 15px 0; font-size: 14px;">
                 📞 Contact Us Today:
               </p>
-              <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
+              <p style="margin: 5px 0; color: #ff0000; font-weight: bold;">
                 Main Sales Line: 0751 555 544
               </p>
-              <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
+              <p style="margin: 5px 0; color: #ff0000; font-weight: bold;">
                 Justice Vincent (CEO): 0722 827 458
               </p>
-              <p style="margin: 5px 0; color: #1a1a2e; font-weight: bold;">
+              <p style="margin: 5px 0; color: #ff0000; font-weight: bold;">
                 Daniel Maina (Admin): 0701 460 110
               </p>
             </td>
@@ -267,12 +267,12 @@ serve(async (req: Request) => {
 
           <!-- Footer -->
           <tr>
-            <td style="background-color: #1a1a2e; padding: 20px; text-align: center;">
-              <p style="color: #f5c518; margin: 0 0 10px 0; font-size: 14px; font-weight: bold;">
+            <td style="background-color: #000000; padding: 20px; text-align: center;">
+              <p style="color: #ff0000; margin: 0 0 10px 0; font-size: 14px; font-weight: bold;">
                 🌐 www.justiceultimateautomobiles.com
               </p>
               <p style="color: #888; margin: 0; font-size: 12px;">
-                © 2025 Justice Ultimate Automobiles. All rights reserved.
+                © 2025 JUSTICE AUTOMOTIVE KENYA. All rights reserved.
               </p>
               <p style="color: #666; margin: 10px 0 0 0; font-size: 11px;">
                 You're receiving this because you're a valued customer.
@@ -288,7 +288,7 @@ serve(async (req: Request) => {
 </html>`;
 
           const { error: emailError } = await resend.emails.send({
-            from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+            from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
             to: [recipient.email],
             subject: `🚗 ${actionText}: ${carTitle} - KSh ${formattedPrice}`,
             html: emailHtml,
@@ -350,7 +350,7 @@ serve(async (req: Request) => {
     // ============ SEND WHATSAPP NOTIFICATIONS ============
     const apiKey = Deno.env.get("APIWAP_API_KEY");
     if (apiKey) {
-      const whatsappMessage = `🚗 *${actionText} at Justice Ultimate Automobiles!*
+      const whatsappMessage = `🚗 *${actionText} at JUSTICE AUTOMOTIVE KENYA!*
 
 🔥 *${carTitle}*
 

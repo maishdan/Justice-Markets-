@@ -195,7 +195,7 @@ serve(async (req: Request) => {
       align-items: flex-start;
       margin-bottom: 40px;
       padding-bottom: 20px;
-      border-bottom: 3px solid #1e40af;
+      border-bottom: 3px solid #ff0000;
     }
     .logo-section {
       display: flex;
@@ -210,7 +210,7 @@ serve(async (req: Request) => {
       background: white;
     }
     .company-info h2 {
-      color: #1e40af;
+      color: #ff0000;
       font-size: 18px;
       font-weight: 700;
     }
@@ -219,7 +219,7 @@ serve(async (req: Request) => {
       font-size: 11px;
     }
     .receipt-badge {
-      background: linear-gradient(135deg, #059669, #10b981);
+      background: linear-gradient(135deg, #ff0000, #990000);
       color: white;
       padding: 10px 25px;
       border-radius: 25px;
@@ -239,10 +239,10 @@ serve(async (req: Request) => {
       background: #f8fafc;
       padding: 20px;
       border-radius: 8px;
-      border-left: 4px solid #1e40af;
+      border-left: 4px solid #ff0000;
     }
     .detail-box h3 {
-      color: #1e40af;
+      color: #ff0000;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
@@ -255,12 +255,12 @@ serve(async (req: Request) => {
       margin-bottom: 5px;
     }
     .detail-box strong {
-      color: #1e40af;
+      color: #ff0000;
     }
     .detail-box .name {
       font-size: 16px;
       font-weight: 600;
-      color: #1e40af;
+      color: #ff0000;
     }
     
     .items-table {
@@ -269,7 +269,7 @@ serve(async (req: Request) => {
       margin-bottom: 20px;
     }
     .items-table th {
-      background: #1e40af;
+      background: #ff0000;
       color: white;
       padding: 12px 15px;
       text-align: left;
@@ -295,7 +295,7 @@ serve(async (req: Request) => {
     }
     .items-table .total-row td {
       font-weight: 700;
-      color: #1e40af;
+      color: #ff0000;
       font-size: 16px;
     }
     
@@ -330,14 +330,14 @@ serve(async (req: Request) => {
       font-weight: 500;
     }
     .codes-section .scan-text {
-      color: #1e40af;
+      color: #ff0000;
       font-weight: 600;
     }
     
     .footer {
       text-align: center;
       padding: 25px;
-      background: #1e40af;
+      background: #ff0000;
       border-radius: 8px;
       margin-top: 30px;
     }
@@ -378,9 +378,9 @@ serve(async (req: Request) => {
   <div class="container">
     <div class="header">
       <div class="logo-section">
-        <img src="${logoUrl}" alt="JUA Logo" class="company-logo" onerror="this.style.display='none'" />
+        <img src="${logoUrl}" alt="JAK Logo" class="company-logo" onerror="this.style.display='none'" />
         <div class="company-info">
-          <h2>Justice Ultimate Automobiles</h2>
+          <h2>JUSTICE AUTOMOTIVE KENYA</h2>
           <p>Premier Car Dealership in Kenya</p>
         </div>
       </div>
@@ -390,7 +390,7 @@ serve(async (req: Request) => {
     <div class="details-grid">
       <div class="detail-box">
         <h3>Paid To</h3>
-        <p class="name">Justice Ultimate Automobiles</p>
+        <p class="name">JUSTICE AUTOMOTIVE KENYA</p>
         <p>Premier Car Dealership</p>
         <p>Nairobi, Kenya</p>
       </div>
@@ -443,9 +443,9 @@ serve(async (req: Request) => {
     </div>
 
     <div class="footer">
-      <p class="footer-company">Justice Ultimate Automobiles | Premier Car Dealership in Kenya</p>
+      <p class="footer-company">JUSTICE AUTOMOTIVE KENYA | Premier Car Dealership in Kenya</p>
       <p class="footer-contacts">
-        📞 Phone: 0751 555 544 | 0722 827 458<br>
+        📞 Phone: 0722 827 458 | 0751 555 544<br>
         ✉️ Email: info@justiceultimateautomobiles.com<br>
         🌐 Web: www.justiceultimateautomobiles.com
       </p>

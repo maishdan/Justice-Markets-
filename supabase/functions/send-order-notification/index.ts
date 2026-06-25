@@ -62,14 +62,14 @@ const handler = async (req: Request): Promise<Response> => {
             <div style="background: #1f2937; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
               <p style="color: #9ca3af; margin: 0 0 10px 0; font-size: 14px;">Need Help?</p>
               <p style="color: #f3f4f6; margin: 0; font-size: 14px;">
-                📞 Call: 0751 555 544<br>
+                📞 Call: 0722 827 458<br>
                 📧 Email: info@justiceultimateautomobiles.com
               </p>
             </div>
             
             <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <p style="color: #9ca3af; font-size: 12px; margin: 0;">
-                Justice Ultimate Automobiles<br>
+                JUSTICE AUTOMOTIVE KENYA<br>
                 Kenya's Premier Car Dealership
               </p>
             </div>
@@ -104,21 +104,21 @@ const handler = async (req: Request): Promise<Response> => {
               ` : ''}
               
               <p style="font-size: 14px; color: #6b7280; margin-top: 20px;">
-                If you missed our call or message, please contact us at 0751 555 544.
+                If you missed our call or message, please contact us at 0722 827 458.
               </p>
             </div>
             
             <div style="background: #1f2937; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
               <p style="color: #9ca3af; margin: 0 0 10px 0; font-size: 14px;">Contact Us Anytime</p>
               <p style="color: #f3f4f6; margin: 0; font-size: 14px;">
-                📞 Call: 0751 555 544<br>
+                📞 Call: 0722 827 458<br>
                 📧 Email: info@justiceultimateautomobiles.com
               </p>
             </div>
             
             <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <p style="color: #9ca3af; font-size: 12px; margin: 0;">
-                Justice Ultimate Automobiles<br>
+                JUSTICE AUTOMOTIVE KENYA<br>
                 Kenya's Premier Car Dealership
               </p>
             </div>
@@ -127,7 +127,7 @@ const handler = async (req: Request): Promise<Response> => {
         break;
 
       case "closed":
-        subject = "Thank You for Choosing Justice Ultimate Automobiles!";
+        subject = "Thank You for Choosing JUSTICE AUTOMOTIVE KENYA!";
         htmlContent = `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: linear-gradient(to bottom, #f9fafb, #ffffff); border-radius: 10px;">
             <div style="text-align: center; margin-bottom: 30px;">
@@ -143,7 +143,7 @@ const handler = async (req: Request): Promise<Response> => {
               
               <div style="background: #f3f4f6; padding: 15px; border-radius: 6px; margin: 20px 0;">
                 <p style="margin: 0; color: #374151;">
-                  Thank you for choosing Justice Ultimate Automobiles. We hope to serve you again in the future!
+                  Thank you for choosing JUSTICE AUTOMOTIVE KENYA. We hope to serve you again in the future!
                 </p>
               </div>
               
@@ -158,14 +158,14 @@ const handler = async (req: Request): Promise<Response> => {
             <div style="background: #1f2937; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
               <p style="color: #9ca3af; margin: 0 0 10px 0; font-size: 14px;">Stay Connected</p>
               <p style="color: #f3f4f6; margin: 0; font-size: 14px;">
-                📞 Call: 0751 555 544<br>
+                📞 Call: 0722 827 458<br>
                 📧 Email: info@justiceultimateautomobiles.com
               </p>
             </div>
             
             <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <p style="color: #9ca3af; font-size: 12px; margin: 0;">
-                Justice Ultimate Automobiles<br>
+                JUSTICE AUTOMOTIVE KENYA<br>
                 Kenya's Premier Car Dealership
               </p>
             </div>
@@ -185,7 +185,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+        from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
         to: [email],
         subject: subject,
         html: htmlContent,

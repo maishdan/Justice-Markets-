@@ -90,16 +90,16 @@ serve(async (req: Request) => {
       
       // Professional, trustworthy email template
       const emailBody = {
-        from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+        from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
         to: [email],
-        subject: "Password Reset - Justice Ultimate Automobiles",
+        subject: "Password Reset - JUSTICE AUTOMOTIVE KENYA",
         html: `
           <!DOCTYPE html>
           <html lang="en">
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Password Reset - Justice Ultimate Automobiles</title>
+            <title>Password Reset - JUSTICE AUTOMOTIVE KENYA</title>
           </head>
           <body style="margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background-color: #f4f4f4; line-height: 1.6;">
             <table role="presentation" style="width: 100%; border-collapse: collapse;">
@@ -109,9 +109,9 @@ serve(async (req: Request) => {
                     
                     <!-- Header with Company Branding -->
                     <tr>
-                      <td style="background-color: #b91c1c; padding: 30px 40px; text-align: center;">
+                      <td style="background-color: #ff0000; padding: 30px 40px; text-align: center;">
                         <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: bold;">
-                          JUSTICE ULTIMATE AUTOMOBILES
+                          JUSTICE AUTOMOTIVE KENYA
                         </h1>
                         <p style="color: #fecaca; margin: 8px 0 0 0; font-size: 14px;">
                           Your Trusted Car Dealership in Kenya
@@ -131,14 +131,14 @@ serve(async (req: Request) => {
                         </p>
                         
                         <p style="color: #4b5563; margin: 0 0 20px 0; font-size: 16px;">
-                          We received a request to reset your password for your <strong>Justice Ultimate Automobiles</strong> account. If you made this request, please click the button below to set a new password.
+                          We received a request to reset your password for your <strong>JUSTICE AUTOMOTIVE KENYA</strong> account. If you made this request, please click the button below to set a new password.
                         </p>
                         
                         <!-- CTA Button -->
                         <table role="presentation" style="width: 100%; border-collapse: collapse; margin: 30px 0;">
                           <tr>
                             <td align="center">
-                              <a href="${resetLink}" style="display: inline-block; background-color: #b91c1c; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 6px; font-size: 16px; font-weight: bold;">
+                              <a href="${resetLink}" style="display: inline-block; background-color: #ff0000; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 6px; font-size: 16px; font-weight: bold;">
                                 Reset My Password
                               </a>
                             </td>
@@ -146,11 +146,11 @@ serve(async (req: Request) => {
                         </table>
                         
                         <!-- Security Notice -->
-                        <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 16px; margin: 25px 0; border-radius: 4px;">
-                          <p style="color: #92400e; margin: 0; font-size: 14px; font-weight: bold;">
+                        <div style="background-color: #fee2e2; border-left: 4px solid #ff0000; padding: 16px; margin: 25px 0; border-radius: 4px;">
+                          <p style="color: #991b1b; margin: 0; font-size: 14px; font-weight: bold;">
                             Security Notice:
                           </p>
-                          <p style="color: #92400e; margin: 8px 0 0 0; font-size: 14px;">
+                          <p style="color: #991b1b; margin: 8px 0 0 0; font-size: 14px;">
                             This link will expire in <strong>1 hour</strong>. If you did not request a password reset, please ignore this email or contact our support team if you have concerns.
                           </p>
                         </div>
@@ -167,17 +167,17 @@ serve(async (req: Request) => {
                         <table role="presentation" style="width: 100%; border-collapse: collapse;">
                           <tr>
                             <td style="text-align: center;">
-                              <p style="color: #b91c1c; margin: 0 0 10px 0; font-size: 16px; font-weight: bold;">
-                                Justice Ultimate Automobiles
+                              <p style="color: #ff0000; margin: 0 0 10px 0; font-size: 16px; font-weight: bold;">
+                                JUSTICE AUTOMOTIVE KENYA
                               </p>
                               <p style="color: #6b7280; margin: 0 0 5px 0; font-size: 14px;">
                                 Phone: 0751 555 544 | 0722 827 458
                               </p>
                               <p style="color: #6b7280; margin: 0 0 15px 0; font-size: 14px;">
-                                Website: <a href="https://www.justiceultimateautomobiles.com" style="color: #b91c1c; text-decoration: none;">www.justiceultimateautomobiles.com</a>
+                                Website: <a href="https://www.justiceultimateautomobiles.com" style="color: #ff0000; text-decoration: none;">www.justiceultimateautomobiles.com</a>
                               </p>
                               <p style="color: #9ca3af; margin: 0; font-size: 12px;">
-                                This is an automated email from Justice Ultimate Automobiles.<br>
+                                This is an automated email from JUSTICE AUTOMOTIVE KENYA.<br>
                                 Please do not reply directly to this email.
                               </p>
                             </td>
@@ -193,7 +193,7 @@ serve(async (req: Request) => {
                     <tr>
                       <td style="text-align: center; padding: 0 40px;">
                         <p style="color: #9ca3af; margin: 0; font-size: 11px;">
-                          This email was sent by Justice Ultimate Automobiles, a registered car dealership in Nairobi, Kenya.<br>
+                          This email was sent by JUSTICE AUTOMOTIVE KENYA, a registered car dealership in Nairobi, Kenya.<br>
                           If you have any questions, please contact us at 0751 555 544.
                         </p>
                       </td>

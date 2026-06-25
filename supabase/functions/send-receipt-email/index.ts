@@ -67,7 +67,7 @@ const handler = async (req: Request): Promise<Response> => {
       <body>
         <div class="container">
           <div class="header">
-            <h1>JUSTICE ULTIMATE AUTOMOBILES</h1>
+            <h1>JUSTICE AUTOMOTIVE KENYA</h1>
             <p>Premier Car Dealership in Kenya</p>
           </div>
           
@@ -109,12 +109,12 @@ const handler = async (req: Request): Promise<Response> => {
             
             <p>If you have any questions, please don't hesitate to contact us.</p>
             
-            <p>Best regards,<br><strong>Justice Ultimate Automobiles Team</strong></p>
+            <p>Best regards,<br><strong>JUSTICE AUTOMOTIVE KENYA Team</strong></p>
           </div>
           
           <div class="footer">
-            <p>Justice Ultimate Automobiles</p>
-            <p>Phone: 0751 555 544 | 0701 460 110</p>
+            <p>JUSTICE AUTOMOTIVE KENYA</p>
+            <p>Phone: 0751 555 544 | 0722 827 458</p>
             <p>Email: <a href="mailto:info@justiceultimateautomobiles.com">info@justiceultimateautomobiles.com</a></p>
             <p style="margin-top: 10px;">This is an automated email. Please do not reply directly.</p>
           </div>
@@ -130,9 +130,9 @@ const handler = async (req: Request): Promise<Response> => {
       html: string;
       attachments?: { filename: string; content: string }[];
     } = {
-      from: "Justice Ultimate Automobiles <receipts@justiceultimateautomobiles.com>",
+      from: "JUSTICE AUTOMOTIVE KENYA <receipts@justiceultimateautomobiles.com>",
       to: [customer_email],
-      subject: `Payment Receipt - ${receipt_number} | Justice Ultimate Automobiles`,
+      subject: `Payment Receipt - ${receipt_number} | JUSTICE AUTOMOTIVE KENYA`,
       html: emailHtml,
     };
 
@@ -140,7 +140,7 @@ const handler = async (req: Request): Promise<Response> => {
     if (pdf_base64) {
       emailPayload.attachments = [
         {
-          filename: `JUA-Receipt-${receipt_number}.pdf`,
+          filename: `JAK-Receipt-${receipt_number}.pdf`,
           content: pdf_base64,
         },
       ];

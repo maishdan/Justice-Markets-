@@ -131,14 +131,14 @@ serve(async (req) => {
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
           }
           .header {
-            border-bottom: 3px solid #1e40af;
+            border-bottom: 3px solid #ff0000;
             padding-bottom: 20px;
             margin-bottom: 30px;
           }
           .company-name {
             font-size: 24px;
             font-weight: bold;
-            color: #1e40af;
+            color: #ff0000;
             margin-bottom: 5px;
           }
           .report-title {
@@ -164,7 +164,7 @@ serve(async (req) => {
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: #1e40af;
+            background: #ff0000;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -188,7 +188,7 @@ serve(async (req) => {
           .section-title {
             font-size: 18px;
             font-weight: bold;
-            color: #1e40af;
+            color: #ff0000;
             margin-bottom: 15px;
             padding-bottom: 8px;
             border-bottom: 2px solid #e5e7eb;
@@ -203,7 +203,7 @@ serve(async (req) => {
             background: #f8fafc;
             padding: 20px;
             border-radius: 8px;
-            border-left: 4px solid #1e40af;
+            border-left: 4px solid #ff0000;
           }
           .stat-label {
             font-size: 12px;
@@ -227,7 +227,7 @@ serve(async (req) => {
             margin-top: 15px;
           }
           .activities-table th {
-            background: #1e40af;
+            background: #ff0000;
             color: white;
             padding: 12px;
             text-align: left;
@@ -244,7 +244,7 @@ serve(async (req) => {
           }
           .activity-type {
             font-weight: 600;
-            color: #1e40af;
+            color: #ff0000;
           }
           .activity-breakdown {
             display: grid;
@@ -267,7 +267,7 @@ serve(async (req) => {
           .breakdown-value {
             font-size: 18px;
             font-weight: bold;
-            color: #1e40af;
+            color: #ff0000;
           }
           .footer {
             margin-top: 40px;
@@ -302,7 +302,7 @@ serve(async (req) => {
       <body>
         <div class="container">
           <div class="header">
-            <div class="company-name">JUSTICE ULTIMATE AUTOMOBILES</div>
+            <div class="company-name">JUSTICE AUTOMOTIVE KENYA</div>
             <div class="report-title">Daily Activity Report</div>
             <div class="report-date">
               Report Date: ${new Date(report.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
@@ -416,9 +416,9 @@ serve(async (req) => {
           ` : ''}
 
           <div class="footer">
-            <p><strong>Justice Ultimate Automobiles</strong></p>
+            <p><strong>JUSTICE AUTOMOTIVE KENYA</strong></p>
             <p>Generated on ${new Date().toLocaleString()}</p>
-            <p>Contact: Justice Vincent (GM) - 0722827458 | Daniel Maina (Sales Manager) - 0722827458</p>
+            <p>Contact: Justice Vincent (GM) - 0722 827 458 | Daniel Maina (Sales Manager) - 0722 827 458</p>
             <p>Nairobi, Kenya | www.justiceultimateautomobiles.com</p>
           </div>
         </div>

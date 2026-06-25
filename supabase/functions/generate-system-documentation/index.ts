@@ -39,7 +39,7 @@ serve(async (req) => {
       .insert({
         generated_by: admin_id,
         type: "documentation",
-        title: "Ultimate Platinum Cars Ltd - System Documentation",
+        title: "Justice Automotive Kenya - System Documentation",
         description: "Complete system documentation generated automatically",
         version: "v2.0",
         pages: 35,
@@ -106,7 +106,7 @@ async function gatherSystemMetadata(supabase: any) {
   ]);
 
   return {
-    systemName: "Ultimate Platinum Cars Ltd",
+    systemName: "Justice Automotive Kenya",
     version: "v2.0",
     developer: "Daniwest Tech Sol",
     developerContact: {
@@ -114,8 +114,8 @@ async function gatherSystemMetadata(supabase: any) {
       email: "Daniwesttechnologies@gmail.com"
     },
     company: {
-      name: "Ultimate Platinum Cars Ltd",
-      website: "www.ultimateplatinumcarsltd.com",
+      name: "Justice Automotive Kenya",
+      website: "www.justiceultimateautomobiles.com",
       phone: "0722827458",
       manager: "Justice Vincent",
       salesManager: "Daniel Maina"
@@ -672,7 +672,7 @@ function generateDocumentationHTML(content: string): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ultimate Platinum Cars Ltd - System Documentation</title>
+  <title>Justice Automotive Kenya - System Documentation</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
@@ -848,9 +848,9 @@ function generateDocumentationHTML(content: string): string {
 <body>
   <!-- Cover Page -->
   <div class="cover-page">
-    <div class="watermark">ULTIMATE PLATINUM</div>
-    <img src="https://www.ultimateplatinumcarsltd.com/images/company-logo.png" alt="Ultimate Platinum Cars Ltd Logo" class="logo" style="width: 180px; height: auto; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23ff0000%22 width=%22200%22 height=%22200%22 rx=%2220%22/%3E%3Ctext x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-weight=%22bold%22%3EUPC%3C/text%3E%3C/svg%3E'">
-    <h1>Ultimate Platinum Cars Ltd</h1>
+    <div class="watermark">JUSTICE AUTOMOTIVE</div>
+    <img src="https://www.justiceultimateautomobiles.com/images/company-logo.png" alt="Justice Automotive Kenya Logo" class="logo" style="width: 180px; height: auto; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect fill=%22%23ff0000%22 width=%22200%22 height=%22200%22 rx=%2220%22/%3E%3Ctext x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2260%22 font-weight=%22bold%22%3EJAK%3C/text%3E%3C/svg%3E'">
+    <h1>Justice Automotive Kenya</h1>
     <h2>System Documentation</h2>
     <div class="meta">
       <p>Version 2.0</p>
@@ -865,7 +865,7 @@ function generateDocumentationHTML(content: string): string {
 
   <!-- Header -->
   <div class="header">
-    <div class="company">Ultimate Platinum Cars Ltd - System Documentation</div>
+    <div class="company">Justice Automotive Kenya - System Documentation</div>
     <div class="version">v2.0 | ${generatedDate}</div>
   </div>
 
@@ -876,7 +876,7 @@ function generateDocumentationHTML(content: string): string {
 
   <!-- Footer -->
   <div class="footer">
-    <p><strong>Ultimate Platinum Cars Ltd</strong> | www.ultimateplatinumcarsltd.com | Phone: 0722827458</p>
+    <p><strong>Justice Automotive Kenya</strong> | www.justiceultimateautomobiles.com | Phone: 0722827458</p>
     <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0722827458</p>
     <p>© ${new Date().getFullYear()} All Rights Reserved</p>
   </div>

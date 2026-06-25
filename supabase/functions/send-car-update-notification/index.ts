@@ -103,7 +103,7 @@ serve(async (req) => {
             Authorization: `Bearer ${RESEND_API_KEY}`,
           },
           body: JSON.stringify({
-            from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+            from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
             to: [email],
             subject: `${actionEmoji} ${actionText}: ${carDetails.year} ${carDetails.make} ${carDetails.model}`,
             html: `
@@ -116,7 +116,7 @@ serve(async (req) => {
               <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f8f9fa;">
                 <div style="max-width: 600px; margin: 0 auto; background: white;">
                   <!-- Header -->
-                  <div style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); padding: 30px; text-align: center;">
+                  <div style="background: linear-gradient(135deg, #ff0000 0%, #990000 100%); padding: 30px; text-align: center;">
                     <h1 style="color: white; margin: 0; font-size: 24px;">${actionEmoji} ${actionText}!</h1>
                   </div>
                   
@@ -147,7 +147,7 @@ serve(async (req) => {
                         <p style="color: #6b7280; margin: 0 0 5px; font-size: 14px;">
                           Stock ID: ${carDetails.stockId || 'N/A'}
                         </p>
-                        <p style="color: #f59e0b; font-size: 24px; font-weight: 700; margin: 15px 0 0;">
+                        <p style="color: #ff0000; font-size: 24px; font-weight: 700; margin: 15px 0 0;">
                           KSh ${carDetails.price?.toLocaleString() || 'Contact for Price'}
                         </p>
                       </div>
@@ -156,14 +156,14 @@ serve(async (req) => {
                     <!-- CTA -->
                     <div style="text-align: center; margin: 25px 0;">
                       <a href="${carLink}" 
-                         style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: white; padding: 14px 35px; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                         style="display: inline-block; background: linear-gradient(135deg, #ff0000 0%, #990000 100%); color: white; padding: 14px 35px; text-decoration: none; border-radius: 8px; font-weight: 600;">
                         View Vehicle Details →
                       </a>
                     </div>
                     
                     <!-- Sale Banner -->
-                    <div style="background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%); padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px;">
-                      <p style="color: #92400e; margin: 0; font-weight: 600;">
+                    <div style="background: linear-gradient(135deg, #fee2e2 0%, #ffcaca 100%); padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px;">
+                      <p style="color: #991b1b; margin: 0; font-weight: 600;">
                         🎉 NEW YEAR MEGA SALE 2026 - Up to 90% Asset Financing!
                       </p>
                     </div>
@@ -172,7 +172,7 @@ serve(async (req) => {
                   <!-- Footer -->
                   <div style="background: #1f2937; padding: 20px; text-align: center;">
                     <p style="color: #9ca3af; margin: 0; font-size: 12px;">
-                      Justice Ultimate Automobiles | Westlands, Nairobi | 0751 555 544
+                      JUSTICE AUTOMOTIVE KENYA | Westlands, Nairobi | 0722 827 458
                     </p>
                   </div>
                 </div>

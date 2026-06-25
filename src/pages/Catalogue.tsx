@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
-import { Search, Phone, Mail, MessageCircle, Car, Gauge, Settings as SettingsIcon, Heart, Shield, MapPin, Clock, CreditCard, Fuel, TrendingUp, Maximize2, X as XIcon, Clock as ClockIcon, BellRing } from "lucide-react";
+import { Search, Phone, Mail, MessageCircle, Car, Gauge, Settings as SettingsIcon, Heart, Shield, MapPin, Clock, CreditCard, Fuel, TrendingUp, Maximize2, X as XIcon, Clock as ClockIcon, BellRing, ChevronLeft, ChevronRight } from "lucide-react";
 import { PaymentMethodsModal } from "@/components/PaymentMethodsModal";
 import { Slider } from "@/components/ui/slider";
 import { supabase } from "@/integrations/supabase/client";
@@ -329,6 +329,79 @@ const Catalogue = () => {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="mt-20 flex justify-center">
+            <Pagination>
+              <PaginationContent className="gap-3">
+                <PaginationItem>
+                  <button
+                    onClick={() => {
+                      setCurrentPage(prev => Math.max(1, prev - 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    disabled={currentPage === 1}
+                    className="flex items-center gap-2 px-4 py-2 font-black text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-red-600 disabled:opacity-20 transition-all group"
+                  >
+                    <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+                    PREVIOUS
+                  </button>
+                </PaginationItem>
+
+                <div className="flex items-center gap-2">
+                  {[...Array(totalPages)].map((_, i) => {
+                    const pageNum = i + 1;
+                    if (
+                      pageNum === 1 ||
+                      pageNum === totalPages ||
+                      (pageNum >= currentPage - 1 && pageNum <= currentPage + 1)
+                    ) {
+                      return (
+                        <PaginationItem key={pageNum}>
+                          <button
+                            onClick={() => {
+                              setCurrentPage(pageNum);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className={`w-12 h-12 flex items-center justify-center font-bold text-sm border-2 transition-all ${
+                              currentPage === pageNum
+                                ? "bg-red-600 border-red-600 text-white shadow-[0_0_20px_rgba(255,0,0,0.3)]"
+                                : "border-border hover:border-red-600/50 hover:text-red-600 bg-white dark:bg-zinc-900"
+                            }`}
+                          >
+                            {pageNum}
+                          </button>
+                        </PaginationItem>
+                      );
+                    }
+                    if (pageNum === currentPage - 2 || pageNum === currentPage + 2) {
+                      return (
+                        <PaginationItem key={pageNum}>
+                          <span className="px-2 text-muted-foreground font-bold">...</span>
+                        </PaginationItem>
+                      );
+                    }
+                    return null;
+                  })}
+                </div>
+
+                <PaginationItem>
+                  <button
+                    onClick={() => {
+                      setCurrentPage(prev => Math.min(totalPages, prev + 1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    disabled={currentPage === totalPages}
+                    className="flex items-center gap-2 px-4 py-2 font-black text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-red-600 disabled:opacity-20 transition-all group"
+                  >
+                    NEXT
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         )}
 

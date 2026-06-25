@@ -107,9 +107,9 @@ serve(async (req: Request) => {
       if (resend && customer.email) {
         try {
           await resend.emails.send({
-            from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+            from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
             to: [customer.email],
-            subject: `${holiday.emoji} Happy ${holiday.name}! — Justice Ultimate Automobiles`,
+            subject: `${holiday.emoji} Happy ${holiday.name}! — JUSTICE AUTOMOTIVE KENYA`,
             html: `
               <!DOCTYPE html>
               <html>
@@ -120,7 +120,7 @@ serve(async (req: Request) => {
               <body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4;">
                 <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
                   <tr>
-                    <td style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); padding: 30px; text-align: center;">
+                    <td style="background: linear-gradient(135deg, #ff0000 0%, #990000 100%); padding: 30px; text-align: center;">
                       <h1 style="color: #ffffff; margin: 0; font-size: 24px;">${holiday.emoji} Happy ${holiday.name}! ${holiday.emoji}</h1>
                       <p style="color: #fecaca; margin: 10px 0 0 0; font-size: 14px;">${holiday.formattedDate}</p>
                     </td>
@@ -133,14 +133,14 @@ serve(async (req: Request) => {
                       <p style="font-size: 16px; color: #333; line-height: 1.6; margin: 0 0 20px 0;">
                         ${holiday.message}
                       </p>
-                      <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 25px 0; border-radius: 4px;">
-                        <p style="margin: 0; font-size: 14px; color: #92400e;">
+                      <div style="background: #fee2e2; border-left: 4px solid #ff0000; padding: 15px; margin: 25px 0; border-radius: 4px;">
+                        <p style="margin: 0; font-size: 14px; color: #991b1b;">
                           🎉 <strong>Exclusive Holiday Offers!</strong><br>
-                          Celebrate this special day with amazing deals on luxury SUVs, sedans, and all car levels at Justice Ultimate Automobiles!
+                          Celebrate this special day with amazing deals on luxury SUVs, sedans, and all car levels at JUSTICE AUTOMOTIVE KENYA!
                         </p>
                       </div>
                       <div style="text-align: center; margin: 30px 0;">
-                        <a href="https://www.justiceultimateautomobiles.com/catalogue" style="background: #dc2626; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
+                        <a href="https://www.justiceultimateautomobiles.com/catalogue" style="background: #ff0000; color: #ffffff; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">
                           View Holiday Offers
                         </a>
                       </div>
@@ -152,10 +152,10 @@ serve(async (req: Request) => {
                   <tr>
                     <td style="background: #1f2937; padding: 25px 30px; text-align: center;">
                       <p style="color: #9ca3af; font-size: 12px; margin: 0 0 10px 0;">
-                        Justice Ultimate Automobiles
+                        JUSTICE AUTOMOTIVE KENYA
                       </p>
                       <p style="color: #9ca3af; font-size: 12px; margin: 0;">
-                        📞 0751 555 544 | 🌐 www.justiceultimateautomobiles.com
+                        📞 0722 827 458 | 🌐 www.justiceultimateautomobiles.com
                       </p>
                     </td>
                   </tr>
@@ -176,7 +176,7 @@ serve(async (req: Request) => {
       if (brevoApiKey && customer.phone && validatePhone(customer.phone)) {
         try {
           const formattedPhone = formatPhoneNumber(customer.phone);
-          const smsMessage = `${holiday.emoji} Happy ${holiday.name}! ${holiday.message} Exclusive holiday offers at Justice Ultimate Automobiles! Visit www.justiceultimateautomobiles.com — 0751 555 544`;
+          const smsMessage = `${holiday.emoji} Happy ${holiday.name}! ${holiday.message} Exclusive holiday offers at JUSTICE AUTOMOTIVE KENYA! Visit www.justiceultimateautomobiles.com — 0722 827 458`;
           
           const smsResponse = await fetch("https://api.brevo.com/v3/transactionalSMS/sms", {
             method: "POST",
@@ -215,7 +215,7 @@ serve(async (req: Request) => {
 
 ${holiday.message}
 
-🎉 *Exclusive Holiday Offers at Justice Ultimate Automobiles!*
+🎉 *Exclusive Holiday Offers at JUSTICE AUTOMOTIVE KENYA!*
 
 Celebrate with amazing deals on:
 🚗 Luxury SUVs
@@ -223,7 +223,7 @@ Celebrate with amazing deals on:
 🚘 All Car Levels
 
 Visit: www.justiceultimateautomobiles.com
-📞 Call: 0751 555 544
+📞 Call: 0722 827 458
 
 _Trusted. Reliable. With you every step of the way._`;
 

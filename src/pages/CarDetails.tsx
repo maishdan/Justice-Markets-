@@ -44,10 +44,45 @@ const CarDetails = () => {
   const [loading, setLoading] = useState(true);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isAutoplay, setIsAutoplay] = useState(false);
+  const [navIds, setNavIds] = useState<{ prev: string | null; next: string | null }>({ prev: null, next: null });
 
   useEffect(() => {
     fetchCarDetails();
   }, [id]);
+
+  useEffect(() => {
+    if (car) {
+      fetchNavigation();
+    }
+  }, [car]);
+
+  const fetchNavigation = async () => {
+    if (!car) return;
+    try {
+      const { data: prevData } = await supabase
+        .from("cars")
+        .select("id, stock_id")
+        .lt("created_at", (car as any).created_at || new Date().toISOString())
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const { data: nextData } = await supabase
+        .from("cars")
+        .select("id, stock_id")
+        .gt("created_at", (car as any).created_at || new Date().toISOString())
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+
+      setNavIds({
+        prev: prevData ? (prevData.stock_id || prevData.id) : null,
+        next: nextData ? (nextData.stock_id || nextData.id) : null
+      });
+    } catch (err) {
+      console.error("Error fetching nav:", err);
+    }
+  };
 
   useEffect(() => {
     let interval: any;
@@ -129,9 +164,32 @@ const CarDetails = () => {
       <div className="container relative z-10 mx-auto px-4 py-12 space-y-12">
         {/* Navigation & Actions */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <Button variant="ghost" onClick={() => navigate("/catalogue")} className="hover:bg-white/10 group">
-            <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" /> Back to Archive
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" onClick={() => navigate("/catalogue")} className="hover:bg-white/10 group">
+              <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" /> Back to Archive
+            </Button>
+
+            <div className="hidden md:flex items-center gap-1 border-l border-border pl-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={!navIds.prev}
+                onClick={() => navigate(`/car/${navIds.prev}`)}
+                className="font-bold text-[10px] uppercase tracking-widest gap-2"
+              >
+                <ChevronLeft className="h-3 w-3" /> Prev Unit
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={!navIds.next}
+                onClick={() => navigate(`/car/${navIds.next}`)}
+                className="font-bold text-[10px] uppercase tracking-widest gap-2"
+              >
+                Next Unit <ChevronRight className="h-3 w-3" />
+              </Button>
+            </div>
+          </div>
           <div className="flex gap-2">
             <Button variant="outline" size="icon" onClick={() => {
               navigator.clipboard.writeText(window.location.href);

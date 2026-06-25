@@ -47,9 +47,9 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Justice Ultimate Automobiles <noreply@justiceultimateautomobiles.com>",
+        from: "JUSTICE AUTOMOTIVE KENYA <noreply@justiceultimateautomobiles.com>",
         to: [email],
-        subject: "🎉 Welcome to Justice Ultimate Automobiles!",
+        subject: "🎉 Welcome to JUSTICE AUTOMOTIVE KENYA!",
         html: `
           <!DOCTYPE html>
           <html>
@@ -60,8 +60,8 @@ serve(async (req) => {
           <body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f8f9fa;">
             <div style="max-width: 600px; margin: 0 auto; background: white;">
               <!-- Header with gradient -->
-              <div style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); padding: 40px 30px; text-align: center;">
-                <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">🚗 Welcome to Justice Ultimate Automobiles!</h1>
+              <div style="background: linear-gradient(135deg, #ff0000 0%, #990000 100%); padding: 40px 30px; text-align: center;">
+                <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">🚗 Welcome to JUSTICE AUTOMOTIVE KENYA!</h1>
               </div>
               
               <!-- Main Content -->
@@ -69,13 +69,13 @@ serve(async (req) => {
                 <h2 style="color: #1f2937; margin: 0 0 20px; font-size: 22px;">Hello ${name}! 👋</h2>
                 
                 <p style="color: #4b5563; line-height: 1.8; margin: 0 0 20px;">
-                  Thank you for joining <strong>Justice Ultimate Automobiles</strong> via ${providerLabel}! 
+                  Thank you for joining <strong>JUSTICE AUTOMOTIVE KENYA</strong> via ${providerLabel}!
                   We're thrilled to have you as part of our family of satisfied car enthusiasts.
                 </p>
                 
-                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%); padding: 25px; border-radius: 12px; margin: 25px 0; border-left: 4px solid #f59e0b;">
-                  <h3 style="color: #92400e; margin: 0 0 15px; font-size: 18px;">🎉 NEW YEAR MEGA SALE 2026!</h3>
-                  <p style="color: #78350f; margin: 0; line-height: 1.6;">
+                <div style="background: linear-gradient(135deg, #fee2e2 0%, #ffcaca 100%); padding: 25px; border-radius: 12px; margin: 25px 0; border-left: 4px solid #ff0000;">
+                  <h3 style="color: #991b1b; margin: 0 0 15px; font-size: 18px;">🎉 NEW YEAR MEGA SALE 2026!</h3>
+                  <p style="color: #7f1d1d; margin: 0; line-height: 1.6;">
                     Enjoy <strong>up to 90% asset financing</strong> with fast 3-day approvals. 
                     Start 2026 in your dream car!
                   </p>
@@ -93,7 +93,7 @@ serve(async (req) => {
                 <!-- CTA Button -->
                 <div style="text-align: center; margin: 35px 0;">
                   <a href="https://www.justiceultimateautomobiles.com/catalogue" 
-                     style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); color: white; padding: 16px 40px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
+                     style="display: inline-block; background: linear-gradient(135deg, #ff0000 0%, #990000 100%); color: white; padding: 16px 40px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;">
                     Browse Cars Now →
                   </a>
                 </div>
@@ -105,8 +105,8 @@ serve(async (req) => {
                   <h3 style="color: #374151; margin: 0 0 15px; font-size: 16px;">📍 Visit Our Showroom</h3>
                   <p style="color: #6b7280; margin: 0 0 10px; line-height: 1.6;">
                     <strong>Location:</strong> Westlands, Muthithi Road, Nairobi, Kenya<br>
-                    <strong>Phone:</strong> <a href="tel:0751555544" style="color: #f59e0b;">0751 555 544</a><br>
-                    <strong>Website:</strong> <a href="https://www.justiceultimateautomobiles.com" style="color: #f59e0b;">justiceultimateautomobiles.com</a>
+                    <strong>Phone:</strong> <a href="tel:0751555544" style="color: #ff0000;">0751 555 544</a><br>
+                    <strong>Website:</strong> <a href="https://www.justiceultimateautomobiles.com" style="color: #ff0000;">justiceultimateautomobiles.com</a>
                   </p>
                 </div>
               </div>
@@ -114,7 +114,7 @@ serve(async (req) => {
               <!-- Footer -->
               <div style="background: #1f2937; padding: 25px 30px; text-align: center;">
                 <p style="color: #9ca3af; margin: 0; font-size: 14px;">
-                  © 2026 Justice Ultimate Automobiles. All rights reserved.
+                  © 2026 JUSTICE AUTOMOTIVE KENYA. All rights reserved.
                 </p>
                 <p style="color: #6b7280; margin: 10px 0 0; font-size: 12px;">
                   Kenya's Most Trusted Car Dealership
