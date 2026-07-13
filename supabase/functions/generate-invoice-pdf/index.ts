@@ -499,6 +499,7 @@ serve(async (req: Request) => {
         ✉️ Email: info@justiceultimateautomobiles.com<br>
         🌐 Web: www.justiceultimateautomobiles.com
       </p>
+      <p style="margin-top: 15px; font-style: italic; color: white; opacity: 0.8; font-size: 11px;">Powered by Online World Kenya</p>
     </div>
 
     <p class="page-number">Page 1 of 1 | Generated on ${formattedDate}</p>

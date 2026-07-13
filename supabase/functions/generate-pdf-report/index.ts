@@ -420,6 +420,7 @@ serve(async (req) => {
             <p>Generated on ${new Date().toLocaleString()}</p>
             <p>Contact: Justice Vincent (GM) - 0722 827 458 | Daniel Maina (Sales Manager) - 0722 827 458</p>
             <p>Nairobi, Kenya | www.justiceultimateautomobiles.com</p>
+            <p style="margin-top: 10px; font-style: italic; opacity: 0.8;">Powered by Online World Kenya</p>
           </div>
         </div>
       </body>

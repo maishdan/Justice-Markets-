@@ -236,7 +236,7 @@ serve(async (req) => {
           <p>📍 Muthithi Road, Westlands, Nairobi, Kenya</p>
           <p>📞 +254 722 827 458 | ✉️ info@justiceultimateautomobiles.com</p>
           <p style="margin-top: 15px; font-size: 11px;">This document is confidential and intended for internal use only.</p>
-          <p class="footer-powered">Powered By Daniwest Tech Sol</p>
+          <p class="footer-powered">Powered By Online World Kenya</p>
         </div>
       </body>
       </html>

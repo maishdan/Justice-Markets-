@@ -154,6 +154,7 @@ const handler = async (req: Request): Promise<Response> => {
             <p><strong>JUSTICE AUTOMOTIVE KENYA</strong></p>
             <p>Phone: 0722 827 458 | 0701 460 110</p>
             <p>Email: <a href="mailto:info@justiceultimateautomobiles.com">info@justiceultimateautomobiles.com</a></p>
+            <p style="margin-top: 10px; font-style: italic; opacity: 0.8;">Powered by Online World Kenya</p>
           </div>
         </div>
       </body>

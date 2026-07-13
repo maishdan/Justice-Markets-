@@ -153,7 +153,7 @@ async function gatherSystemData(supabase: any) {
       name: "Justice Automotive Kenya",
       version: "v2.0",
       environment: "Production",
-      developer: "Daniwest Tech Sol",
+      developer: "Online World Kenya",
       uptime: "99.9%"
     },
     inventory: {
@@ -683,8 +683,8 @@ function generateReportHTML(content: string, data: any): string {
     </div>
     
     <div style="margin-top: 60px; opacity: 0.7;">
-      <p>Developed by Daniwest Tech Sol</p>
-      <p>Contact: Daniwesttechnologies@gmail.com | 0722827458</p>
+      <p>Powered by Online World Kenya</p>
+      <p>https://onlineworldkenya.vercel.app | 0722827458</p>
     </div>
   </div>
 
@@ -702,7 +702,7 @@ function generateReportHTML(content: string, data: any): string {
   <!-- Footer -->
   <div class="footer">
     <p><strong>Justice Automotive Kenya</strong> | www.justiceultimateautomobiles.com | Phone: 0722827458</p>
-    <p>Developed by <strong>Daniwest Tech Sol</strong> | Email: Daniwesttechnologies@gmail.com | Phone: 0722827458</p>
+    <p>Powered by <strong>Online World Kenya</strong> | https://onlineworldkenya.vercel.app | Phone: 0722827458</p>
     <p>© ${new Date().getFullYear()} All Rights Reserved | Generated using AI-Powered Analysis</p>
   </div>
 </body>

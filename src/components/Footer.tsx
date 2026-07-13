@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone, Music2, Star, Heart, Mail } from "lucide-react";
+import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone, Music2, Star, Heart, Mail, Globe } from "lucide-react";
 import BrandMarquee from "./BrandMarquee";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -195,8 +195,10 @@ const Footer = () => {
               </div>
             </div>
 
-            <p className="text-center md:text-right order-2 md:order-3">
-              Developed by <a href="https://github.com/maishdan" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 font-bold">Daniwest Technologies</a>
+            <p className="text-center md:text-right order-2 md:order-3 italic flex items-center justify-center md:justify-end gap-2">
+              Powered by <a href="https://onlineworldkenya.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 font-bold not-italic flex items-center gap-1">
+                <Globe className="w-4 h-4 text-red-600" /> Online World Kenya
+              </a>
             </p>
           </div>
         </div>
