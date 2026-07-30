@@ -4,7 +4,6 @@ import Footer from "./Footer";
 import MouseTracker from "./MouseTracker";
 import HolidayBanner from "./HolidayBanner";
 import { Snowfall } from "./SeasonalEffects";
-import FloatingWhatsApp from "./FloatingWhatsApp";
 import heroCar from "@/assets/hero-car.jpg";
 
 interface LayoutProps {

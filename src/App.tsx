@@ -15,7 +15,6 @@ import type { Theme } from "./lib/theme";
 import { supabase } from "@/integrations/supabase/client";
 import KillSwitchOverlay from "./components/KillSwitchOverlay";
 import CookieConsentBanner from "./components/CookieConsentBanner";
-import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import { checkAppUpdate, AppVersion } from './services/UpdateService';
 
 
@@ -851,7 +850,6 @@ const AppContent = () => {
 
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
-        <FloatingWhatsApp />
       </Suspense>
   );
 };
