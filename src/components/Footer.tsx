@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, MapPin, Phone, Clock, X, Headphones, Star, Heart, Mail, Globe, Music2 } from "lucide-react";
+import { Facebook, Twitter, Instagram, MapPin, Phone, Clock, X, Headphones, Star, Heart, Mail, Globe, Music } from "lucide-react";
 import BrandMarquee from "./BrandMarquee";
 import logo from "@/assets/logo.png";
 import {
@@ -36,7 +36,7 @@ const Footer = () => {
                 <Instagram className="w-5 h-5" />
               </a>
               <a href="https://www.tiktok.com/@ultimateplatinumcars?_r=1&_t=ZS-976ZdS3k0y0" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
-                <Music2 className="w-5 h-5" />
+                <Music className="w-5 h-5" />
               </a>
             </div>
           </div>
