@@ -1,37 +1,12 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Search, Clock, X, Headphones, Smartphone, Music2, Star, Heart, Mail, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Facebook, Twitter, Instagram, MapPin, Phone, Clock, X, Headphones, Star, Heart, Mail, Globe } from "lucide-react";
 import BrandMarquee from "./BrandMarquee";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
 import logo from "@/assets/logo.png";
 import {
-  Tooltip,
-  TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
 } from "./ui/tooltip";
-import {
-  addRecentSearch,
-} from "@/lib/recentSearches";
 
 const Footer = () => {
-  const navigate = useNavigate();
-  const [footerSearch, setFooterSearch] = useState("");
-
-  const submitSearch = (term: string) => {
-    const q = term.trim();
-    if (q) {
-      addRecentSearch(q, "catalogue");
-    }
-    navigate(q ? `/catalogue?search=${encodeURIComponent(q)}` : "/catalogue");
-  };
-
-  const handleFooterSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    submitSearch(footerSearch);
-  };
-
   return (
     <TooltipProvider>
     <footer className="bg-zinc-50 dark:bg-zinc-950 border-t border-border pt-16 pb-8">
@@ -121,7 +96,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Social Proof & Footer Search */}
+        {/* Social Proof */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex gap-8 items-center">
             <div className="flex items-center gap-3">
@@ -142,16 +117,6 @@ const Footer = () => {
               </div>
             </div>
           </div>
-
-          <form onSubmit={handleFooterSearch} className="relative w-full max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search Inventory..."
-              value={footerSearch}
-              onChange={(e) => setFooterSearch(e.target.value)}
-              className="pl-10 h-11 bg-white dark:bg-zinc-900 border-border"
-            />
-          </form>
         </div>
 
         {/* Bottom Bar */}

@@ -1,17 +1,14 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Car, Shield, Globe, Award, Users, Search,
+  Car, Shield, Globe, Award, Users,
   TrendingUp, CheckCircle, Heart, ArrowRight, Star,
   Clock, DollarSign, Phone, Mail, CreditCard, ChevronRight
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import BrandMarquee from "@/components/BrandMarquee";
-import { useToast } from "@/hooks/use-toast";
 import { getCurrentSale } from "@/lib/currentSale";
 import logo from "@/assets/logo.png";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -23,12 +20,8 @@ const Home = () => {
   const [featuredCars, setFeaturedCars] = useState<any[]>([]);
   const [availableCars, setAvailableCars] = useState<any[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedBrand, setSelectedBrand] = useState("");
-  const [brands, setBrands] = useState<any[]>([]);
   const [greeting, setGreeting] = useState("");
   const navigate = useNavigate();
-  const { toast } = useToast();
 
   useEffect(() => {
     document.title = "Justice Automotive Kenya – Best Car Dealers in Kenya | Nairobi, Nyeri, Kisii | Rentals, Sales, Trade-Ins";
@@ -66,24 +59,6 @@ const Home = () => {
       .order("created_at", { ascending: false })
       .limit(8);
     if (available) setAvailableCars(available);
-
-    const { data: brandsData } = await supabase
-      .from("brands")
-      .select("*")
-      .order("name");
-    if (brandsData) setBrands(brandsData);
-  };
-
-  const handleSearch = () => {
-    if (searchQuery.trim() || selectedBrand) {
-      navigate(`/catalogue?search=${searchQuery}&brand=${selectedBrand}`);
-    } else {
-      toast({
-        title: "Search Required",
-        description: "Please enter a search term or select a brand",
-        variant: "destructive"
-      });
-    }
   };
 
   const getImageUrl = (images: any) => {
@@ -149,37 +124,6 @@ const Home = () => {
                 Asset Finance
               </Button>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Search */}
-      <section className="relative z-20 -mt-16 container mx-auto px-4">
-        <div className="bg-white dark:bg-zinc-900 p-8 shadow-xl border border-border">
-          <div className="grid md:grid-cols-4 gap-4 items-end">
-            <div className="space-y-2 md:col-span-2">
-              <label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Search Database</label>
-              <Input
-                placeholder="Search by make, model, or year..."
-                className="h-12 bg-zinc-50 dark:bg-zinc-800"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Manufacturer</label>
-              <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                <SelectTrigger className="h-12 bg-zinc-50 dark:bg-zinc-800">
-                  <SelectValue placeholder="All Brands" />
-                </SelectTrigger>
-                <SelectContent>
-                  {brands.map((b) => <SelectItem key={b.id} value={b.name}>{b.name}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </div>
-            <Button className="h-12 bg-red-600 hover:bg-red-700 text-white font-bold rounded-none" onClick={handleSearch}>
-              <Search className="mr-2 w-5 h-5" /> Execute Search
-            </Button>
           </div>
         </div>
       </section>
