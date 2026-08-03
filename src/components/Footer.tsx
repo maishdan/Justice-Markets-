@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, MapPin, Phone, Clock, X, Headphones, Star, Heart, Mail, Globe } from "lucide-react";
+import { Facebook, Twitter, Instagram, MapPin, Phone, Clock, X, Headphones, Star, Heart, Mail, Globe, Music2 } from "lucide-react";
 import BrandMarquee from "./BrandMarquee";
 import logo from "@/assets/logo.png";
 import {
