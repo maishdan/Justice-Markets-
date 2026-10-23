@@ -15,7 +15,6 @@ import type { Theme } from "./lib/theme";
 import { supabase } from "@/integrations/supabase/client";
 import KillSwitchOverlay from "./components/KillSwitchOverlay";
 import CookieConsentBanner from "./components/CookieConsentBanner";
-import EmergencyLockdown404 from "./components/EmergencyLockdown404";
 import { checkAppUpdate, AppVersion } from './services/UpdateService';
 
 
@@ -151,15 +150,6 @@ const queryClient = new QueryClient({
 });
 
 const AppContent = () => {
-  const [isEmergencyLockdown, setIsEmergencyLockdown] = useState<boolean>(() => {
-    const saved = localStorage.getItem("EMERGENCY_LOCKDOWN");
-    return saved === null ? true : saved === "true";
-  });
-
-  if (isEmergencyLockdown) {
-    return <EmergencyLockdown404 onUnlock={() => setIsEmergencyLockdown(false)} />;
-  }
-
   const location = useLocation();
   const navigate = useNavigate();
   const isAuthPage = location.pathname === '/auth' || location.pathname === '/reset-password';
