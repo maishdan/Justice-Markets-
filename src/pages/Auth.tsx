@@ -92,6 +92,7 @@ const Auth = () => {
   const [availableTowns, setAvailableTowns] = useState<string[]>([]);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [countryCode, setCountryCode] = useState("+254"); // Default to Kenya
+  const [regAccountType, setRegAccountType] = useState("buyer"); // "buyer" or "vendor"
 
   const [maintenanceMode, setMaintenanceMode] = useState<{
     is_active: boolean;
@@ -709,11 +710,48 @@ const handleFacebookLogin = async () => {
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Coming Soon",
-      description: "Sign up and Login coming soon. Please contact us directly for assistance.",
-      variant: "default",
-    });
+    if (regPassword !== regConfirmPassword) {
+      toast({ title: "Passwords do not match", variant: "destructive" });
+      return;
+    }
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: regEmail,
+        password: regPassword,
+        options: {
+          data: {
+            full_name: regFullName,
+            phone: `${countryCode} ${regPhone}`,
+            county: countyCity,
+            account_type: regAccountType
+          }
+        }
+      });
+      if (error) throw error;
+
+      if (data.user) {
+        await supabase.from("profiles").upsert({
+          user_id: data.user.id,
+          email: regEmail,
+          full_name: regFullName,
+          phone: `${countryCode} ${regPhone}`,
+          county: countyCity,
+        });
+
+        const assignedRole = regAccountType === "vendor" ? "vendor" : "customer";
+        await supabase.from("user_roles").upsert({
+          user_id: data.user.id,
+          role: assignedRole,
+        }, { onConflict: "user_id,role", ignoreDuplicates: true });
+
+        setShowSuccessDialog(true);
+      }
+    } catch (err: any) {
+      toast({ title: "Registration Error", description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   // Snowfall is now handled by the SeasonalEffects component
@@ -883,6 +921,34 @@ const handleFacebookLogin = async () => {
                 />
               </div>
 
+              <div className="w-full text-left space-y-1 mt-1">
+                <Label className="text-xs text-muted-foreground uppercase font-bold">Account Type *</Label>
+                <div className="grid grid-cols-2 gap-2 mt-1">
+                  <button
+                    type="button"
+                    onClick={() => setRegAccountType("buyer")}
+                    className={`py-2.5 px-3 rounded-lg text-xs font-bold uppercase border transition-all ${
+                      regAccountType === "buyer"
+                        ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                        : "bg-zinc-50 dark:bg-zinc-800 border-border text-zinc-700 dark:text-zinc-300"
+                    }`}
+                  >
+                    🛒 Buyer (Shopper)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRegAccountType("vendor")}
+                    className={`py-2.5 px-3 rounded-lg text-xs font-bold uppercase border transition-all ${
+                      regAccountType === "vendor"
+                        ? "bg-emerald-600 border-emerald-600 text-white shadow-sm"
+                        : "bg-zinc-50 dark:bg-zinc-800 border-border text-zinc-700 dark:text-zinc-300"
+                    }`}
+                  >
+                    🏪 Seller / Vendor
+                  </button>
+                </div>
+              </div>
+
               <div className="w-full text-left space-y-1 mt-2">
                 <Label className="text-xs text-muted-foreground uppercase font-bold">Location (County)</Label>
                 <Combobox
@@ -901,14 +967,14 @@ const handleFacebookLogin = async () => {
                   required
                 />
                 <Label htmlFor="terms" className="text-[10px] text-muted-foreground cursor-pointer leading-tight text-left">
-                  By registering, I agree to the <a href="/terms" className="text-red-600 font-bold hover:underline">Terms of Use</a> and <a href="/privacy" className="text-red-600 font-bold hover:underline">Privacy Policy</a>.
+                  By registering, I agree to the <a href="/terms" className="text-emerald-600 font-bold hover:underline">Terms of Use</a> and <a href="/privacy" className="text-emerald-600 font-bold hover:underline">Privacy Policy</a>.
                 </Label>
               </div>
 
               <Button 
                 type="submit" 
                 disabled={loading}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-lg py-6 rounded-none shadow-lg mt-4 transition-all duration-200"
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg py-6 rounded-none shadow-lg mt-4 transition-all duration-200"
               >
                 Complete Registration
               </Button>

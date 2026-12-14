@@ -3,7 +3,7 @@
 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 1100px; margin: auto; padding: 30px; background: rgba(0,0,0,0.85); border-radius: 20px; backdrop-filter: blur(25px); color: #ffffff; line-height: 1.8;">
 
 <div style="text-align: center; margin-bottom: 20px;">
-  <img src="https://justiceautomotivekenya.vercel.app/logo-brand.png" alt="Justice Markets Kenya Logo" style="max-height: 150px; width: auto;">
+  <img src="/logo.png" alt="Justice Markets Kenya Logo" style="max-height: 150px; width: auto;">
 </div>
 
 <h1 style="color:#00bfff; text-align: center;"> Justice Markets Kenya System</h1>

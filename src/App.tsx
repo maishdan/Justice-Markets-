@@ -14,7 +14,6 @@ import { applyTheme } from "./lib/theme";
 import type { Theme } from "./lib/theme";
 import { supabase } from "@/integrations/supabase/client";
 import KillSwitchOverlay from "./components/KillSwitchOverlay";
-import CookieConsentBanner from "./components/CookieConsentBanner";
 import { checkAppUpdate, AppVersion } from './services/UpdateService';
 
 
@@ -861,7 +860,6 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AppContent />
-        <CookieConsentBanner />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

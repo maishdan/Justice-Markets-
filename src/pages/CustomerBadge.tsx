@@ -132,7 +132,7 @@ const CustomerBadge = () => {
           {/* Badge Content */}
           <div className="relative p-12 text-center">
             <div className="mb-6">
-              <img src="/logo-brand.png" alt="Justice Markets Kenya" className="h-24 mx-auto" />
+              <img src="/logo.png" alt="Justice Markets Kenya" className="h-24 mx-auto" />
             </div>
 
             <h1 className="text-4xl font-bold text-foreground mb-2">

@@ -40,3 +40,14 @@
 .read-the-docs {
   color: #888;
 }
+
+/* 3D Flip & Slide Utilities */
+.rotate-y-90 {
+  transform: rotateY(90deg) translateX(-100%);
+}
+.rotate-y--90 {
+  transform: rotateY(-90deg) translateX(100%);
+}
+.rotate-y-0 {
+  transform: rotateY(0deg) translateX(0);
+}

@@ -1,169 +1,98 @@
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, MapPin, Phone, Clock, X, Headphones, Star, Heart, Mail, Globe, Music } from "lucide-react";
-import BrandMarquee from "./BrandMarquee";
-import logo from "@/assets/logo.png";
-import {
-  TooltipProvider,
-} from "./ui/tooltip";
+import { Facebook, Twitter, Instagram, MapPin, Phone, Mail, Globe } from "lucide-react";
+import { TooltipProvider } from "./ui/tooltip";
 
 const Footer = () => {
   return (
     <TooltipProvider>
-    <footer className="bg-zinc-50 dark:bg-zinc-950 border-t border-border pt-16 pb-8">
+    <footer className="bg-white text-zinc-900 border-t-2 border-emerald-200 pt-16 pb-8">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand & Mission */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0 group">
-                <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
-                <img src="/logo-brand.png" alt="Justice Markets Kenya Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
+                <div className="absolute inset-0 rounded-full bg-emerald-500 opacity-20 animate-ping" />
+                <img src="/logo.png" alt="Justice Markets Kenya Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <h4 className="text-xl font-bold tracking-tight text-red-600">JUSTICE MARKETS KENYA</h4>
+              <h4 className="text-xl font-extrabold tracking-tight text-emerald-700">JUSTICE MARKETS KENYA</h4>
             </div>
-            <p className="text-muted-foreground leading-relaxed">
-              Driving excellence across Africa and beyond. Built by <span className="font-semibold text-foreground">My World Africa</span>. We provide premium market acquisition solutions,
-              global sourcing, and strategic asset financing for the discerning client.
+            <p className="text-zinc-600 leading-relaxed text-sm">
+              Driving excellence across Africa and beyond. Built by <span className="font-semibold text-emerald-700">My World Africa</span>. We provide premium marketplace solutions, car sales, direct user advertisements, and strategic asset financing.
             </p>
             <div className="flex gap-4">
-              <a href="https://www.facebook.com/UCM.LTD" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
-                <Facebook className="w-5 h-5" />
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-emerald-50 shadow-sm border border-emerald-200 hover:text-emerald-700 transition-colors rounded-lg">
+                <Facebook className="w-5 h-5 text-emerald-700" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
-                <Twitter className="w-5 h-5" />
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-emerald-50 shadow-sm border border-emerald-200 hover:text-emerald-700 transition-colors rounded-lg">
+                <Twitter className="w-5 h-5 text-emerald-700" />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="https://www.tiktok.com/@ultimateplatinumcars?_r=1&_t=ZS-976ZdS3k0y0" target="_blank" rel="noopener noreferrer" className="p-2 bg-white dark:bg-zinc-900 shadow-sm border border-border hover:text-red-600 transition-colors">
-                <Music className="w-5 h-5" />
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-2 bg-emerald-50 shadow-sm border border-emerald-200 hover:text-emerald-700 transition-colors rounded-lg">
+                <Instagram className="w-5 h-5 text-emerald-700" />
               </a>
             </div>
           </div>
 
-          {/* Navigation */}
+          {/* Navigation / Market */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Explore Archive</h4>
-            <ul className="grid grid-cols-1 gap-3">
-              <li><Link to="/catalogue" className="text-muted-foreground hover:text-red-600 transition-colors">Vehicle Inventory</Link></li>
-              <li><Link to="/trade-in" className="text-muted-foreground hover:text-red-600 transition-colors">Trade-In Service</Link></li>
-              <li><Link to="/asset-finance" className="text-muted-foreground hover:text-red-600 transition-colors">Asset Financing</Link></li>
-              <li><Link to="/rental-catalogue" className="text-muted-foreground hover:text-red-600 transition-colors">Premium Rentals</Link></li>
-              <li><Link to="/blogs" className="text-muted-foreground hover:text-red-600 transition-colors">News & Reviews</Link></li>
-              <li><Link to="/contact" className="text-muted-foreground hover:text-red-600 transition-colors">Direct Contact</Link></li>
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-emerald-700">Market</h4>
+            <ul className="grid grid-cols-1 gap-3 text-sm">
+              <li><Link to="/catalogue" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Vehicle Inventory</Link></li>
+              <li><Link to="/catalogue" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Electronics & Phones</Link></li>
+              <li><Link to="/catalogue" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Property & Houses</Link></li>
+              <li><Link to="/catalogue" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Fashion & Apparel</Link></li>
+              <li><Link to="/catalogue" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Spare Parts & Rims</Link></li>
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Support & Quick Links */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-widest mb-6">Client Support</h4>
-            <ul className="grid grid-cols-1 gap-3">
-              <li><Link to="/faqs" className="text-muted-foreground hover:text-red-600 transition-colors">General FAQs</Link></li>
-              <li><Link to="/help-support" className="text-muted-foreground hover:text-red-600 transition-colors">Technical Help</Link></li>
-              <li><Link to="/terms-of-use" className="text-muted-foreground hover:text-red-600 transition-colors">Terms of Use</Link></li>
-              <li><Link to="/privacy-policy" className="text-muted-foreground hover:text-red-600 transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/cookie-policy" className="text-muted-foreground hover:text-red-600 transition-colors">Cookie Management</Link></li>
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-emerald-700">Support & Actions</h4>
+            <ul className="grid grid-cols-1 gap-3 text-sm">
+              <li><Link to="/help-support" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Support & FAQs</Link></li>
+              <li><Link to="/catalogue" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Sell and Buy</Link></li>
+              <li><Link to="/auth" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Register / Login</Link></li>
+              <li><Link to="/terms-of-use" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Terms and Conditions</Link></li>
+              <li><Link to="/privacy-policy" className="text-zinc-600 hover:text-emerald-700 transition-colors font-medium">Privacy Policy</Link></li>
             </ul>
           </div>
 
           {/* Contact Business Card */}
-          <div className="bg-white dark:bg-zinc-900 p-6 shadow-sm border border-border space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-widest mb-2">Primary Reach</h4>
-            <button
-              onClick={() => window.open("https://maps.app.goo.gl/1v2VTUAFEFXu5eP68", "_blank")}
-              className="flex items-start gap-3 text-left w-full hover:text-red-600 transition-colors group"
-            >
-              <MapPin className="w-5 h-5 text-red-600 mt-1" />
+          <div className="bg-emerald-50/50 p-6 shadow-sm border border-emerald-200 space-y-4 rounded-xl">
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-2 text-emerald-700">Primary Reach</h4>
+            <div className="flex items-start gap-3 text-left w-full text-zinc-700">
+              <MapPin className="w-5 h-5 text-emerald-700 mt-1 shrink-0" />
               <div>
                 <p className="font-bold">Headquarters</p>
-                <p className="text-xs text-muted-foreground group-hover:text-red-600">Muthithi Rd, Westlands<br/>Nairobi, Kenya</p>
+                <p className="text-xs text-zinc-600">Muthithi Rd, Westlands<br/>Nairobi, Kenya</p>
               </div>
-            </button>
-            <a href="tel:+254751555544" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
-              <Phone className="w-5 h-5 text-red-600" />
+            </div>
+            <div className="flex items-center gap-3 text-zinc-700">
+              <Phone className="w-5 h-5 text-emerald-700 shrink-0" />
               <div>
                 <p className="font-bold">Main Sales Line</p>
-                <p className="text-xs text-muted-foreground group-hover:text-red-600">0751 555 544</p>
+                <p className="text-xs text-zinc-600">0751 555 544</p>
               </div>
-            </a>
-            <a href="mailto:info@justiceultimateautomobiles.com" className="flex items-center gap-3 hover:text-red-600 transition-colors group">
-              <Mail className="w-5 h-5 text-red-600" />
+            </div>
+            <div className="flex items-center gap-3 text-zinc-700">
+              <Mail className="w-5 h-5 text-emerald-700 shrink-0" />
               <div>
                 <p className="font-bold">General Email</p>
-                <p className="text-xs text-muted-foreground group-hover:text-red-600 truncate">info@justiceultimateautomobiles.com</p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        {/* Social Proof */}
-        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex gap-8 items-center">
-            <div className="flex items-center gap-3">
-              <div className="flex gap-0.5">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />)}
-              </div>
-              <p className="text-lg font-bold">5.0</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Heart className="w-5 h-5 text-red-600 fill-red-600" />
-              <p className="text-lg font-bold">60K+ LIKES</p>
-            </div>
-            <div className="flex items-center gap-3 border-l border-border pl-8">
-              <Headphones className="h-6 w-6 text-red-600" />
-              <div>
-                <p className="font-bold text-xs">24/7 SUPPORT</p>
-                <p className="text-[10px] text-muted-foreground">+254 751 555 544</p>
+                <p className="text-xs text-zinc-600 truncate">info@justiceultimateautomobiles.com</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8 text-sm text-muted-foreground">
-            <p className="text-center md:text-left order-3 md:order-1">
-              © 2026 Justice Markets Kenya | Built by My World Africa | Driving Excellence Across Africa & Beyond
+        <div className="mt-12 pt-8 border-t border-emerald-200">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-zinc-600">
+            <p className="text-center md:text-left">
+              © 2026 Justice Markets Kenya. All rights reserved. Terms of Use & Privacy Policy apply.
             </p>
 
-            {/* Our Companies Tile */}
-            <div className="order-1 md:order-2 bg-white/10 dark:bg-zinc-900/40 backdrop-blur-md border border-white/20 dark:border-zinc-800/50 p-3 rounded-xl shadow-lg flex flex-col items-center gap-3 min-w-[280px]">
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-red-600">Our Companies</p>
-              <div className="flex items-center gap-6">
-                <a
-                  href="https://www.justicecorporatelogistics.co.ke"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-transform hover:scale-110 active:scale-95"
-                  title="Justice Corporate Kenya"
-                >
-                  <img
-                    src="/companies/Justice Corporate Kenya.png"
-                    alt="Justice Corporate Kenya"
-                    className="h-8 w-auto object-contain"
-                  />
-                </a>
-                <div className="w-px h-6 bg-border/50" />
-                <a
-                  href="https://www.justiceultimateautomobiles.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-transform hover:scale-110 active:scale-95"
-                  title="Justice Ultimate Automobiles"
-                >
-                  <img
-                    src="/companies/Justice Ultimate Automobiles.png"
-                    alt="Justice Ultimate Automobiles"
-                    className="h-8 w-auto object-contain"
-                  />
-                </a>
-              </div>
-            </div>
-
-            <p className="text-center md:text-right order-2 md:order-3 italic flex items-center justify-center md:justify-end gap-2">
-              Powered by <a href="https://onlineworldkenya.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 font-bold not-italic flex items-center gap-1">
-                <Globe className="w-4 h-4 text-red-600" /> Online World Kenya
-              </a>
+            <p className="text-center md:text-right italic flex items-center justify-center md:justify-end gap-1">
+              Powered by <a href="https://myworldafric.vercel.app" target="_blank" rel="noopener noreferrer" className="text-orange-500 font-bold not-italic hover:underline">My World Africa</a>
             </p>
           </div>
         </div>
