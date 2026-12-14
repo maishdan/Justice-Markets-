@@ -54,7 +54,7 @@ export const CookieConsentBanner = () => {
               <h3 className="font-bold text-lg uppercase tracking-tight">Privacy Architecture</h3>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Justice Automotive Kenya utilizes standard data telemetry to optimize your asset procurement experience.
+              Justice Markets Kenya utilizes standard data telemetry to optimize your asset procurement experience.
               These secure files help us remember your vehicle shortlists and authentication parameters for a seamless professional journey.
               Review our <Link to="/cookie-policy" className="text-red-600 font-bold hover:underline">Cookie Governance</Link> for technical specifics.
             </p>

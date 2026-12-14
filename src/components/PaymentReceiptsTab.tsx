@@ -109,7 +109,7 @@ export const PaymentReceiptsTab = () => {
     doc.setFontSize(18);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(...brandRed);
-    doc.text("JUSTICE AUTOMOTIVE KENYA", 60, 18);
+    doc.text("JUSTICE MARKETS KENYA", 60, 18);
     
     doc.setFontSize(10);
     doc.setTextColor(100, 100, 100);
@@ -233,7 +233,7 @@ export const PaymentReceiptsTab = () => {
     doc.setTextColor(100, 100, 100);
     doc.setFont("helvetica", "normal");
     doc.text("Thank you for your business!", pageWidth / 2, pageHeight - 28, { align: "center" });
-    doc.text("Justice Automotive Kenya | www.justiceultimateautomobiles.com", pageWidth / 2, pageHeight - 22, { align: "center" });
+    doc.text("Justice Markets Kenya | www.justiceultimateautomobiles.com", pageWidth / 2, pageHeight - 22, { align: "center" });
     doc.text("This is a computer-generated receipt and does not require a signature.", pageWidth / 2, pageHeight - 16, { align: "center" });
     
     // Watermark

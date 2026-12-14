@@ -58,7 +58,7 @@ const HelpSupport = () => {
                   <h2 className="text-2xl font-bold uppercase tracking-tight">Corporate Verification</h2>
                 </div>
                 <p className="text-zinc-400 leading-relaxed">
-                  Justice Automotive Kenya maintains full statutory compliance and industry certification.
+                  Justice Markets Kenya maintains full statutory compliance and industry certification.
                   Every transaction is protected by our professional accountability protocols.
                 </p>
                 <Button

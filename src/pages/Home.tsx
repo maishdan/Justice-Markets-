@@ -24,10 +24,10 @@ const Home = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Justice Automotive Kenya – Best Car Dealers in Kenya | Nairobi, Nyeri, Kisii | Rentals, Sales, Trade-Ins";
+    document.title = "Justice Markets Kenya – Best Car Dealers & Marketplace in Kenya | Nairobi, Nyeri, Kisii | Rentals, Sales, Trade-Ins | Built by My World Africa";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", "Justice Automotive Kenya is Kenya's most trusted car dealership offering car rentals, car sales, import services, and up to 90% asset financing. Experience the Ultimate Standard in automotive.");
+      metaDesc.setAttribute("content", "Justice Markets Kenya is Kenya's most trusted marketplace offering car rentals, car sales, import services, and up to 90% asset financing. Built by My World Africa. Experience excellence.");
     }
 
     const hours = new Date().getHours();
@@ -92,7 +92,7 @@ const Home = () => {
           <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
             <div className="flex flex-col items-center justify-center gap-4">
               <p className="text-red-500 font-bold uppercase tracking-[0.3em] text-sm animate-pulse">
-                {greeting}, Welcome to Justice Automotive Kenya
+                {greeting}, Welcome to Justice Markets Kenya
               </p>
               <div className="flex items-center gap-4">
                 <Badge variant="outline" className="text-red-500 border-red-500 bg-white/5 backdrop-blur-sm px-4 py-1.5 uppercase tracking-widest text-xs font-bold">
@@ -110,7 +110,7 @@ const Home = () => {
             </div>
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">
               Driving Excellence <br/>
-              <span className="text-red-600">Justice Automotive Kenya</span>
+              <span className="text-red-600">Justice Markets Kenya</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto font-light leading-relaxed">
               Experience the pinnacle of automotive acquisition. Premium inventory,

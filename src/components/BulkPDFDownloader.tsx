@@ -35,8 +35,8 @@ const DURATION_OPTIONS = [
 
 // Company details
 const COMPANY = {
-  name: "Justice Automotive Kenya",
-  tagline: "Premier Car Dealership in Kenya",
+  name: "Justice Markets Kenya",
+  tagline: "Premier Marketplace & Asset Acquisition",
   phone1: "0751 555 544",
   phone2: "0722 827 458",
   email: "info@justiceultimateautomobiles.com",
@@ -64,7 +64,7 @@ export const BulkPDFDownloader = ({ type, onDownloadStart, onDownloadComplete }:
     pdf.setGState(new (pdf as any).GState({ opacity: 0.06 }));
     pdf.setFontSize(50);
     pdf.setTextColor(30, 64, 175);
-    pdf.text("JUSTICE AUTOMOTIVE", pageWidth / 2, pageHeight / 2 - 20, {
+    pdf.text("JUSTICE MARKETS KENYA", pageWidth / 2, pageHeight / 2 - 20, {
       align: "center",
       angle: 45,
     });

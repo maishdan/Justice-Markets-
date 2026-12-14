@@ -6,10 +6,10 @@ import { getCurrentSale } from "@/lib/currentSale";
 
 const Services = () => {
   useEffect(() => {
-    document.title = "Car Services Kenya | Rentals, Sales, Imports & Financing | Justice Automotive Kenya";
+    document.title = "Car Services Kenya | Rentals, Sales, Imports & Financing | Justice Markets Kenya";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", "From vehicle sourcing in Japan to up to 90% asset financing in Kenya, Justice Automotive Kenya provides comprehensive automotive lifecycle solutions.");
+      metaDesc.setAttribute("content", "From vehicle sourcing in Japan to up to 90% asset financing in Kenya, Justice Markets Kenya provides comprehensive automotive lifecycle solutions. Built by My World Africa.");
     }
   }, []);
 
@@ -90,11 +90,11 @@ const Services = () => {
           {sale.badge}
         </div>
         <h1 className="text-5xl font-bold mb-4">
-          <span className="bg-gradient-accent bg-clip-text text-transparent">Car Services & Asset Finance Kenya | Justice Automotive Kenya</span>
+          <span className="bg-gradient-accent bg-clip-text text-transparent">Car Services & Asset Finance Kenya | Justice Markets Kenya</span>
         </h1>
         <p className="text-xl text-muted-foreground mb-8">
-          🚘 Up to 90% Asset Financing with Fast 3-Day Approval! From Nairobi to Japan — Justice Automotive Kenya
-          delivers world-class car services, asset financing, international sourcing, export, import, and global logistics.
+          🚘 Up to 90% Asset Financing with Fast 3-Day Approval! From Nairobi to Japan — Justice Markets Kenya
+          delivers world-class car services, asset financing, international sourcing, export, import, and global logistics. Built by My World Africa.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
           <Link to="/catalogue">
@@ -224,7 +224,7 @@ const Services = () => {
       <section className="glass-strong rounded-3xl p-12 text-center">
         <h2 className="text-4xl font-bold mb-6">Ready for Global Automotive Excellence?</h2>
         <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-          Join thousands of clients who trust Justice Automotive Kenya for reliable, world-class automotive services worldwide.
+          Join thousands of clients who trust Justice Markets Kenya for reliable, world-class automotive services worldwide. Built by My World Africa.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
           <Link to="/auth">

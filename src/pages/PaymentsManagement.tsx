@@ -96,7 +96,7 @@ const generateIPNLogsPdf = (logs: IPNLog[]) => {
   pdf.setTextColor(255, 255, 255);
   pdf.setFontSize(20);
   pdf.setFont('helvetica', 'bold');
-  pdf.text('Justice Automotive Kenya', 105, 15, { align: 'center' });
+  pdf.text('Justice Markets Kenya', 105, 15, { align: 'center' });
   pdf.setFontSize(12);
   pdf.setFont('helvetica', 'normal');
   pdf.text('IPN Notification Logs Report', 105, 25, { align: 'center' });
@@ -146,7 +146,7 @@ const generateIPNLogsPdf = (logs: IPNLog[]) => {
     pdf.setFontSize(9);
     pdf.setTextColor(100, 100, 100);
     pdf.text(
-      'Justice Automotive Kenya | Premier Car Dealership in Kenya',
+      'Justice Markets Kenya | Premier Marketplace & Asset Acquisition | Built by My World Africa',
       105, 285, { align: 'center' }
     );
     pdf.text(

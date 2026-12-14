@@ -1033,7 +1033,7 @@ const handleFacebookLogin = async () => {
           <DialogHeader>
             <DialogTitle className="text-2xl">Registration Successful!</DialogTitle>
             <DialogDescription className="space-y-4 pt-4">
-              <p>Thank you for registering with Justice Automotive Kenya!</p>
+              <p>Thank you for registering with Justice Markets Kenya!</p>
               <p className="text-sm text-muted-foreground">
                 A verification email has been sent to {regEmail}. Please verify your email before logging in.
               </p>

@@ -207,7 +207,7 @@ const AdminProjects = () => {
         try { doc.addImage(logoData, "PNG", 24, 12, 46, 46); } catch {}
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold"); doc.setFontSize(15);
-        doc.text("JUSTICE AUTOMOTIVE KENYA", 82, 32);
+        doc.text("JUSTICE MARKETS KENYA", 82, 32);
         doc.setFont("helvetica", "normal"); doc.setFontSize(9);
         doc.text("Trusted. Reliable. With you every step of the way.", 82, 46);
         doc.text("Mpesi Lane 11, Westlands, Nairobi · 0751 555 544 / 0722 827 458", 82, 58);
@@ -223,7 +223,7 @@ const AdminProjects = () => {
         doc.setDrawColor(...GOLD); doc.setLineWidth(0.6);
         doc.line(24, H - 50, W - 24, H - 50);
         doc.setTextColor(80, 80, 80); doc.setFontSize(8);
-        doc.text("© " + new Date().getFullYear() + " Justice Automotive Kenya · Justice Automotive System v2", W / 2, H - 34, { align: "center" });
+        doc.text("© " + new Date().getFullYear() + " Justice Markets Kenya · Justice Markets System v2", W / 2, H - 34, { align: "center" });
         doc.text("www.justiceultimateautomobiles.com · info@justiceultimateautomobiles.com", W / 2, H - 22, { align: "center" });
       };
 
@@ -232,7 +232,7 @@ const AdminProjects = () => {
         doc.saveGraphicsState?.();
         doc.setTextColor(220, 220, 220);
         doc.setFontSize(72);
-        doc.text("JUSTICE AUTOMOTIVE", W / 2, H / 2 + 30, { align: "center", angle: 30 });
+        doc.text("JUSTICE MARKETS KENYA", W / 2, H / 2 + 30, { align: "center", angle: 30 });
         doc.restoreGraphicsState?.();
       };
 

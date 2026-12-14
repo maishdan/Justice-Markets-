@@ -72,7 +72,7 @@ const MotorbikeDetails = () => {
         { make: bike.make, model: bike.model, year: bike.year },
         `${bike.stock_id || bike.id}_image_${idx + 1}.jpg`
       );
-      toast({ title: "Image Downloaded", description: "Saved with Justice Automotive watermark" });
+      toast({ title: "Image Downloaded", description: "Saved with Justice Markets watermark" });
     } catch {
       toast({ title: "Download Failed", variant: "destructive" });
     }

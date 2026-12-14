@@ -22,7 +22,7 @@ const TermsOfUse = () => {
             Terms of <span className="text-red-600">Engagement</span>
           </h1>
           <p className="text-muted-foreground text-lg font-medium">
-            Governing the professional relationship between Justice Automotive Kenya and our global clientele.
+            Governing the professional relationship between Justice Markets Kenya and our global clientele.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ const TermsOfUse = () => {
                 <h2 className="text-2xl font-bold uppercase tracking-tight">Corporate Introduction</h2>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                Welcome to Justice Automotive Kenya, a certified automotive dealership operating in the Republic of Kenya.
+                Welcome to Justice Markets Kenya, a certified marketplace enterprise operating in the Republic of Kenya. Built by My World Africa.
                 By accessing this platform, you agree to comply with our professional protocols and statutory guidelines.
                 These terms constitute a legally binding agreement between you and the enterprise.
               </p>
@@ -115,7 +115,7 @@ const TermsOfUse = () => {
             {/* Footer Detail */}
             <div className="pt-16 border-t border-border flex flex-col md:flex-row justify-between gap-8 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                <div className="space-y-2">
-                 <p className="text-red-600">Justice Automotive Kenya</p>
+                 <p className="text-red-600">Justice Markets Kenya</p>
                  <p>Muthithi Rd, Westlands, Nairobi</p>
                </div>
                <div className="md:text-right space-y-2">

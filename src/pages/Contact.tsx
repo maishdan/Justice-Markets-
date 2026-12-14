@@ -25,10 +25,10 @@ const Contact = () => {
   const { toast } = useToast();
 
   useEffect(() => {
-    document.title = "Contact Justice Automotive Kenya – Nairobi | Nyeri | Kisii | Kiambu";
+    document.title = "Contact Justice Markets Kenya – Nairobi | Nyeri | Kisii | Kiambu";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", "Get in touch with Justice Automotive Kenya for car sales, rentals, trade-ins, financing. Nairobi Showroom at Muthithi Rd, Westlands. Call 0751 555 544.");
+      metaDesc.setAttribute("content", "Get in touch with Justice Markets Kenya for car sales, rentals, trade-ins, financing. Built by My World Africa. Nairobi Showroom at Muthithi Rd, Westlands. Call 0751 555 544.");
     }
 
     const interval = setInterval(() => {

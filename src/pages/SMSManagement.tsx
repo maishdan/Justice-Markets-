@@ -128,7 +128,7 @@ const SMSManagement = () => {
       const { data, error } = await supabase.functions.invoke("send-sms", {
         body: {
           phone: testPhone,
-          message: "This is a test SMS from Justice Automotive Kenya SMS system. If you received this, SMS is working correctly!",
+          message: "This is a test SMS from Justice Markets Kenya SMS system. If you received this, SMS is working correctly!",
           sms_type: "test",
         },
       });
@@ -403,7 +403,7 @@ const SMSManagement = () => {
                 <div className="bg-muted p-4 rounded-lg">
                   <p className="text-sm font-medium mb-2">Test Message Preview:</p>
                   <p className="text-sm text-muted-foreground">
-                    "This is a test SMS from Justice Automotive Kenya SMS system. If you received this,
+                    "This is a test SMS from Justice Markets Kenya SMS system. If you received this,
                     SMS is working correctly!"
                   </p>
                 </div>

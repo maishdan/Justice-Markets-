@@ -235,7 +235,7 @@ const Orders = () => {
       doc.setFontSize(22);
       doc.setFont("helvetica", "bold");
       doc.setTextColor(...brandRed);
-      doc.text("JUSTICE AUTOMOTIVE KENYA", 55, 18);
+      doc.text("JUSTICE MARKETS KENYA", 55, 18);
       
       // Subtitle
       doc.setFontSize(14);
@@ -300,7 +300,7 @@ const Orders = () => {
         doc.setFontSize(55);
         doc.setTextColor(240, 240, 240);
         doc.setFont("helvetica", "bold");
-        doc.text("JUSTICE AUTOMOTIVE KENYA", pageWidth / 2, pageHeight / 2, {
+        doc.text("JUSTICE MARKETS KENYA", pageWidth / 2, pageHeight / 2, {
           align: "center",
           angle: 45,
         });
@@ -314,7 +314,7 @@ const Orders = () => {
         doc.setFontSize(8);
         doc.setFont("helvetica", "normal");
         doc.setTextColor(100, 100, 100);
-        doc.text("Justice Automotive Kenya | Premier Car Dealership in Kenya", 14, pageHeight - 20);
+        doc.text("Justice Markets Kenya | Premier Marketplace & Asset Acquisition | Built by My World Africa", 14, pageHeight - 20);
         doc.text("Phone: 0751 555 544 | 0722 827 458", 14, pageHeight - 15);
         doc.text("Email: info@justiceultimateautomobiles.com | Web: www.justiceultimateautomobiles.com", 14, pageHeight - 10);
         

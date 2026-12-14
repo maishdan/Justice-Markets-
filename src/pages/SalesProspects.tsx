@@ -93,11 +93,11 @@ const SalesProspects = () => {
         body: {
           type: "prospect_reminder",
           to: prospect.email,
-          subject: "Follow-Up from Justice Automotive Kenya",
+          subject: "Follow-Up from Justice Markets Kenya",
           html: `
             <div style="font-family:Arial;max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">
               <div style="background:linear-gradient(135deg,#f59e0b,#ea580c);padding:30px;text-align:center">
-                <h1 style="color:#fff;margin:0">🚗 Justice Automotive Kenya</h1>
+                <h1 style="color:#fff;margin:0">🚗 Justice Markets Kenya</h1>
               </div>
               <div style="padding:30px">
                 <h2 style="color:#1f2937">Hello ${prospect.name}! 👋</h2>
@@ -117,7 +117,7 @@ const SalesProspects = () => {
                 </div>
               </div>
               <div style="background:#1f2937;padding:20px;text-align:center">
-                <p style="color:#9ca3af;margin:0;font-size:13px">© 2026 Justice Automotive Kenya</p>
+                <p style="color:#9ca3af;margin:0;font-size:13px">© 2026 Justice Markets Kenya | Built by My World Africa</p>
               </div>
             </div>
           `,

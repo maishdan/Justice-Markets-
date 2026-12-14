@@ -71,7 +71,7 @@ const Catalogue = () => {
   const [fullscreen, setFullscreen] = useState<{ images: string[]; title: string } | null>(null);
 
   useEffect(() => {
-    document.title = "Cars for Sale in Kenya – Buy Affordable Used Cars | Justice Automotive Kenya";
+    document.title = "Cars for Sale in Kenya – Buy Affordable Used Cars | Justice Markets Kenya";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute("content", "Browse our extensive catalogue of verified cars for sale in Nairobi and across Kenya. From Toyota to Mercedes, we source only the best units with flexible payment plans.");

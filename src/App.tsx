@@ -192,7 +192,7 @@ const AppContent = () => {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white p-6 rounded-lg max-w-sm w-full shadow-2xl">
             <h2 className="text-xl font-bold mb-2">Update Available</h2>
-            <p className="text-gray-600">A new version of Justice Automotive App is ready. Please update for the latest features.</p>
+            <p className="text-gray-600">A new version of Justice Markets App is ready. Please update for the latest features.</p>
             <button 
               className="mt-6 w-full bg-blue-600 text-white px-4 py-2 rounded font-semibold hover:bg-blue-700"
               onClick={() => Browser.open({ url: updateInfo.apkUrl })}

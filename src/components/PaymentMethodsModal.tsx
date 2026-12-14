@@ -266,7 +266,7 @@ export const PaymentMethodsModal = ({ open, onOpenChange }: PaymentMethodsModalP
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary mt-0.5" />
                   <div>
-                    <p className="font-semibold">Justice Automotive Kenya</p>
+                    <p className="font-semibold">Justice Markets Kenya</p>
                     <p className="text-sm text-muted-foreground">Mpesi Lane 11, Westlands, Nairobi</p>
                     <a 
                       href="https://maps.app.goo.gl/1v2VTUAFEFXu5eP68"

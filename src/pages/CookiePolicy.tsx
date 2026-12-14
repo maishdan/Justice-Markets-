@@ -74,7 +74,7 @@ const CookiePolicy = () => {
           </div>
 
           <div className="text-center pt-10 text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-             Justice Automotive Kenya // Muthithi Rd, Westlands // Revision: JAK-COOK-2026
+             Justice Markets Kenya // Muthithi Rd, Westlands // Revision: JAK-COOK-2026
           </div>
         </div>
       </div>

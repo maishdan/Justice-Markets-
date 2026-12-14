@@ -1,13 +1,13 @@
-# 📄 COMPLETE PAGE METADATA - Justice Automotive Kenya
+# 📄 COMPLETE PAGE METADATA - Justice Markets Kenya
 
-This document contains all the SEO titles, meta descriptions, and keywords for every major page in the Justice Automotive Kenya system.
+This document contains all the SEO titles, meta descriptions, and keywords for every major page in the Justice Markets Kenya system. Built by My World Africa.
 
 ---
 
 ## 🏠 HOME PAGE (/)
-- **Title:** Justice Automotive Kenya – Best Car Dealers in Kenya | Nairobi, Nyeri, Kisii | Rentals, Sales, Trade-Ins
-- **Meta Description:** Justice Automotive Kenya is Kenya's most trusted car dealership offering car rentals, car sales, import services, and up to 90% asset financing. Experience the Ultimate Standard in automotive.
-- **Keywords:** car dealers kenya, car dealers nairobi, used cars kenya, cars for sale nairobi, affordable cars nairobi, luxury car imports kenya, car financing kenya 90, Justice Automotive Kenya.
+- **Title:** Justice Markets Kenya – Best Car Dealers & Marketplace in Kenya | Nairobi, Nyeri, Kisii | Rentals, Sales, Trade-Ins | Built by My World Africa
+- **Meta Description:** Justice Markets Kenya is Kenya's most trusted marketplace offering car rentals, car sales, import services, and up to 90% asset financing. Built by My World Africa.
+- **Keywords:** car dealers kenya, car dealers nairobi, used cars kenya, cars for sale nairobi, affordable cars nairobi, luxury car imports kenya, car financing kenya 90, Justice Markets Kenya, My World Africa.
 
 ---
 

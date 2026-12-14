@@ -16,8 +16,9 @@ const LoadingScreen = () => {
       <div className="text-center">
         <div className="mb-8 flex items-center justify-center gap-2">
           <div className="flex flex-col items-center gap-6">
-        <img src="/logo-brand.png" alt="Justice Automotive" className="h-20 w-auto animate-pulse" />
-        <h1 className="text-5xl font-bold text-white">Justice Automotive</h1>
+        <img src="/logo-brand.png" alt="Justice Markets Kenya" className="h-20 w-auto animate-pulse" />
+        <h1 className="text-5xl font-bold text-white">Justice Markets Kenya</h1>
+        <p className="text-white/80 text-sm font-medium">Built by My World Africa</p>
       </div>
           <span className="inline-block w-24 text-left text-5xl font-bold text-white">
             {dots}

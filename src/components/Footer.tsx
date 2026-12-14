@@ -17,12 +17,12 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0 group">
                 <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
-                <img src="/logo-brand.png" alt="Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
+                <img src="/logo-brand.png" alt="Justice Markets Kenya Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <h4 className="text-xl font-bold tracking-tight text-red-600">JUSTICE MARKETS</h4>
+              <h4 className="text-xl font-bold tracking-tight text-red-600">JUSTICE MARKETS KENYA</h4>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Driving excellence across Africa and beyond. Built by My World Africa. We provide premium market acquisition solutions,
+              Driving excellence across Africa and beyond. Built by <span className="font-semibold text-foreground">My World Africa</span>. We provide premium market acquisition solutions,
               global sourcing, and strategic asset financing for the discerning client.
             </p>
             <div className="flex gap-4">

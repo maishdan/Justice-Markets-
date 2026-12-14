@@ -134,7 +134,7 @@ const StaffBadge = () => {
               {/* Company Name */}
               <div className="text-center">
                 <p className="text-white font-bold text-xs tracking-wider drop-shadow-lg">
-                  JUSTICE AUTOMOTIVE KENYA
+                  JUSTICE MARKETS KENYA
                 </p>
               </div>
             </div>

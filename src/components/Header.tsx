@@ -184,7 +184,7 @@ const Header = () => {
           <Link to="/" className="flex items-center gap-3">
             <div className="relative h-10 w-10 group">
               <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
-              <img src="/logo-brand.png" alt="Justice Markets" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
+              <img src="/logo-brand.png" alt="Justice Markets Kenya" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
               <ChristmasHat hatImage={christmasHat} />
             </div>
             <span className="text-xs sm:text-lg font-black text-red-600 tracking-tighter uppercase leading-none">

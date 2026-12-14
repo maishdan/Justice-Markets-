@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.justiceautomotive.kenya',
-  appName: 'Justice Automotive Kenya',
+  appId: 'com.justicemarkets.kenya',
+  appName: 'Justice Markets Kenya',
   webDir: 'dist',
   plugins: {
     DeepLinks: {

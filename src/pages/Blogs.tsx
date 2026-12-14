@@ -9,10 +9,10 @@ const Blogs = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
-    document.title = "Car Buying Guides & Automotive Tips | Justice Automotive Kenya Blog";
+    document.title = "Car Buying Guides & Automotive Tips | Justice Markets Kenya Blog";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", "Stay updated with the latest car news in Kenya, maintenance tips, and expert car buying guides from the Justice Automotive Kenya editorial team.");
+      metaDesc.setAttribute("content", "Stay updated with the latest car news in Kenya, maintenance tips, and expert car buying guides from the Justice Markets Kenya editorial team.");
     }
 
     const interval = setInterval(() => {

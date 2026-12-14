@@ -149,7 +149,7 @@ const ActivityAnalytics = () => {
 
     // Header
     doc.setFontSize(20);
-    doc.text("Justice Automotive Kenya", 105, 20, { align: "center" });
+    doc.text("Justice Markets Kenya", 105, 20, { align: "center" });
     
     doc.setFontSize(16);
     doc.text("Staff Activity Report", 105, 30, { align: "center" });

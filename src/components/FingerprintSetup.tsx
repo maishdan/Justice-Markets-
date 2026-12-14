@@ -89,7 +89,7 @@ export const FingerprintSetup = ({ devices = [], onUpdate }: FingerprintSetupPro
       const registrationOptions = {
         challenge,
         rp: {
-          name: "Justice Automotive Kenya",
+          name: "Justice Markets Kenya",
           id: window.location.hostname,
         },
         user: {

@@ -327,7 +327,7 @@ const AssetFinanceApplication = () => {
                       <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-white/20 data-[state=checked]:bg-red-600" /></FormControl>
                       <div className="leading-tight">
                         <FormLabel className="text-xs text-zinc-400 font-medium">
-                          I authorize Justice Automotive Kenya to perform professional credit verification for the purpose of this asset finance application.
+                          I authorize Justice Markets Kenya to perform professional credit verification for the purpose of this asset finance application.
                         </FormLabel>
                         <FormMessage />
                       </div>
