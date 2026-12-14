@@ -1,14 +1,14 @@
-<!-- Justice Automotive Kenya System - FULL ENTERPRISE README -->
+<!-- Justice Markets Kenya System - FULL ENTERPRISE README -->
 
 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 1100px; margin: auto; padding: 30px; background: rgba(0,0,0,0.85); border-radius: 20px; backdrop-filter: blur(25px); color: #ffffff; line-height: 1.8;">
 
 <div style="text-align: center; margin-bottom: 20px;">
-  <img src="https://justiceautomotivekenya.vercel.app/logo-brand.png" alt="Justice Automotive Kenya Logo" style="max-height: 150px; width: auto;">
+  <img src="https://justiceautomotivekenya.vercel.app/logo-brand.png" alt="Justice Markets Kenya Logo" style="max-height: 150px; width: auto;">
 </div>
 
-<h1 style="color:#00bfff; text-align: center;"> Justice Automotive Kenya System</h1>
+<h1 style="color:#00bfff; text-align: center;"> Justice Markets Kenya System</h1>
 
-<p><strong>Justice Systems • Trusted Car Masters • Enterprise Automotive Intelligence</strong></p>
+<p><strong>Justice Systems • Trusted Marketplace & Commerce Masters • Enterprise Market Intelligence</strong></p>
 
 ---
 
@@ -22,7 +22,7 @@
 <h2 style="color:#ffa500;"> Company Overview</h2>
 
 <p>
-<strong>Justice Automotive Kenya</strong> is a next-generation automotive and logistics technology company built by <strong>Daniwest Tech Sol</strong>.
+<strong>Justice Markets Kenya</strong> is a next-generation marketplace, automotive and logistics technology company built by <strong>My World Africa</strong>.
 </p>
 
 <ul>
@@ -250,7 +250,7 @@ G --> H[Auto Response System]
 
 <pre>
 git clone https://github.com/your-repo.git
-cd justice-automotive-kenya
+cd justice-markets-kenya
 npm install
 npm run dev
 </pre>
@@ -290,14 +290,14 @@ npm run dev
 <h2 style="color:#ffa500;"> LICENSE</h2>
 
 <p>
-This system is proprietary and owned by <strong>Justice Automotive Kenya</strong>.
+This system is proprietary and owned by <strong>Justice Markets Kenya</strong>. Built by <strong>My World Africa</strong>.
 Unauthorized use or distribution is strictly prohibited.
 </p>
 
 ---
 
 <p style="color:#00bfff;">
- Daniwest Technologies — Engineering Africa’s Most Advanced Automotive & Logistics Platform
+ My World Africa — Engineering Africa’s Most Advanced Marketplace & Logistics Platform
 </p>
 
 </div>

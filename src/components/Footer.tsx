@@ -19,10 +19,10 @@ const Footer = () => {
                 <div className="absolute inset-0 rounded-full bg-red-600 opacity-20 animate-ping" />
                 <img src="/logo-brand.png" alt="Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <h4 className="text-xl font-bold tracking-tight text-red-600">JUSTICE AUTOMOTIVE</h4>
+              <h4 className="text-xl font-bold tracking-tight text-red-600">JUSTICE MARKETS</h4>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Driving excellence across Africa and beyond. We provide premium automotive acquisition solutions,
+              Driving excellence across Africa and beyond. Built by My World Africa. We provide premium market acquisition solutions,
               global sourcing, and strategic asset financing for the discerning client.
             </p>
             <div className="flex gap-4">
@@ -123,7 +123,7 @@ const Footer = () => {
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8 text-sm text-muted-foreground">
             <p className="text-center md:text-left order-3 md:order-1">
-              © 2026 Justice Automotive Kenya | Driving Excellence Across Africa & Beyond
+              © 2026 Justice Markets Kenya | Built by My World Africa | Driving Excellence Across Africa & Beyond
             </p>
 
             {/* Our Companies Tile */}
