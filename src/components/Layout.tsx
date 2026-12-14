@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import MouseTracker from "./MouseTracker";
 import HolidayBanner from "./HolidayBanner";
 import { Snowfall } from "./SeasonalEffects";
 import heroCar from "@/assets/hero-car.jpg";
@@ -13,8 +12,7 @@ interface LayoutProps {
 const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="min-h-screen relative">
-      <MouseTracker />
-      
+
       {/* Seasonal Snowfall - only shows Nov 1 to Jan 5 */}
       <Snowfall />
       

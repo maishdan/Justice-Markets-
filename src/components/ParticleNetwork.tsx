@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 export default function ParticleNetwork({
-  particleCount = 60,
-  linkDistance = 120,
-  mouseRadius = 150,
+  particleCount = 90,
+  linkDistance = 125,
+  mouseRadius = 160,
   repelForce = 0.5,
   className = '',
   style = {},
@@ -34,13 +34,13 @@ export default function ParticleNetwork({
     function seed() {
       particles = Array.from({ length: particleCount }, () => {
         const angle = Math.random() * Math.PI * 2;
-        const speed = (Math.random() * 0.5 + 0.5) * 0.6;
+        const speed = (Math.random() * 0.4 + 0.4) * 0.6;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          r: 2 + Math.random() * 2,
+          r: 1 + Math.random() * 1.2, // Small crisp dots
         };
       });
     }
@@ -57,7 +57,7 @@ export default function ParticleNetwork({
           }
         }
         const sp = Math.hypot(p.vx, p.vy);
-        if (sp > 1.5) { p.vx = (p.vx / sp) * 1.5; p.vy = (p.vy / sp) * 1.5; }
+        if (sp > 1.4) { p.vx = (p.vx / sp) * 1.4; p.vy = (p.vy / sp) * 1.4; }
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > width) { p.vx *= -1; p.x = Math.max(0, Math.min(width, p.x)); }
         if (p.y < 0 || p.y > height) { p.vy *= -1; p.y = Math.max(0, Math.min(height, p.y)); }
@@ -68,7 +68,7 @@ export default function ParticleNetwork({
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
 
-      // Blue links between particles
+      // Orange links between particles
       for (let i = 0; i < particles.length; i++) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
@@ -76,7 +76,7 @@ export default function ParticleNetwork({
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < linkDistance) {
             const alpha = 1 - dist / linkDistance;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${alpha * 0.6})`; // Blue web lines
+            ctx.strokeStyle = `rgba(245, 158, 11, ${alpha * 0.65})`; // Orange web lines
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -92,7 +92,7 @@ export default function ParticleNetwork({
           const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
           if (dist < mouseRadius) {
             const alpha = 1 - dist / mouseRadius;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${alpha * 0.9})`; // Blue cursor web links
+            ctx.strokeStyle = `rgba(245, 158, 11, ${alpha * 0.95})`; // Orange cursor web links
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -102,8 +102,8 @@ export default function ParticleNetwork({
         }
       }
 
-      // Blue particles
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.95)';
+      // Small orange particles
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.95)';
       for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);

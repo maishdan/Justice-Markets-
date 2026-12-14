@@ -24,6 +24,33 @@ const CATEGORY_TABS = [
   { id: "services", label: "Professional Services" },
 ];
 
+const DEMO_PRODUCTS: Record<string, any[]> = {
+  electronics: [
+    { id: "el-1", make: "Apple", model: "MacBook Pro M2 16GB", year: 2023, price: 145000, yard_location: "Nairobi, CBD", images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80"], is_featured: true },
+    { id: "el-2", make: "Samsung", model: "Galaxy S24 Ultra 5G", year: 2024, price: 125000, yard_location: "Westlands, Nairobi", images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&q=80"], is_promoted: true },
+    { id: "el-3", make: "Sony", model: "Bravia 65\" 4K HDR Smart TV", year: 2023, price: 98000, yard_location: "Mombasa, Nyali", images: ["https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&q=80"], is_featured: false },
+    { id: "el-4", make: "Dell", model: "Latitude 7420 Core i7", year: 2022, price: 78000, yard_location: "Nakuru, CBD", images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80"], is_featured: false }
+  ],
+  fashion: [
+    { id: "fa-1", make: "Nike", model: "Air Jordan 1 Retro High OG", year: 2024, price: 18500, yard_location: "Nairobi, CBD", images: ["https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&q=80"], is_featured: true },
+    { id: "fa-2", make: "Gucci", model: "Designer Leather Handbag", year: 2023, price: 45000, yard_location: "Westlands, Nairobi", images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80"], is_promoted: true },
+    { id: "fa-3", make: "Rolex", model: "Submariner Automatic Watch", year: 2023, price: 1200000, yard_location: "Karen, Nairobi", images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80"], is_featured: true }
+  ],
+  realestate: [
+    { id: "re-1", make: "Modern", model: "4 Bedroom Luxury Villa in Runda", year: 2024, price: 45000000, yard_location: "Runda, Nairobi", images: ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80"], is_featured: true },
+    { id: "re-2", make: "Prime", model: "50x100 Residential Plot in Kitengela", year: 2024, price: 1850000, yard_location: "Kitengela, Kajiado", images: ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80"], is_promoted: true },
+    { id: "re-3", make: "Executive", model: "3 Bedroom Apartment in Kilimani", year: 2023, price: 14500000, yard_location: "Kilimani, Nairobi", images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80"], is_featured: false }
+  ],
+  spares: [
+    { id: "sp-1", make: "Michelin", model: "All-Season Tyres Set (205/55R16)", year: 2024, price: 48000, yard_location: "Industrial Area, Nairobi", images: ["https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&q=80"], is_featured: true },
+    { id: "sp-2", make: "Brembo", model: "Performance Brake Pads & Rotors", year: 2024, price: 25000, yard_location: "Muthithi Rd, Westlands", images: ["https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80"], is_promoted: false }
+  ],
+  services: [
+    { id: "srv-1", make: "Express", model: "Professional Moving & Logistics Service", year: 2026, price: 15000, yard_location: "Nairobi County", images: ["https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80"], is_featured: true },
+    { id: "srv-2", make: "Elite", model: "Mobile Car Diagnostics & Repair", year: 2026, price: 5000, yard_location: "Nairobi & Kiambu", images: ["https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80"], is_promoted: false }
+  ]
+};
+
 const Catalogue = () => {
   useScrollReveal();
   const sale = getCurrentSale();
@@ -59,7 +86,7 @@ const Catalogue = () => {
 
   useEffect(() => { if (wishlistData) setWishlist(wishlistData); }, [wishlistData]);
 
-  const { data: carsData, isLoading } = useQuery({
+  const { data: marketData, isLoading } = useQuery({
     queryKey: ['market-items', searchQuery, selectedCategory, selectedLocation, priceSort],
     queryFn: async () => {
       let query = supabase.from("cars").select("*", { count: 'exact' });
@@ -77,14 +104,26 @@ const Catalogue = () => {
       else if (priceSort === "price-desc") query = query.order("price", { ascending: false });
       else query = query.order("created_at", { ascending: false });
 
-      // Load all items exhaustively on one single page (limit 500)
       const { data, error, count } = await query.limit(500);
       if (error) throw error;
-      return { items: data || [], total: count || 0 };
+
+      let items = data || [];
+
+      // If category is not all or cars, combine or return specific demo items if DB doesn't have them
+      if (selectedCategory !== "all" && selectedCategory !== "cars") {
+        const demos = DEMO_PRODUCTS[selectedCategory] || [];
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          return { items: demos.filter(d => d.model.toLowerCase().includes(q) || d.make.toLowerCase().includes(q)), total: demos.length };
+        }
+        return { items: demos, total: demos.length };
+      }
+
+      return { items, total: count || 0 };
     },
   });
 
-  const items = carsData?.items || [];
+  const items = marketData?.items || [];
 
   const toggleWishlist = async (e: any, itemId: string) => {
     e.preventDefault(); e.stopPropagation();
@@ -110,6 +149,8 @@ const Catalogue = () => {
     }
     return ["/placeholder.svg"];
   };
+
+  const activeCategoryLabel = CATEGORY_TABS.find(t => t.id === selectedCategory)?.label || selectedCategory;
 
   return (
     <div className="min-h-screen bg-white text-zinc-950 pt-20">
@@ -185,7 +226,7 @@ const Catalogue = () => {
         {/* Filter & Sort Bar */}
         <div className="bg-emerald-50/40 border-2 border-emerald-200 p-4 rounded-2xl mb-10 flex flex-wrap items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 uppercase tracking-wider">
-            <Filter className="w-4 h-4 text-emerald-600" /> Showing all {items.length} verified listings on one page
+            <Filter className="w-4 h-4 text-emerald-600" /> Showing {items.length} verified listings in {activeCategoryLabel}
           </div>
           <div className="flex items-center gap-3">
             <select
@@ -200,13 +241,13 @@ const Catalogue = () => {
           </div>
         </div>
 
-        {isLoading && !carsData ? (
+        {isLoading && !marketData ? (
           <LoadingScreen />
         ) : items.length === 0 ? (
           <div className="bg-emerald-50/30 border-2 border-emerald-200 p-16 rounded-3xl text-center">
             <Store className="h-16 w-16 mx-auto mb-4 text-emerald-600" />
             <h3 className="text-2xl font-black uppercase text-zinc-900 mb-2">
-              {selectedCategory === "all" ? "No Listings Found" : `${selectedCategory.toUpperCase()} PRODUCTS COMING SOON`}
+              {activeCategoryLabel.toUpperCase()} PRODUCTS COMING SOON
             </h3>
             <p className="text-zinc-500 text-xs mb-6">Our verified vendors are currently stocking this department. Check back soon or post your ad!</p>
             <Button onClick={() => { setSearchQuery(""); setSelectedCategory("all"); }} className="bg-emerald-600 text-white font-bold px-8 h-11 rounded-xl">
@@ -268,7 +309,7 @@ const Catalogue = () => {
 
                     <div className="pt-3 border-t border-emerald-100 flex items-center justify-between gap-2">
                       <span className="text-[10px] text-emerald-800 font-bold uppercase tracking-wider flex items-center gap-1">
-                        <Check className="w-3 h-3 text-emerald-600" /> 90% Financing
+                        <Check className="w-3 h-3 text-emerald-600" /> Verified Deal
                       </span>
                       <Button
                         size="sm"

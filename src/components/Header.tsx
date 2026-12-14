@@ -141,7 +141,7 @@ const Header = () => {
 
               {/* Logo */}
               <Link to="/" className="flex items-center gap-2">
-                <img src="/logo.png" alt="Justice Markets Kenya" className="h-9 w-9 object-contain" />
+                <img src="/n logo.png" alt="Justice Markets Kenya" className="h-9 w-9 object-contain" />
                 <span className="text-xs sm:text-base font-black tracking-tighter uppercase leading-none text-white">
                   Justice Markets <span className="text-emerald-300">Kenya</span>
                 </span>
@@ -162,9 +162,6 @@ const Header = () => {
 
             {/* Right: Navigation Links & Actions */}
             <div className="flex items-center gap-3 sm:gap-4">
-              <Link to="/" className="hidden lg:inline-block text-xs font-bold uppercase tracking-wider hover:text-emerald-200 transition-colors">
-                Home
-              </Link>
               <Link to="/catalogue" className="hidden lg:inline-block text-xs font-bold uppercase tracking-wider hover:text-emerald-200 transition-colors">
                 Market
               </Link>

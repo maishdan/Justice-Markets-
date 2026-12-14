@@ -13,7 +13,7 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 shrink-0 group">
                 <div className="absolute inset-0 rounded-full bg-emerald-500 opacity-20 animate-ping" />
-                <img src="/logo.png" alt="Justice Markets Kenya Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
+                <img src="/n logo.png" alt="Justice Markets Kenya Logo" className="h-10 w-10 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110" />
               </div>
               <h4 className="text-xl font-extrabold tracking-tight text-emerald-700">JUSTICE MARKETS KENYA</h4>
             </div>

@@ -316,9 +316,10 @@ const Home = () => {
         </div>
       </div>
 
-      {/* HERO SECTION WITH FULL WIDTH FLIP SLIDER */}
+      {/* HERO SECTION WITH FULL WIDTH FLIP SLIDER & PARTICLE NETWORK */}
       <section className="relative w-full container mx-auto px-4 py-6">
         <div className="relative h-[480px] sm:h-[540px] rounded-2xl overflow-hidden bg-zinc-950 border-2 border-emerald-200 shadow-lg flex items-center justify-center">
+          <ParticleNetwork particleCount={90} linkDistance={140} mouseRadius={180} />
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeSlide;
             return (
@@ -435,20 +436,54 @@ const Home = () => {
         </form>
       </section>
 
-      {/* FLASH SALES & DAILY DEALS */}
+      {/* ACTION BUTTONS ROW (Market Trends, Apply for job, How to sell, How to buy) */}
+      <section className="container mx-auto px-4 py-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+          <div onClick={() => navigate('/market-trends')} className="group cursor-pointer bg-indigo-50/80 hover:bg-indigo-100 border-2 border-indigo-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
+            <span className="text-2xl p-2 bg-white rounded-xl shadow-sm">📊</span>
+            <div>
+              <p className="font-extrabold text-sm text-zinc-900 group-hover:text-indigo-700">Market Trends</p>
+              <p className="text-[10px] text-zinc-500">Analytics & Insights</p>
+            </div>
+          </div>
+          <div onClick={() => window.open("https://docs.google.com/forms/d/e/1FAIpQLSeCPXZU_cH8AggVhMmRNLg_UXK0GlDxWR822Bw8VJ_NSsQKPw/viewform?usp=publish-editor", "_blank")} className="group cursor-pointer bg-amber-50/80 hover:bg-amber-100 border-2 border-amber-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
+            <span className="text-2xl p-2 bg-white rounded-xl shadow-sm">💻</span>
+            <div>
+              <p className="font-extrabold text-sm text-zinc-900 group-hover:text-amber-700">Apply for job</p>
+              <p className="text-[10px] text-zinc-500">Join our team</p>
+            </div>
+          </div>
+          <div onClick={() => navigate('/buy-and-sell-guide')} className="group cursor-pointer bg-emerald-50/80 hover:bg-emerald-100 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
+            <span className="text-2xl p-2 bg-white rounded-xl shadow-sm">💵</span>
+            <div>
+              <p className="font-extrabold text-sm text-zinc-900 group-hover:text-emerald-700">How to sell</p>
+              <p className="text-[10px] text-zinc-500">Vendor guide</p>
+            </div>
+          </div>
+          <div onClick={() => navigate('/buy-and-sell-guide')} className="group cursor-pointer bg-purple-50/80 hover:bg-purple-100 border-2 border-purple-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
+            <span className="text-2xl p-2 bg-white rounded-xl shadow-sm">🛒</span>
+            <div>
+              <p className="font-extrabold text-sm text-zinc-900 group-hover:text-purple-700">How to buy</p>
+              <p className="text-[10px] text-zinc-500">Buyer guide</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRENDING ADS */}
       <section className="container mx-auto px-4 py-12">
         <div className="flex items-center justify-between mb-6 pb-3 border-b-2 border-emerald-200">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg">
-              ⚡
+              🔥
             </div>
             <div>
-              <h2 className="text-2xl font-black uppercase tracking-tight text-zinc-900">Flash Sales & Daily Deals</h2>
-              <p className="text-xs text-zinc-500">Limited time discounts from verified marketplace vendors</p>
+              <h2 className="text-2xl font-black uppercase tracking-tight text-zinc-900">Trending ads</h2>
+              <p className="text-xs text-zinc-500">Most popular listings across Kenya right now</p>
             </div>
           </div>
           <Button variant="link" className="text-emerald-700 font-bold hover:text-emerald-800" onClick={() => navigate("/catalogue")}>
-            See All Deals <ChevronRight className="w-4 h-4 ml-1" />
+            See All Ads <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
         </div>
 
@@ -518,9 +553,8 @@ const Home = () => {
       </section>
 
       {/* VERIFIED VEHICLES & PRODUCTS INVENTORY */}
-      <section className="container mx-auto px-4 py-16 relative overflow-hidden bg-emerald-50/40 rounded-3xl border-2 border-emerald-200 my-8 shadow-sm">
-        <ParticleNetwork />
-        <div className="relative z-10">
+      <section className="container mx-auto px-4 py-16 bg-emerald-50/40 rounded-3xl border-2 border-emerald-200 my-8 shadow-sm">
+        <div>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <div>
               <div className="inline-flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-widest mb-1">

@@ -133,6 +133,8 @@ const MotorbikeDetails = lazyWithRetry(() => import("./pages/MotorbikeDetails"))
 const BadRequest = lazyWithRetry(() => import("./pages/BadRequest"));
 const ServiceUnavailable = lazyWithRetry(() => import("./pages/ServiceUnavailable"));
 const Maintenance = lazyWithRetry(() => import("./pages/Maintenance"));
+const MarketTrends = lazyWithRetry(() => import("./pages/MarketTrends"));
+const BuyAndSellGuide = lazyWithRetry(() => import("./pages/BuyAndSellGuide"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -335,6 +337,8 @@ const AppContent = () => {
           <Route path="/contact" element={<Layout><Contact /></Layout>} />
           <Route path="/services" element={<Layout><Services /></Layout>} />
           <Route path="/catalogue" element={<Layout><Catalogue /></Layout>} />
+          <Route path="/market-trends" element={<Layout><MarketTrends /></Layout>} />
+          <Route path="/buy-and-sell-guide" element={<Layout><BuyAndSellGuide /></Layout>} />
           <Route path="/motorbikes" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike-catalogue" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike/:id" element={<Layout><MotorbikeDetails /></Layout>} />
