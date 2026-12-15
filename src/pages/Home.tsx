@@ -453,14 +453,14 @@ const Home = () => {
               <p className="text-[10px] text-zinc-500">Join our team</p>
             </div>
           </div>
-          <div onClick={() => navigate('/buy-and-sell-guide')} className="group cursor-pointer bg-emerald-50/80 hover:bg-emerald-100 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
+          <div onClick={() => navigate('/buy-and-sell-guide?tab=seller')} className="group cursor-pointer bg-emerald-50/80 hover:bg-emerald-100 border-2 border-emerald-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
             <span className="text-2xl p-2 bg-white rounded-xl shadow-sm">💵</span>
             <div>
               <p className="font-extrabold text-sm text-zinc-900 group-hover:text-emerald-700">How to sell</p>
               <p className="text-[10px] text-zinc-500">Vendor guide</p>
             </div>
           </div>
-          <div onClick={() => navigate('/buy-and-sell-guide')} className="group cursor-pointer bg-purple-50/80 hover:bg-purple-100 border-2 border-purple-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
+          <div onClick={() => navigate('/buy-and-sell-guide?tab=buyer')} className="group cursor-pointer bg-purple-50/80 hover:bg-purple-100 border-2 border-purple-200 rounded-2xl p-4 flex items-center gap-3 transition-all shadow-sm">
             <span className="text-2xl p-2 bg-white rounded-xl shadow-sm">🛒</span>
             <div>
               <p className="font-extrabold text-sm text-zinc-900 group-hover:text-purple-700">How to buy</p>

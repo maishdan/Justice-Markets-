@@ -135,6 +135,9 @@ const ServiceUnavailable = lazyWithRetry(() => import("./pages/ServiceUnavailabl
 const Maintenance = lazyWithRetry(() => import("./pages/Maintenance"));
 const MarketTrends = lazyWithRetry(() => import("./pages/MarketTrends"));
 const BuyAndSellGuide = lazyWithRetry(() => import("./pages/BuyAndSellGuide"));
+const AdminPortal = lazyWithRetry(() => import("./pages/AdminPortal"));
+const VendorPortal = lazyWithRetry(() => import("./pages/VendorPortal"));
+const BuyerPortal = lazyWithRetry(() => import("./pages/BuyerPortal"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -339,6 +342,12 @@ const AppContent = () => {
           <Route path="/catalogue" element={<Layout><Catalogue /></Layout>} />
           <Route path="/market-trends" element={<Layout><MarketTrends /></Layout>} />
           <Route path="/buy-and-sell-guide" element={<Layout><BuyAndSellGuide /></Layout>} />
+          <Route path="/admin-portal" element={<AdminPortal />} />
+          <Route path="/admin-dashboard" element={<AdminPortal />} />
+          <Route path="/vendor-portal" element={<VendorPortal />} />
+          <Route path="/vendor-dashboard" element={<VendorPortal />} />
+          <Route path="/buyer-portal" element={<BuyerPortal />} />
+          <Route path="/customer-dashboard" element={<BuyerPortal />} />
           <Route path="/motorbikes" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike-catalogue" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike/:id" element={<Layout><MotorbikeDetails /></Layout>} />

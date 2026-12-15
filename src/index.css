@@ -147,3 +147,66 @@
 .section-subtitle {
   @apply text-center text-muted-foreground text-lg mb-16 max-w-2xl mx-auto;
 }
+
+/* Auth Sliding Panel Animations */
+.auth-form-container {
+  transition: all 0.6s ease-in-out;
+}
+
+.sign-in-container {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+.sign-up-container {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.auth-panel-active .sign-in-container {
+  transform: translateX(100%);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.auth-panel-active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1 !important;
+  z-index: 20 !important;
+  pointer-events: auto;
+}
+
+.overlay-container {
+  transition: transform 0.6s ease-in-out;
+}
+
+.auth-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+
+.overlay {
+  transition: transform 0.6s ease-in-out;
+}
+
+.auth-panel-active .overlay {
+  transform: translateX(50%);
+}
+
+@media (max-width: 767px) {
+  .sign-in-container, .sign-up-container {
+    width: 100% !important;
+    position: relative !important;
+    transform: none !important;
+  }
+  .auth-panel-active .sign-in-container {
+    display: none;
+  }
+  .auth-panel-active .sign-up-container {
+    display: flex;
+    opacity: 1 !important;
+  }
+}

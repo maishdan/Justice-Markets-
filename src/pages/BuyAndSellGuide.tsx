@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, Store, ShieldAlert, CheckCircle, UserCheck, AlertTriangle, ArrowRight, HelpCircle } from "lucide-react";
@@ -8,7 +8,16 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 const BuyAndSellGuide = () => {
   useScrollReveal();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<"buyer" | "seller" | "kyc" | "safety">("buyer");
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab");
+  const initialTab = (tabParam === "seller" || tabParam === "kyc" || tabParam === "safety") ? tabParam : "buyer";
+  const [activeTab, setActiveTab] = useState<"buyer" | "seller" | "kyc" | "safety">(initialTab);
+
+  useEffect(() => {
+    if (tabParam === "seller" || tabParam === "buyer" || tabParam === "kyc" || tabParam === "safety") {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam]);
 
   return (
     <div className="min-h-screen bg-white text-zinc-950 pt-20">

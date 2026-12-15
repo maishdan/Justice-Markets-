@@ -1,0 +1,219 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  LayoutDashboard, ShoppingCart, Package, BarChart3, Users, Settings,
+  Bell, MessageSquare, Globe, LogOut, ChevronDown, TrendingUp, DollarSign, RefreshCw
+} from "lucide-react";
+
+export default function AdminPortal() {
+  const navigate = useNavigate();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [openSubMenu, setOpenSubMenu] = useState<string | null>("frontPages");
+
+  const toggleMenu = (key: string) => {
+    setOpenSubMenu(openSubMenu === key ? null : key);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#131c2e] text-[#e8eefc] flex font-sans select-none">
+
+      {/* LEFT ICON RAIL */}
+      <aside className="w-[74px] bg-[#182238] border-r border-[#253252] flex flex-col items-center py-4 gap-2 sticky top-0 h-screen z-30 shrink-0">
+        <div className="w-[42px] h-[42px] rounded-xl bg-gradient-to-br from-[#1ea7ff] to-[#0d6efd] flex items-center justify-center font-extrabold text-lg text-white mb-4">
+          JM
+        </div>
+        <button className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#1ea7ff] to-[#0d6efd] text-white shadow-lg shadow-blue-500/30" title="Dashboard">
+          <LayoutDashboard className="w-5 h-5" />
+        </button>
+        <button onClick={() => navigate('/catalogue')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Orders">
+          <ShoppingCart className="w-5 h-5" />
+        </button>
+        <button onClick={() => navigate('/catalogue')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Products">
+          <Package className="w-5 h-5" />
+        </button>
+        <button onClick={() => navigate('/market-trends')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Analytics">
+          <BarChart3 className="w-5 h-5" />
+        </button>
+        <div className="flex-1" />
+        <button onClick={() => navigate('/')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Home">
+          <Globe className="w-5 h-5" />
+        </button>
+        <div className="w-[38px] h-[38px] rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center text-xs font-bold text-white">
+          AD
+        </div>
+      </aside>
+
+      {/* SIDEBAR */}
+      <aside className={`w-[270px] bg-[#182238] border-r border-[#253252] p-4 sticky top-0 h-screen overflow-y-auto transition-all z-20 shrink-0 ${sidebarCollapsed ? "hidden" : ""}`}>
+        <div className="text-xs font-bold text-[#e8eefc] mb-3 px-2">Dashboards</div>
+
+        <div className="space-y-1 mb-6">
+          <div onClick={() => navigate('/admin-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-blue-500/15 text-[#1ea7ff] font-semibold text-sm cursor-pointer">
+            <LayoutDashboard className="w-4 h-4" /> Admin eCommerce
+          </div>
+          <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
+            <Store className="w-4 h-4" /> Vendor Center
+          </div>
+          <div onClick={() => navigate('/buyer-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
+            <ShoppingCart className="w-4 h-4" /> Buyer Portal
+          </div>
+        </div>
+
+        <div className="text-xs font-bold text-[#8b97b3] mb-3 px-2 uppercase tracking-wider">Management Apps</div>
+        <div className="space-y-1">
+          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors" onClick={() => navigate('/catalogue')}>
+            <Package className="w-4 h-4" /> Products & Inventory
+          </div>
+          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors" onClick={() => navigate('/market-trends')}>
+            <TrendingUp className="w-4 h-4" /> Market Trends & Scout
+          </div>
+          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors" onClick={() => navigate('/help-support')}>
+            <MessageSquare className="w-4 h-4" /> Support & Disputes
+          </div>
+        </div>
+      </aside>
+
+      {/* MAIN AREA */}
+      <main className="flex-1 min-w-0 flex flex-col bg-[#131c2e]">
+
+        {/* TOPBAR */}
+        <header className="h-[68px] flex items-center gap-4 px-6 border-b border-[#253252] sticky top-0 bg-[#131c2e]/90 backdrop-blur-md z-20">
+          <button onClick={() => setSidebarCollapsed(!sidebarCollapsed)} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white">
+            <LayoutDashboard className="w-5 h-5" />
+          </button>
+          <h1 className="text-sm md:text-base font-extrabold text-white">Justice Markets Admin Control Center</h1>
+
+          <div className="flex-1" />
+
+          <div className="flex items-center gap-2">
+            <Button size="sm" onClick={() => navigate('/vendor-portal')} className="bg-[#1ea7ff] hover:bg-[#0d8ae6] text-white font-bold text-xs rounded-xl">
+              Vendor Portal
+            </Button>
+            <Button size="sm" onClick={() => navigate('/buyer-portal')} className="bg-[#7b61ff] hover:bg-[#6b51ef] text-white font-bold text-xs rounded-xl">
+              Buyer Portal
+            </Button>
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center font-bold text-xs text-white ml-2">
+              AD
+            </div>
+          </div>
+        </header>
+
+        {/* CONTENT */}
+        <div className="p-6 space-y-6 overflow-y-auto">
+
+          {/* HERO STATS ROW */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="bg-gradient-to-r from-[#1ea7ff] to-[#0b7fe0] rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between shadow-xl">
+              <div>
+                <h2 className="text-xl font-black text-white mb-1">Welcome Admin</h2>
+                <p className="text-white/90 text-xs">Justice Markets Kenya Oversight</p>
+              </div>
+              <div className="mt-4 flex gap-6">
+                <div>
+                  <div className="text-xl font-black text-white">1,420</div>
+                  <div className="text-[10px] text-white/80 font-bold uppercase">Active Vendors</div>
+                </div>
+                <div>
+                  <div className="text-xl font-black text-white">128</div>
+                  <div className="text-[10px] text-white/80 font-bold uppercase">Orders Today</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#1a243b] border border-[#253252] rounded-3xl p-6 flex flex-col justify-between shadow-md">
+              <div className="flex justify-between items-start">
+                <div className="w-10 h-10 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">📈</div>
+                <Badge className="bg-rose-500/20 text-rose-400 border-none text-[10px] font-bold">+23%</Badge>
+              </div>
+              <div>
+                <div className="text-2xl font-black text-white mt-2">KSh 12.4M</div>
+                <div className="text-xs text-[#8b97b3] font-medium mt-1">Total Platform Sales</div>
+              </div>
+            </div>
+
+            <div className="bg-[#1a243b] border border-[#253252] rounded-3xl p-6 flex flex-col justify-between shadow-md">
+              <div className="flex justify-between items-start">
+                <div className="w-10 h-10 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">🔄</div>
+                <Badge className="bg-purple-500/20 text-purple-400 border-none text-[10px] font-bold">Live</Badge>
+              </div>
+              <div>
+                <div className="text-2xl font-black text-white mt-2">434</div>
+                <div className="text-xs text-[#8b97b3] font-medium mt-1">Pending Verifications</div>
+              </div>
+            </div>
+
+            <div className="bg-[#1a243b] border border-[#253252] rounded-3xl p-6 flex flex-col justify-between shadow-md">
+              <div className="flex justify-between items-start">
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">💰</div>
+                <Badge className="bg-emerald-500/20 text-emerald-400 border-none text-[10px] font-bold">+8%</Badge>
+              </div>
+              <div>
+                <div className="text-2xl font-black text-white mt-2">KSh 845K</div>
+                <div className="text-xs text-[#8b97b3] font-medium mt-1">Escrow Commission</div>
+              </div>
+            </div>
+          </div>
+
+          {/* MAIN GRID */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            {/* Sales Profit Chart Card */}
+            <div className="lg:col-span-2 bg-[#1a243b] border border-[#253252] rounded-3xl p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-extrabold text-white uppercase tracking-wider">Platform Revenue & Sales Analytics</h3>
+                <div className="flex bg-[#182238] rounded-full p-1 gap-1">
+                  <button className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#1ea7ff] text-white">Profit</button>
+                  <button className="px-4 py-1.5 rounded-full text-xs font-bold text-[#8b97b3]">Expenses</button>
+                </div>
+              </div>
+
+              <div className="h-[280px] w-full flex items-end justify-between gap-2 pt-6 px-4 border-b border-[#253252]">
+                {[30, 45, 35, 60, 50, 75, 70, 95, 85, 90, 80, 100].map((h, i) => (
+                  <div key={i} className="flex-1 bg-gradient-to-t from-[#1ea7ff]/20 to-[#1ea7ff] rounded-t-lg transition-all hover:bg-amber-400" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+              <div className="flex justify-between text-[11px] text-[#8b97b3] px-2 font-mono">
+                <span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+              </div>
+            </div>
+
+            {/* Product Sales Gauge Card */}
+            <div className="bg-[#1a243b] border border-[#253252] rounded-3xl p-6 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-base font-extrabold text-white uppercase tracking-wider">Category Sales Share</h3>
+                <span className="text-xs text-[#8b97b3]">2026</span>
+              </div>
+
+              <div className="text-center py-6">
+                <div className="text-4xl font-black text-white">8,364</div>
+                <p className="text-xs text-[#8b97b3] mt-1">Total Verified Items Sold</p>
+                <div className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full mt-4">
+                  ⚡ Best Seller: Cars & Vehicles
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[#253252] text-xs">
+                <div>
+                  <span className="text-white font-bold">36%</span> <span className="text-[#8b97b3]">Vehicles</span>
+                </div>
+                <div>
+                  <span className="text-white font-bold">24%</span> <span className="text-[#8b97b3]">Electronics</span>
+                </div>
+                <div>
+                  <span className="text-white font-bold">17%</span> <span className="text-[#8b97b3]">Property</span>
+                </div>
+                <div>
+                  <span className="text-white font-bold">23%</span> <span className="text-[#8b97b3]">Others</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  );
+}

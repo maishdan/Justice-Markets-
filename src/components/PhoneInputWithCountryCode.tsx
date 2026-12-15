@@ -84,7 +84,7 @@ export const PhoneInputWithCountryCode = ({
               variant="outline"
               role="combobox"
               aria-expanded={open}
-              className="w-[130px] justify-between h-12 px-3 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground hover:bg-white/30 dark:hover:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] transition-all duration-200 shrink-0"
+              className="w-[130px] justify-between h-12 px-3 bg-white border-2 border-emerald-300 rounded-xl text-zinc-950 font-bold hover:bg-emerald-50 shadow-sm transition-all duration-200 shrink-0"
             >
               <span className="flex items-center gap-1.5 text-sm truncate">
                 <span className="text-base">{selectedCountry.flag}</span>
@@ -144,7 +144,7 @@ export const PhoneInputWithCountryCode = ({
             value={value}
             onChange={handlePhoneChange}
             required={required}
-            className="h-12 px-4 pr-10 bg-white/20 dark:bg-white/10 backdrop-blur-md border-2 border-white/30 dark:border-white/20 rounded-xl text-foreground placeholder:text-foreground/60 focus:border-primary focus:bg-white/30 dark:focus:bg-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.1)] focus:shadow-[0_4px_12px_rgba(0,0,0,0.15)] transition-all duration-200"
+            className="h-12 px-4 pr-10 bg-white border-2 border-emerald-300 rounded-xl text-zinc-950 font-bold placeholder:text-zinc-400 focus:border-emerald-600 shadow-sm transition-all duration-200"
             maxLength={10}
           />
           

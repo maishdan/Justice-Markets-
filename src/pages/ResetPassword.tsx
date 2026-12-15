@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Eye, EyeOff, Mail, CheckCircle, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
 const PRODUCTION_URL = "https://www.justiceultimateautomobiles.com";
@@ -32,7 +32,7 @@ const ResetPassword = () => {
     const strength = [hasLength, hasUpper, hasLower, hasNumber, hasSpecial].filter(Boolean).length;
     
     return {
-      isStrong: strength >= 4,
+      isStrong: strength >= 3,
       strength,
       requirements: {
         length: hasLength,
@@ -49,79 +49,40 @@ const ResetPassword = () => {
   useEffect(() => {
     let isMounted = true;
     
-    // Set up auth state listener FIRST - this is critical
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      console.log("Auth event received:", event);
-      
+    const { data: { subscription } } = authSupabase.auth.onAuthStateChange((event, session) => {
       if (!isMounted) return;
       
-      if (event === "PASSWORD_RECOVERY") {
-        console.log("PASSWORD_RECOVERY event - showing reset form");
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && window.location.href.includes('reset-password'))) {
         setIsResetMode(true);
         setIsLoading(false);
-      } else if (event === "SIGNED_IN" && session) {
-        // User might have been signed in via recovery token
-        // Check if we came from a recovery flow
-        const url = window.location.href;
-        if (url.includes('type=recovery') || url.includes('reset-password')) {
-          console.log("SIGNED_IN after recovery - showing reset form");
-          setIsResetMode(true);
-          setIsLoading(false);
-        }
       }
     });
 
-    // Check for recovery tokens in URL (before Supabase consumes them)
     const checkRecoveryTokens = async () => {
-      // Check hash fragment
       const hash = window.location.hash;
-      const hashParams = new URLSearchParams(hash.substring(1));
-      const hashType = hashParams.get("type");
-      const hashAccessToken = hashParams.get("access_token");
-      
-      // Check query params
       const searchParams = new URLSearchParams(window.location.search);
-      const queryType = searchParams.get("type");
-      const queryAccessToken = searchParams.get("access_token");
-      
-      console.log("URL check - hash:", hash);
-      console.log("URL check - hashType:", hashType, "hashAccessToken:", !!hashAccessToken);
-      console.log("URL check - queryType:", queryType, "queryAccessToken:", !!queryAccessToken);
-      
-      // If we have recovery tokens, set reset mode
-      if (hashType === "recovery" || hashAccessToken || queryType === "recovery" || queryAccessToken) {
-        console.log("Recovery tokens found in URL");
+
+      if (hash.includes("type=recovery") || searchParams.get("type") === "recovery") {
         if (isMounted) {
           setIsResetMode(true);
           setIsLoading(false);
         }
         return;
       }
-      
-      // Check if user has an active session (tokens might have been consumed)
-      const { data: { session }, error } = await supabase.auth.getSession();
-      
-      console.log("Session check - session exists:", !!session, "error:", error?.message);
+
+      const { data: { session } } = await authSupabase.auth.getSession();
       
       if (session && isMounted) {
-        // User has a session - check if this looks like a recovery flow
-        // The hash being just "#" or empty after tokens were consumed indicates recovery
-        if (hash === "#" || hash === "" || window.location.href.includes('reset-password')) {
-          console.log("Session found on reset-password page - likely recovery flow");
-          setIsResetMode(true);
-          setIsLoading(false);
-          return;
-        }
+        setIsResetMode(true);
+        setIsLoading(false);
+        return;
       }
       
-      // No recovery indicators found - show forgot password form
       if (isMounted) {
-        console.log("No recovery indicators - showing forgot password form");
         setIsLoading(false);
       }
     };
 
-    // Small delay to let Supabase process any tokens first
     const timeoutId = setTimeout(() => {
       checkRecoveryTokens();
     }, 100);
@@ -138,21 +99,15 @@ const ResetPassword = () => {
     setLoading(true);
 
     try {
-      // Use production URL for redirect
-      const redirectUrl = window.location.hostname === "localhost" 
+      const redirectUrl = window.location.hostname === "localhost"
         ? `${window.location.origin}/reset-password`
         : `${PRODUCTION_URL}/reset-password`;
 
-      // Use edge function to bypass captcha requirement
-      const { data, error } = await supabase.functions.invoke('send-password-reset', {
-        body: { 
-          email: email,
-          redirectTo: redirectUrl 
-        }
+      const { error } = await authSupabase.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl
       });
 
       if (error) throw error;
-      if (data?.error) throw new Error(data.error);
 
       setEmailSent(true);
       toast({
@@ -186,7 +141,7 @@ const ResetPassword = () => {
     if (!passwordStrength.isStrong) {
       toast({
         title: "Weak Password",
-        description: "Please use a stronger password with at least 8 characters, including uppercase, lowercase, number, and special character.",
+        description: "Please use a password with at least 8 characters, including numbers or special characters.",
         variant: "destructive",
       });
       return;
@@ -195,44 +150,27 @@ const ResetPassword = () => {
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.updateUser({
+      const { error } = await authSupabase.auth.updateUser({
         password: newPassword,
       });
 
       if (error) throw error;
 
-      // Get current user to send notification email
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      if (user?.email) {
-        // Send password change notification email (fire and forget)
-        supabase.functions.invoke('send-password-change-notification', {
-          body: { 
-            email: user.email,
-            name: user.user_metadata?.full_name || 'User'
-          }
-        }).catch(err => console.log('Email notification skipped:', err));
-      }
-
-      // Sign out the user to force fresh login with new password
-      await supabase.auth.signOut();
+      await authSupabase.auth.signOut();
 
       setResetSuccess(true);
       toast({
-        title: "Password Reset Successful",
-        description: "Your password has been successfully reset. Please login with your new password.",
+        title: "Password Reset Successful! 🎉",
+        description: "Your password has been updated. You can now sign in with your new password.",
       });
 
-      // Redirect to login after 3 seconds
       setTimeout(() => {
-        navigate("/auth?reset=success");
-      }, 3000);
-
+        navigate("/auth");
+      }, 2000);
     } catch (error: any) {
-      console.error("Error resetting password:", error);
       toast({
-        title: "Password Reset Failed",
-        description: error.message || "The reset link may be invalid or expired. Please request a new one.",
+        title: "Error Resetting Password",
+        description: error.message || "Failed to update password. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -240,265 +178,116 @@ const ResetPassword = () => {
     }
   };
 
-  // Loading state
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background to-muted">
-        <div className="text-center">
-          <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-primary" />
-          <p className="text-muted-foreground">Verifying your request...</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Success screen after email sent
-  if (emailSent && !isResetMode) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background to-muted">
-        <div className="glass-strong rounded-3xl p-12 max-w-md w-full text-center">
-          <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Mail className="h-10 w-10 text-primary" />
-          </div>
-          <h1 className="text-3xl font-bold mb-4">Check Your Email</h1>
-          <p className="text-muted-foreground mb-6">
-            We've sent a password reset link to:
-          </p>
-          <p className="font-semibold text-lg mb-6">{email}</p>
-          <p className="text-sm text-muted-foreground mb-8">
-            Click the link in the email to reset your password. The link will expire in 1 hour.
-          </p>
-          <div className="space-y-4">
-            <Button 
-              onClick={() => setEmailSent(false)} 
-              variant="outline" 
-              className="w-full"
-            >
-              Send to a different email
-            </Button>
-            <Link to="/auth">
-              <Button className="w-full">
-                Back to Login
-              </Button>
-            </Link>
-          </div>
-          <p className="text-xs text-muted-foreground mt-6">
-            Didn't receive the email? Check your spam folder or try again.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  // Success screen after password reset
-  if (resetSuccess) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background to-muted">
-        <div className="glass-strong rounded-3xl p-12 max-w-md w-full text-center">
-          <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="h-10 w-10 text-green-500" />
-          </div>
-          <h1 className="text-3xl font-bold mb-4 text-green-600">Password Reset Successful!</h1>
-          <p className="text-muted-foreground mb-6">
-            Your password has been successfully updated.
-          </p>
-          <p className="text-sm text-muted-foreground mb-8">
-            You will be redirected to the login page in a few seconds...
-          </p>
-          <Link to="/auth?reset=success">
-            <Button className="w-full" size="lg">
-              Login Now
-            </Button>
-          </Link>
-          <div className="mt-8 p-4 bg-muted rounded-lg text-left">
-            <p className="text-sm font-medium mb-2">Security Notice:</p>
-            <ul className="text-xs text-muted-foreground space-y-1">
-              <li>• A confirmation email has been sent to your registered email</li>
-              <li>• Your old password can no longer be used</li>
-              <li>• Please use your new password to login</li>
-            </ul>
-          </div>
+      <div className="min-h-screen bg-white text-zinc-950 flex items-center justify-center p-4">
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+          <p className="text-xs font-bold text-zinc-600">Loading Password Security Portal...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background to-muted">
-      <div className="glass-strong rounded-3xl p-12 max-w-md w-full">
-        <Link
-          to="/auth"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Login
+    <div
+      className="min-h-[calc(100vh-64px)] flex items-center justify-center p-4 bg-cover bg-center relative"
+      style={{ backgroundImage: `url('/Back 1.png')` }}
+    >
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]" />
+
+      <div className="relative z-10 w-full max-w-md bg-white border-2 border-emerald-400 rounded-3xl p-8 shadow-2xl space-y-6">
+        <Link to="/auth" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800">
+          <ArrowLeft className="w-4 h-4" /> Back to Sign In
         </Link>
 
-        {!isResetMode ? (
-          <>
-            <h1 className="text-4xl font-bold mb-4">Forgot Password?</h1>
-            <p className="text-muted-foreground mb-8">
-              Enter your email address and we'll send you a secure link to reset your password.
-            </p>
+        {resetSuccess ? (
+          <div className="text-center space-y-4 py-4">
+            <CheckCircle className="w-16 h-16 text-emerald-600 mx-auto" />
+            <h2 className="text-2xl font-black uppercase text-zinc-900">Password Updated!</h2>
+            <p className="text-xs text-zinc-600">Redirecting to sign in page...</p>
+          </div>
+        ) : isResetMode ? (
+          <form onSubmit={handlePasswordReset} className="space-y-4 text-center">
+            <h2 className="text-2xl font-black uppercase text-emerald-700">Set New Password</h2>
+            <p className="text-xs text-zinc-600">Enter a strong new password for your Justice Markets account.</p>
 
-            <form onSubmit={sendResetEmail} className="space-y-6">
-              <div>
-                <Input
-                  type="email"
-                  placeholder="Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-12"
-                  required
-                />
-              </div>
-
-              <Button className="w-full" size="lg" disabled={loading}>
-                {loading ? "Sending..." : "Send Reset Link"}
-              </Button>
-
-              <p className="text-sm text-center text-muted-foreground">
-                Remember your password?{" "}
-                <Link to="/auth" className="text-primary hover:underline font-medium">
-                  Sign in
-                </Link>
-              </p>
-            </form>
-
-            <div className="mt-8 p-4 bg-muted rounded-lg">
-              <p className="text-xs text-muted-foreground">
-                <strong>Note:</strong> The password reset link will be sent to your registered email address. 
-                The link expires in 1 hour for security purposes.
-              </p>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1 className="text-4xl font-bold mb-4">Set New Password</h1>
-            <p className="text-muted-foreground mb-8">
-              Create a strong password for your account.
-            </p>
-
-            <form onSubmit={handlePasswordReset} className="space-y-6">
-              <div className="space-y-2">
-                <div className="relative">
-                  <Input
-                    type={showNewPassword ? "text" : "password"}
-                    placeholder="New Password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full pr-10 h-12"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label={showNewPassword ? "Hide password" : "Show password"}
-                  >
-                    {showNewPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                  </button>
-                </div>
-                {newPassword && (
-                  <div className="space-y-2">
-                    <div className="flex gap-1">
-                      {[1, 2, 3, 4, 5].map((level) => (
-                        <div
-                          key={level}
-                          className={`h-1.5 flex-1 rounded-full transition-all ${
-                            level <= passwordStrength.strength
-                              ? passwordStrength.strength <= 2
-                                ? "bg-red-500"
-                                : passwordStrength.strength === 3
-                                ? "bg-yellow-500"
-                                : "bg-green-500"
-                              : "bg-muted"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      Password Strength: {" "}
-                      <span className={
-                        passwordStrength.strength <= 2 
-                          ? "text-red-500 font-medium" 
-                          : passwordStrength.strength === 3 
-                          ? "text-yellow-500 font-medium" 
-                          : "text-green-500 font-medium"
-                      }>
-                        {passwordStrength.strength <= 2 ? "Weak" : passwordStrength.strength === 3 ? "Medium" : "Strong"}
-                      </span>
-                    </p>
-                    <div className="text-xs space-y-1 text-muted-foreground">
-                      <p className={passwordStrength.requirements.length ? "text-green-600" : ""}>
-                        {passwordStrength.requirements.length ? "✓" : "○"} At least 8 characters
-                      </p>
-                      <p className={passwordStrength.requirements.upper ? "text-green-600" : ""}>
-                        {passwordStrength.requirements.upper ? "✓" : "○"} One uppercase letter
-                      </p>
-                      <p className={passwordStrength.requirements.lower ? "text-green-600" : ""}>
-                        {passwordStrength.requirements.lower ? "✓" : "○"} One lowercase letter
-                      </p>
-                      <p className={passwordStrength.requirements.number ? "text-green-600" : ""}>
-                        {passwordStrength.requirements.number ? "✓" : "○"} One number
-                      </p>
-                      <p className={passwordStrength.requirements.special ? "text-green-600" : ""}>
-                        {passwordStrength.requirements.special ? "✓" : "○"} One special character (!@#$%^&*...)
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="relative">
-                <Input
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder="Confirm Password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pr-10 h-12"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                >
-                  {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-                {confirmPassword && newPassword !== confirmPassword && (
-                  <p className="text-xs text-red-500 mt-1">Passwords do not match</p>
-                )}
-                {confirmPassword && newPassword === confirmPassword && confirmPassword.length > 0 && (
-                  <p className="text-xs text-green-500 mt-1">✓ Passwords match</p>
-                )}
-              </div>
-
-              <Button 
-                className="w-full" 
-                size="lg" 
-                disabled={loading || !passwordStrength.isStrong || newPassword !== confirmPassword}
+            <div className="relative">
+              <Input
+                type={showNewPassword ? "text" : "password"}
+                placeholder="New Password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="h-12 bg-white border-2 border-emerald-300 font-bold text-zinc-950 text-sm rounded-xl px-4 pr-10"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowNewPassword(!showNewPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-800"
               >
-                {loading ? "Resetting..." : "Reset Password"}
-              </Button>
+                {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
 
-              <p className="text-xs text-center text-muted-foreground">
-                After resetting, you will be redirected to the login page to sign in with your new password.
-              </p>
-            </form>
-          </>
+            <div className="relative">
+              <Input
+                type={showConfirmPassword ? "text" : "password"}
+                placeholder="Confirm New Password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="h-12 bg-white border-2 border-emerald-300 font-bold text-zinc-950 text-sm rounded-xl px-4 pr-10"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-800"
+              >
+                {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-6 rounded-xl uppercase tracking-wider"
+            >
+              Update Password
+            </Button>
+          </form>
+        ) : emailSent ? (
+          <div className="text-center space-y-4 py-4">
+            <Mail className="w-16 h-16 text-emerald-600 mx-auto" />
+            <h2 className="text-2xl font-black uppercase text-zinc-900">Check Your Email</h2>
+            <p className="text-xs text-zinc-600">We have sent a password reset link to <strong>{email}</strong>.</p>
+            <Button onClick={() => setEmailSent(false)} variant="outline" className="border-emerald-300 text-emerald-800">
+              Resend Email
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={sendResetEmail} className="space-y-4 text-center">
+            <h2 className="text-2xl font-black uppercase text-emerald-700">Forgot Password</h2>
+            <p className="text-xs text-zinc-600">Enter your email address and we'll send you a link to reset your password.</p>
+
+            <Input
+              type="email"
+              placeholder="Email Address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="h-12 bg-white border-2 border-emerald-300 font-bold text-zinc-950 text-sm rounded-xl px-4"
+              required
+            />
+
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-6 rounded-xl uppercase tracking-wider"
+            >
+              Send Reset Link
+            </Button>
+          </form>
         )}
-
-        {/* Company Footer */}
-        <div className="mt-8 pt-6 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">
-            <strong>Justice Markets Kenya</strong>
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Phone: 0751 555 544 | Website: www.justiceultimateautomobiles.com
-          </p>
-        </div>
       </div>
     </div>
   );
