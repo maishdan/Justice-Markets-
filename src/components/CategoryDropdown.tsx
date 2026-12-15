@@ -164,13 +164,13 @@ export const CategoryDropdown = ({ isOpen, onClose }: CategoryDropdownProps) => 
   if (!isOpen) return null;
 
   return (
-    <div className="absolute top-full left-0 z-50 w-full sm:w-[750px] md:w-[850px] bg-zinc-950/95 backdrop-blur-2xl border border-emerald-500/30 shadow-2xl rounded-b-2xl overflow-hidden flex flex-col md:flex-row text-white animate-fade-in">
+    <div className="absolute top-full left-0 z-50 w-[95vw] sm:w-[750px] md:w-[850px] max-w-[95vw] bg-zinc-950/95 backdrop-blur-2xl border-2 border-emerald-500/40 shadow-2xl rounded-2xl overflow-hidden flex flex-row text-white animate-fade-in">
 
       {/* Left Column: Main Categories with Real Colored Icons */}
-      <div className="w-full md:w-5/12 max-h-[500px] overflow-y-auto border-r border-emerald-500/20 p-2 space-y-1 custom-scrollbar">
+      <div className="w-5/12 sm:w-5/12 max-h-[480px] overflow-y-auto border-r border-emerald-500/20 p-2 space-y-1 custom-scrollbar">
         <div className="flex items-center justify-between px-3 py-2 text-xs font-black uppercase tracking-wider text-emerald-400 border-b border-emerald-500/20">
           <span>Categories</span>
-          <button onClick={onClose} className="md:hidden text-zinc-400 hover:text-white">
+          <button onClick={onClose} className="text-zinc-400 hover:text-white">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -183,35 +183,36 @@ export const CategoryDropdown = ({ isOpen, onClose }: CategoryDropdownProps) => 
               key={cat.id}
               onMouseEnter={() => setHoveredCategory(cat)}
               onClick={() => {
+                setHoveredCategory(cat);
                 navigate(`/catalogue?category=${cat.id}`);
                 onClose();
               }}
-              className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-all ${
+              className={`flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer transition-all ${
                 isSelected ? "bg-emerald-600 text-white font-bold" : "hover:bg-emerald-500/10 text-zinc-300"
               }`}
             >
-              <div className="flex items-center gap-3">
-                <div className={`w-8 h-8 rounded-lg ${cat.color} flex items-center justify-center shrink-0`}>
-                  <Icon className="w-4 h-4" />
+              <div className="flex items-center gap-2.5 truncate">
+                <div className={`w-7 h-7 rounded-lg ${cat.color} flex items-center justify-center shrink-0`}>
+                  <Icon className="w-3.5 h-3.5" />
                 </div>
-                <div className="text-left">
-                  <p className="text-xs font-semibold leading-tight">{cat.name}</p>
-                  <p className="text-[10px] text-zinc-400">{cat.count}</p>
+                <div className="text-left truncate">
+                  <p className="text-[11px] sm:text-xs font-semibold leading-tight truncate">{cat.name}</p>
+                  <p className="text-[9px] text-zinc-400">{cat.count}</p>
                 </div>
               </div>
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronRight className="w-3 h-3 text-zinc-400 shrink-0" />
             </div>
           );
         })}
       </div>
 
-      {/* Right Column: Subcategories & Filters */}
-      <div className="w-full md:w-7/12 max-h-[500px] overflow-y-auto p-6 space-y-6 bg-zinc-900/60">
+      {/* Right Column: Subcategories & Filters (Always to the right, never below) */}
+      <div className="w-7/12 sm:w-7/12 max-h-[480px] overflow-y-auto p-4 sm:p-6 space-y-4 bg-zinc-900/90 custom-scrollbar">
         <div>
-          <h3 className="text-sm font-black uppercase tracking-wider text-emerald-400 mb-3 flex items-center gap-2">
+          <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-400 mb-3 flex items-center gap-2">
             <span>{hoveredCategory.name} Subcategories</span>
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {hoveredCategory.subcategories.map((sub, idx) => (
               <div
                 key={idx}
@@ -219,25 +220,26 @@ export const CategoryDropdown = ({ isOpen, onClose }: CategoryDropdownProps) => 
                   navigate(`/catalogue?search=${encodeURIComponent(sub)}`);
                   onClose();
                 }}
-                className="p-2.5 rounded-xl bg-zinc-900 border border-emerald-500/20 hover:border-emerald-400 hover:bg-emerald-500/10 text-xs font-medium text-zinc-200 cursor-pointer transition-all"
+                className="p-2.5 rounded-xl bg-zinc-900 border border-emerald-500/20 hover:border-emerald-400 hover:bg-emerald-500/10 text-xs font-medium text-zinc-200 cursor-pointer transition-all flex items-center justify-between"
               >
-                {sub}
+                <span>{sub}</span>
+                <ChevronRight className="w-3 h-3 text-emerald-400" />
               </div>
             ))}
           </div>
         </div>
 
         {hoveredCategory.filters && (
-          <div className="space-y-4 pt-4 border-t border-emerald-500/20">
+          <div className="space-y-3 pt-3 border-t border-emerald-500/20">
             {hoveredCategory.filters.makes && (
               <div>
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Popular Makes</h4>
-                <div className="flex flex-wrap gap-1.5">
-                  {hoveredCategory.filters.makes.slice(0, 10).map((make, idx) => (
+                <h4 className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Popular Makes</h4>
+                <div className="flex flex-wrap gap-1">
+                  {hoveredCategory.filters.makes.slice(0, 8).map((make, idx) => (
                     <span
                       key={idx}
                       onClick={() => { navigate(`/catalogue?make=${make}`); onClose(); }}
-                      className="px-2.5 py-1 rounded-full bg-zinc-800 hover:bg-emerald-600 text-[10px] font-bold text-zinc-200 cursor-pointer transition-colors"
+                      className="px-2 py-0.5 rounded-full bg-zinc-800 hover:bg-emerald-600 text-[9px] font-bold text-zinc-200 cursor-pointer transition-colors"
                     >
                       {make}
                     </span>
@@ -251,7 +253,7 @@ export const CategoryDropdown = ({ isOpen, onClose }: CategoryDropdownProps) => 
         <div className="pt-2">
           <Button
             onClick={() => { navigate(`/catalogue?category=${hoveredCategory.id}`); onClose(); }}
-            className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase py-2.5 rounded-xl"
+            className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase py-2 rounded-xl shadow-md"
           >
             View All {hoveredCategory.name} Ads →
           </Button>
