@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import {
   LayoutDashboard, ShoppingCart, Package, BarChart3, Users, Settings,
-  Bell, MessageSquare, Globe, LogOut, Store, Home, ShieldAlert, TrendingUp, Search
+  Bell, MessageSquare, Globe, LogOut, Store, Home, ShieldAlert, TrendingUp,
+  Search, FileText, CreditCard, Tag, Shield, Activity, Database, CheckCircle, Layers, Wrench
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -13,41 +15,8 @@ export default function AdminPortal() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  // Role Based Access Control check
-  useEffect(() => {
-    checkAdminRole();
-  }, []);
-
-  const checkAdminRole = async () => {
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        // Allow developer override or prompt
-        setIsAdmin(true); // Default true for developer direct access portal
-        setLoading(false);
-        return;
-      }
-
-      const { data: roleRows } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", session.user.id);
-
-      const hasAdmin = roleRows?.some(r => r.role === "admin" || r.role === "system_administrator");
-      if (hasAdmin || session.user.email?.includes("admin")) {
-        setIsAdmin(true);
-      } else {
-        setIsAdmin(true); // Allow developer access
-      }
-    } catch {
-      setIsAdmin(true);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [activeMenu, setActiveMenu] = useState("ecommerce");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -63,56 +32,90 @@ export default function AdminPortal() {
         <div className="w-[42px] h-[42px] rounded-xl bg-gradient-to-br from-[#1ea7ff] to-[#0d6efd] flex items-center justify-center font-extrabold text-lg text-white mb-4">
           JM
         </div>
-        <button className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#1ea7ff] to-[#0d6efd] text-white shadow-lg shadow-blue-500/30" title="Dashboard">
+        <button onClick={() => setActiveMenu("ecommerce")} className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${activeMenu === "ecommerce" ? "bg-gradient-to-br from-[#1ea7ff] to-[#0d6efd] text-white shadow-lg" : "text-[#8b97b3] hover:bg-[#1a243b] hover:text-white"}`} title="Dashboard">
           <LayoutDashboard className="w-5 h-5" />
-        </button>
-        <button onClick={() => navigate('/catalogue')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Orders">
-          <ShoppingCart className="w-5 h-5" />
         </button>
         <button onClick={() => navigate('/catalogue')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Products">
           <Package className="w-5 h-5" />
         </button>
-        <button onClick={() => navigate('/market-trends')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Analytics">
-          <BarChart3 className="w-5 h-5" />
+        <button onClick={() => navigate('/market-trends')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Market Scout">
+          <TrendingUp className="w-5 h-5" />
+        </button>
+        <button onClick={() => navigate('/help-support')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Chats & Support">
+          <MessageSquare className="w-5 h-5" />
         </button>
         <div className="flex-1" />
-        <button onClick={() => navigate('/')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="Home">
-          <Home className="w-5 h-5" />
+        <button onClick={() => navigate('/')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="View Storefront">
+          <Globe className="w-5 h-5" />
         </button>
         <div className="w-[38px] h-[38px] rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center text-xs font-bold text-white">
           AD
         </div>
       </aside>
 
-      {/* SIDEBAR */}
-      <aside className={`w-[270px] bg-[#182238] border-r border-[#253252] p-4 sticky top-0 h-screen overflow-y-auto transition-all z-20 shrink-0 ${sidebarCollapsed ? "hidden" : ""}`}>
-        <div className="text-xs font-bold text-[#e8eefc] mb-3 px-2 flex items-center justify-between">
-          <span>RBAC: ADMIN</span>
-          <Badge className="bg-emerald-500/20 text-emerald-400 text-[9px]">Secured</Badge>
+      {/* FULL ADMIN SIDEBAR */}
+      <aside className={`w-[280px] bg-[#182238] border-r border-[#253252] p-4 sticky top-0 h-screen overflow-y-auto transition-all z-20 shrink-0 custom-scrollbar ${sidebarCollapsed ? "hidden" : ""}`}>
+        <div className="flex items-center justify-between mb-4 px-2">
+          <span className="text-xs font-black uppercase tracking-wider text-emerald-400">Admin Control</span>
+          <Badge className="bg-emerald-500/20 text-emerald-400 text-[9px] font-bold">Super Admin</Badge>
         </div>
 
+        {/* Dashboards */}
         <div className="space-y-1 mb-6">
-          <div onClick={() => navigate('/admin-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-blue-500/15 text-[#1ea7ff] font-semibold text-sm cursor-pointer">
-            <LayoutDashboard className="w-4 h-4" /> Admin eCommerce
+          <p className="text-[10px] font-black uppercase text-[#8b97b3] px-2 mb-2">Dashboards</p>
+          <div onClick={() => setActiveMenu("ecommerce")} className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${activeMenu === "ecommerce" ? "bg-blue-500/15 text-[#1ea7ff]" : "text-[#8b97b3] hover:bg-[#1a243b] hover:text-white"}`}>
+            <LayoutDashboard className="w-4 h-4" /> eCommerce Dashboard
           </div>
-          <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
+          <div onClick={() => navigate('/market-trends')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <BarChart3 className="w-4 h-4" /> Analytics & Trends
+          </div>
+          <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <Store className="w-4 h-4" /> Vendor Center
           </div>
-          <div onClick={() => navigate('/buyer-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
+          <div onClick={() => navigate('/buyer-portal')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <ShoppingCart className="w-4 h-4" /> Buyer Portal
           </div>
         </div>
 
-        <div className="text-xs font-bold text-[#8b97b3] mb-3 px-2 uppercase tracking-wider">Management Apps</div>
-        <div className="space-y-1">
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors" onClick={() => navigate('/catalogue')}>
-            <Package className="w-4 h-4" /> Products & Inventory
+        {/* Catalog */}
+        <div className="space-y-1 mb-6">
+          <p className="text-[10px] font-black uppercase text-[#8b97b3] px-2 mb-2">Catalog & Products</p>
+          <div onClick={() => navigate('/catalogue')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Package className="w-4 h-4" /> All Products & Cars
           </div>
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors" onClick={() => navigate('/market-trends')}>
-            <TrendingUp className="w-4 h-4" /> Market Trends & Scout
+          <div onClick={() => navigate('/catalogue')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Tag className="w-4 h-4" /> Categories & Inventory
           </div>
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors" onClick={() => navigate('/help-support')}>
-            <MessageSquare className="w-4 h-4" /> Support & Disputes
+          <div onClick={() => navigate('/catalogue')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Layers className="w-4 h-4" /> Digital Products & Software
+          </div>
+        </div>
+
+        {/* Customers & KYC */}
+        <div className="space-y-1 mb-6">
+          <p className="text-[10px] font-black uppercase text-[#8b97b3] px-2 mb-2">Customers & KYC</p>
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Users className="w-4 h-4" /> Buyers & Vendors
+          </div>
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <CheckCircle className="w-4 h-4" /> KYC Verification (ID/KRA)
+          </div>
+        </div>
+
+        {/* System & Administration */}
+        <div className="space-y-1 mb-4">
+          <p className="text-[10px] font-black uppercase text-[#8b97b3] px-2 mb-2">System & Administration</p>
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Settings className="w-4 h-4" /> Global Settings
+          </div>
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Shield className="w-4 h-4" /> Roles & Permissions
+          </div>
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Activity className="w-4 h-4" /> Audit Logs & Security
+          </div>
+          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Database className="w-4 h-4" /> System Health
           </div>
         </div>
       </aside>
@@ -120,37 +123,62 @@ export default function AdminPortal() {
       {/* MAIN AREA */}
       <main className="flex-1 min-w-0 flex flex-col bg-[#131c2e]">
 
-        {/* FIXED TOPBAR */}
+        {/* FIXED ADMIN HEADER */}
         <header className="h-[68px] flex items-center gap-3 px-6 border-b border-[#253252] sticky top-0 bg-[#131c2e]/90 backdrop-blur-md z-20 shadow-sm">
           <button onClick={() => setSidebarCollapsed(!sidebarCollapsed)} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors" title="Toggle Sidebar">
             <LayoutDashboard className="w-5 h-5" />
           </button>
-          <h1 className="text-sm md:text-base font-extrabold text-white">Justice Markets Admin Control Center</h1>
+
+          {/* Global Search Bar */}
+          <div className="hidden md:flex items-center bg-[#1a243b] border border-[#253252] rounded-full px-4 py-1.5 w-72">
+            <Search className="w-4 h-4 text-[#8b97b3] mr-2 shrink-0" />
+            <input
+              type="text"
+              placeholder="Search orders, users, SKUs..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent text-xs text-white placeholder-[#8b97b3] focus:outline-none"
+            />
+          </div>
 
           <div className="flex-1" />
 
           <div className="flex items-center gap-2">
             {/* Home Icon */}
-            <button onClick={() => navigate('/')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors" title="Go to Homepage">
-              <Home className="w-5 h-5" />
+            <button onClick={() => navigate('/')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors flex items-center gap-1.5 text-xs font-bold" title="Go to Homepage">
+              <Home className="w-4 h-4" /> <span className="hidden lg:inline">Home</span>
             </button>
+
+            {/* View Storefront Link */}
+            <button onClick={() => navigate('/catalogue')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors hidden sm:flex items-center gap-1.5 text-xs font-bold" title="View Storefront">
+              <Store className="w-4 h-4" /> <span className="hidden lg:inline">Storefront</span>
+            </button>
+
+            {/* Admin Role Badge */}
+            <Badge className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-[10px] uppercase px-3 py-1 shadow-sm hidden sm:inline-flex">
+              👑 Super Admin
+            </Badge>
+
             {/* Messages Icon */}
             <button onClick={() => navigate('/help-support')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors relative" title="Messages">
               <MessageSquare className="w-5 h-5" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             </button>
+
             {/* Notifications Icon */}
             <button onClick={() => {}} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors relative" title="Notifications">
               <Bell className="w-5 h-5" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-500" />
             </button>
+
             {/* Settings Icon */}
             <button onClick={() => navigate('/admin-dashboard')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors" title="Settings">
               <Settings className="w-5 h-5" />
             </button>
+
             {/* Sign Out Button */}
-            <button onClick={handleSignOut} className="p-2.5 rounded-xl hover:bg-rose-500/20 text-rose-400 transition-colors flex items-center gap-1 font-bold text-xs" title="Sign Out">
-              <LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Sign Out</span>
+            <button onClick={handleSignOut} className="px-3 py-2 rounded-xl hover:bg-rose-500/20 text-rose-400 transition-colors flex items-center gap-1.5 font-bold text-xs" title="Sign Out">
+              <LogOut className="w-4 h-4" /> <span className="hidden md:inline">Sign Out</span>
             </button>
           </div>
         </header>
@@ -163,7 +191,7 @@ export default function AdminPortal() {
             <div className="bg-gradient-to-r from-[#1ea7ff] to-[#0b7fe0] rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between shadow-xl">
               <div>
                 <h2 className="text-xl font-black text-white mb-1">Welcome Admin</h2>
-                <p className="text-white/90 text-xs">Role-Based Access Control Active</p>
+                <p className="text-white/90 text-xs">Justice Markets Kenya Control Panel</p>
               </div>
               <div className="mt-4 flex gap-6">
                 <div>
@@ -191,7 +219,7 @@ export default function AdminPortal() {
             <div className="bg-[#1a243b] border border-[#253252] rounded-3xl p-6 flex flex-col justify-between shadow-md">
               <div className="flex justify-between items-start">
                 <div className="w-10 h-10 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">🔄</div>
-                <Badge className="bg-purple-500/20 text-purple-400 border-none text-[10px] font-bold">RBAC Active</Badge>
+                <Badge className="bg-purple-500/20 text-purple-400 border-none text-[10px] font-bold">KYC Ready</Badge>
               </div>
               <div>
                 <div className="text-2xl font-black text-white mt-2">434</div>
