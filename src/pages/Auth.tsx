@@ -245,6 +245,40 @@ const Auth = () => {
             >
               Access Portal
             </Button>
+
+            {/* Developer Quick-Access Portals */}
+            <div className="w-full pt-4 border-t border-emerald-200 mt-2 space-y-2">
+              <p className="text-[10px] font-black uppercase text-zinc-500 tracking-wider">Developer Direct Portal Access</p>
+              <div className="grid grid-cols-3 gap-1.5">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate('/admin-portal')}
+                  className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-black uppercase rounded-lg py-1.5 h-8"
+                >
+                  👑 Admin
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate('/vendor-portal')}
+                  className="bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-300 text-[10px] font-black uppercase rounded-lg py-1.5 h-8"
+                >
+                  🏪 Vendor
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate('/buyer-portal')}
+                  className="bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-300 text-[10px] font-black uppercase rounded-lg py-1.5 h-8"
+                >
+                  🛒 Buyer
+                </Button>
+              </div>
+            </div>
           </form>
         </div>
 
