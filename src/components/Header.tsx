@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Menu, X, Sun, Moon, User, LogOut, Heart, Bell, Mail, Search, Store, HelpCircle } from "lucide-react";
+import { Menu, X, Sun, Moon, User, LogOut, Heart, Bell, Mail, Search, Store, HelpCircle, LayoutDashboard, ShoppingCart, TrendingUp } from "lucide-react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import logo from "@/assets/logo.png";
@@ -18,8 +18,10 @@ const Header = () => {
   const [wishlistCount, setWishlistCount] = useState(0);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem("darkMode");
@@ -54,18 +56,19 @@ const Header = () => {
     return () => subscription.unsubscribe();
   }, []);
 
-  // Close dropdown on click outside
+  // Close dropdowns on click outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setCategoryDropdownOpen(false);
       }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
+      }
     };
-    if (categoryDropdownOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
+    document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [categoryDropdownOpen]);
+  }, []);
 
   const fetchCounts = async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -119,11 +122,11 @@ const Header = () => {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-emerald-600 dark:bg-emerald-950 text-white border-b border-emerald-500/30 shadow-md">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16 gap-4">
+          <div className="flex items-center justify-between h-16 gap-3">
 
             {/* Left: Hamburger & Logo */}
-            <div className="flex items-center gap-3 relative" ref={dropdownRef}>
-              {/* Three lines menu icon (Hamburger) */}
+            <div className="flex items-center gap-2 sm:gap-3 relative" ref={dropdownRef}>
+              {/* Categories Menu Button */}
               <button
                 onClick={() => setCategoryDropdownOpen(!categoryDropdownOpen)}
                 onMouseEnter={() => setCategoryDropdownOpen(true)}
@@ -140,9 +143,9 @@ const Header = () => {
               />
 
               {/* Logo */}
-              <Link to="/" className="flex items-center gap-2">
-                <img src="/n logo.png" alt="Justice Markets Kenya" className="h-9 w-9 object-contain" />
-                <span className="text-xs sm:text-base font-black tracking-tighter uppercase leading-none text-white">
+              <Link to="/" className="flex items-center gap-1.5 sm:gap-2">
+                <img src="/n logo.png" alt="Justice Markets Kenya" className="h-8 w-8 sm:h-9 sm:w-9 object-contain" />
+                <span className="text-[11px] sm:text-base font-black tracking-tighter uppercase leading-none text-white">
                   Justice Markets <span className="text-emerald-300">Kenya</span>
                 </span>
               </Link>
@@ -161,9 +164,12 @@ const Header = () => {
             </form>
 
             {/* Right: Navigation Links & Actions */}
-            <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3">
               <Link to="/catalogue" className="hidden lg:inline-block text-xs font-bold uppercase tracking-wider hover:text-emerald-200 transition-colors">
                 Market
+              </Link>
+              <Link to="/market-trends" className="hidden lg:inline-block text-xs font-bold uppercase tracking-wider hover:text-emerald-200 transition-colors">
+                Trends
               </Link>
               <Link to="/help-support" className="hidden lg:inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider hover:text-emerald-200 transition-colors">
                 <HelpCircle className="w-3.5 h-3.5" /> Support
@@ -171,7 +177,7 @@ const Header = () => {
 
               {/* Sign In | Registration */}
               {isAuthenticated ? (
-                <div className="flex items-center gap-2">
+                <div className="hidden sm:flex items-center gap-2">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -184,37 +190,101 @@ const Header = () => {
                     variant="ghost"
                     size="icon"
                     onClick={() => setShowLogoutConfirm(true)}
-                    className="text-white hover:bg-emerald-700"
+                    className="text-white hover:bg-emerald-700 h-8 w-8"
                   >
                     <LogOut className="w-4 h-4" />
                   </Button>
                 </div>
               ) : (
-                <Link to="/auth" className="text-xs font-bold whitespace-nowrap hover:text-emerald-200 transition-colors">
-                  Sign in <span className="opacity-60 mx-1">|</span> Registration
-                </Link>
+                <div className="hidden sm:flex items-center text-xs font-bold whitespace-nowrap">
+                  <Link to="/auth" className="hover:text-emerald-200 transition-colors">Sign in</Link>
+                  <span className="opacity-60 mx-1">|</span>
+                  <Link to="/auth?mode=register" className="hover:text-emerald-200 transition-colors">Registration</Link>
+                </div>
               )}
 
               {/* Sell / Buy Button */}
               <Link to="/catalogue">
-                <Button className="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs uppercase px-4 py-2 rounded-full shadow-md transition-transform hover:scale-105">
+                <Button className="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs uppercase px-3 sm:px-4 py-2 rounded-full shadow-md transition-transform hover:scale-105">
                   Sell / Buy
                 </Button>
               </Link>
 
-              {/* Dark Mode Toggle */}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setDarkMode(!darkMode)}
-                className="text-white hover:bg-emerald-700 h-8 w-8"
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2 rounded-xl bg-emerald-700/50 hover:bg-emerald-500 text-white transition-all flex items-center justify-center"
+                aria-label="Mobile Menu"
               >
-                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </Button>
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
 
           </div>
         </div>
+
+        {/* Mobile Floating Tile Menu */}
+        {mobileMenuOpen && (
+          <div ref={mobileMenuRef} className="lg:hidden absolute top-16 right-4 w-72 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white rounded-2xl shadow-2xl border-2 border-emerald-300 dark:border-emerald-500/30 p-3 space-y-1 z-50 animate-fade-in">
+            <div className="p-2 border-b border-zinc-100 dark:border-zinc-800">
+              <form onSubmit={handleSearch} className="flex items-center bg-zinc-100 dark:bg-zinc-800 rounded-full px-3 py-1.5">
+                <Search className="w-3.5 h-3.5 text-zinc-400 mr-2 shrink-0" />
+                <input
+                  type="text"
+                  placeholder="Search market..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-transparent text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none"
+                />
+              </form>
+            </div>
+
+            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-zinc-800 text-xs font-bold transition-colors">
+              <span>Home</span> 🏠
+            </Link>
+            <Link to="/catalogue" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-zinc-800 text-xs font-bold transition-colors">
+              <span>Market & All Ads</span> 🛒
+            </Link>
+            <Link to="/market-trends" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-zinc-800 text-xs font-bold transition-colors">
+              <span>Market Trends Scout</span> 📊
+            </Link>
+            <Link to="/help-support" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-zinc-800 text-xs font-bold transition-colors">
+              <span>Support & FAQs</span> 💬
+            </Link>
+
+            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 space-y-1.5">
+              <p className="text-[10px] font-black uppercase text-zinc-400 px-2">Direct Portals</p>
+              <div className="grid grid-cols-3 gap-1">
+                <Button size="sm" onClick={() => { navigate('/admin-portal'); setMobileMenuOpen(false); }} className="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold h-8">
+                  👑 Admin
+                </Button>
+                <Button size="sm" onClick={() => { navigate('/vendor-portal'); setMobileMenuOpen(false); }} className="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold h-8">
+                  🏪 Vendor
+                </Button>
+                <Button size="sm" onClick={() => { navigate('/buyer-portal'); setMobileMenuOpen(false); }} className="bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold h-8">
+                  🛒 Buyer
+                </Button>
+              </div>
+            </div>
+
+            {!isAuthenticated ? (
+              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex gap-2">
+                <Button size="sm" onClick={() => { navigate('/auth'); setMobileMenuOpen(false); }} className="flex-1 bg-zinc-900 text-white hover:bg-zinc-800 font-bold text-xs h-9">
+                  Sign In
+                </Button>
+                <Button size="sm" onClick={() => { navigate('/auth?mode=register'); setMobileMenuOpen(false); }} className="flex-1 bg-amber-400 text-zinc-950 hover:bg-amber-300 font-bold text-xs h-9">
+                  Register
+                </Button>
+              </div>
+            ) : (
+              <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                <Button size="sm" onClick={() => { setShowLogoutConfirm(true); setMobileMenuOpen(false); }} className="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs h-9">
+                  Sign Out
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
       </header>
 
       <LogoutConfirmModal
