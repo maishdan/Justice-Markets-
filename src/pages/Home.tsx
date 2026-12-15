@@ -399,24 +399,24 @@ const Home = () => {
       <section className="container mx-auto px-4 py-4">
         <form
           onSubmit={handleSearchSubmit}
-          className="p-3 sm:p-4 rounded-2xl sm:rounded-full bg-white border-2 border-emerald-300 shadow-[0_10px_30px_rgba(16,185,129,0.15)] max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-3"
+          className="p-3 sm:p-4 rounded-3xl md:rounded-full bg-white border-2 border-emerald-300 shadow-[0_10px_30px_rgba(16,185,129,0.15)] max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-3 w-full"
         >
           <div className="relative flex-1 w-full flex items-center pl-3">
             <Search className="w-5 h-5 text-emerald-600 shrink-0 mr-2" />
             <input
               type="text"
-              placeholder="Search products, cars (e.g. Toyota Fielder), electronics, services..."
+              placeholder="Search products, cars, electronics, services..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-transparent border-none text-zinc-900 placeholder-zinc-400 focus:outline-none text-sm font-medium"
             />
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
             <select
               value={selectedLocation}
               onChange={(e) => setSelectedLocation(e.target.value)}
-              className="bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-xl sm:rounded-full px-4 py-3 focus:outline-none cursor-pointer"
+              className="w-full sm:w-auto bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-2xl md:rounded-full px-4 py-3 focus:outline-none cursor-pointer"
             >
               <option value="All Kenya">📍 All Kenya</option>
               <option value="Nairobi">Nairobi</option>
@@ -428,7 +428,7 @@ const Home = () => {
 
             <Button
               type="submit"
-              className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-8 py-3 rounded-xl sm:rounded-full shadow-md gap-2 shrink-0"
+              className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-8 py-3 rounded-2xl md:rounded-full shadow-md gap-2 shrink-0"
             >
               <Search className="w-4 h-4" /> Search
             </Button>

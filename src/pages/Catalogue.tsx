@@ -169,30 +169,33 @@ const Catalogue = () => {
           </p>
 
           {/* Search Console */}
-          <div className="max-w-3xl mx-auto bg-white border-2 border-emerald-300 rounded-full p-2.5 shadow-lg flex flex-col sm:flex-row items-center gap-2">
+          <div className="max-w-3xl mx-auto bg-white border-2 border-emerald-300 rounded-3xl md:rounded-full p-2.5 sm:p-3 shadow-lg flex flex-col md:flex-row items-center gap-2.5 w-full">
             <div className="relative flex-1 w-full flex items-center pl-3">
               <Search className="w-4 h-4 text-emerald-700 mr-2 shrink-0" />
               <Input
                 placeholder="Search cars, electronics, property..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="border-none bg-transparent text-xs font-semibold focus-visible:ring-0"
+                className="border-none bg-transparent text-xs font-semibold focus-visible:ring-0 w-full"
               />
             </div>
-            <select
-              value={selectedLocation}
-              onChange={(e) => setSelectedLocation(e.target.value)}
-              className="bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-full px-4 py-2.5 focus:outline-none cursor-pointer"
-            >
-              <option value="All Kenya">📍 All Kenya</option>
-              <option value="Nairobi">Nairobi</option>
-              <option value="Mombasa">Mombasa</option>
-              <option value="Kisii">Kisii</option>
-              <option value="Nyeri">Nyeri</option>
-            </select>
-            <Button className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-8 py-2.5 rounded-full shadow-sm">
-              Search
-            </Button>
+            <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
+              <select
+                value={selectedLocation}
+                onChange={(e) => setSelectedLocation(e.target.value)}
+                className="w-full sm:w-auto bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-2xl md:rounded-full px-4 py-3 focus:outline-none cursor-pointer"
+              >
+                <option value="All Kenya">📍 All Kenya</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Kisii">Kisii</option>
+                <option value="Nyeri">Nyeri</option>
+              </select>
+              <Button className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-8 py-3 rounded-2xl md:rounded-full shadow-sm shrink-0">
+                Search
+              </Button>
+            </div>
+          </div>
           </div>
         </div>
       </div>
