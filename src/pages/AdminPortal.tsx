@@ -5,11 +5,19 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
   LayoutDashboard, ShoppingCart, Package, BarChart3, Users, Settings,
-  Bell, MessageSquare, Globe, LogOut, Store, Home, ShieldAlert, TrendingUp,
+  Bell, MessageSquare, Globe, LogOut, Home, ShieldAlert, TrendingUp,
   Search, FileText, CreditCard, Tag, Shield, Activity, Database, CheckCircle, Layers, Wrench
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+
+// Inline Store Icon fallback to ensure zero reference errors
+const StoreIcon = (props: any) => (
+  <svg {...props} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+    <path d="M9 22V12h6v10" />
+  </svg>
+);
 
 export default function AdminPortal() {
   const navigate = useNavigate();
@@ -70,7 +78,7 @@ export default function AdminPortal() {
             <BarChart3 className="w-4 h-4" /> Analytics & Trends
           </div>
           <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
-            <Store className="w-4 h-4" /> Vendor Center
+            <StoreIcon className="w-4 h-4" /> Vendor Center
           </div>
           <div onClick={() => navigate('/buyer-portal')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <ShoppingCart className="w-4 h-4" /> Buyer Portal
@@ -151,7 +159,7 @@ export default function AdminPortal() {
 
             {/* View Storefront Link */}
             <button onClick={() => navigate('/catalogue')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors hidden sm:flex items-center gap-1.5 text-xs font-bold" title="View Storefront">
-              <Store className="w-4 h-4" /> <span className="hidden lg:inline">Storefront</span>
+              <StoreIcon className="w-4 h-4" /> <span className="hidden lg:inline">Storefront</span>
             </button>
 
             {/* Admin Role Badge */}

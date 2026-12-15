@@ -191,14 +191,14 @@ const Auth = () => {
       <div className="absolute inset-0 bg-black/35 backdrop-blur-[1px]" />
 
       <div
-        className={`rounded-3xl border-2 border-emerald-400 shadow-[0_0_40px_rgba(16,185,129,0.35)] backdrop-blur-2xl bg-white/95 max-w-4xl w-full min-h-[620px] md:max-h-[92vh] overflow-hidden relative transition-all duration-700 z-10 my-auto ${
+        className={`rounded-3xl border-2 border-emerald-400 shadow-[0_0_40px_rgba(16,185,129,0.35)] backdrop-blur-2xl bg-white/95 max-w-4xl w-full h-auto md:min-h-[600px] md:max-h-[92vh] overflow-hidden relative transition-all duration-700 z-10 my-auto ${
           isSignUp ? "auth-panel-active" : ""
         }`}
       >
         {/* Sign In Form */}
-        <div className="auth-form-container sign-in-container absolute top-0 left-0 w-full md:w-1/2 h-full flex items-center justify-center z-20 transition-all duration-700 overflow-y-auto">
-          <form onSubmit={handleLogin} className="bg-transparent rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4 w-full max-w-md mx-auto my-auto">
-            <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-emerald-700">Sign In</h1>
+        <div className="auth-form-container sign-in-container absolute top-0 left-0 w-full md:w-1/2 h-full flex items-center justify-center z-20 transition-all duration-700 overflow-y-auto py-3 md:py-0">
+          <form onSubmit={handleLogin} className="bg-transparent rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center text-center space-y-2.5 w-full max-w-md mx-auto my-auto">
+            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-emerald-700 mb-1">Sign In</h1>
 
             <Input
               type="email"
@@ -206,7 +206,7 @@ const Auth = () => {
               id="login-username"
               autoComplete="username"
               placeholder="Email Address"
-              className="h-12 px-4 bg-white border-2 border-emerald-300 focus:border-emerald-600 text-zinc-950 font-bold placeholder:text-zinc-500 text-sm rounded-xl shadow-sm"
+              className="h-10 px-3 bg-white border-2 border-emerald-300 focus:border-emerald-600 text-zinc-950 font-bold placeholder:text-zinc-500 text-xs rounded-xl shadow-sm"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -219,7 +219,7 @@ const Auth = () => {
                 id="current-password"
                 autoComplete="current-password"
                 placeholder="Password"
-                className="h-12 px-4 bg-white border-2 border-emerald-300 focus:border-emerald-600 text-zinc-950 font-bold placeholder:text-zinc-500 text-sm rounded-xl pr-10 shadow-sm"
+                className="h-10 px-3 bg-white border-2 border-emerald-300 focus:border-emerald-600 text-zinc-950 font-bold placeholder:text-zinc-500 text-xs rounded-xl pr-10 shadow-sm"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -230,52 +230,52 @@ const Auth = () => {
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-800 transition-colors"
                 aria-label={showLoginPassword ? "Hide password" : "Show password"}
               >
-                {showLoginPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
 
-            <Link to="/reset-password" id="forgot-password-link" className="text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors">
+            <Link to="/reset-password" id="forgot-password-link" className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 transition-colors">
               Forgot Password?
             </Link>
 
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base py-6 rounded-xl shadow-lg uppercase tracking-wider transition-all duration-200"
+              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-4 rounded-xl shadow-md uppercase tracking-wider transition-all duration-200"
             >
               Access Portal
             </Button>
 
             {/* Developer Quick-Access Portals */}
-            <div className="w-full pt-4 border-t border-emerald-200 mt-2 space-y-2">
-              <p className="text-[10px] font-black uppercase text-zinc-500 tracking-wider">Developer Direct Portal Access</p>
-              <div className="grid grid-cols-3 gap-1.5">
+            <div className="w-full pt-2 border-t border-emerald-200 mt-1 space-y-1.5">
+              <p className="text-[9px] font-black uppercase text-zinc-500 tracking-wider">Developer Direct Portal Access</p>
+              <div className="grid grid-cols-3 gap-1">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => navigate('/admin-portal')}
-                  className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-black uppercase rounded-lg py-1.5 h-8"
+                  className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-black uppercase rounded-lg py-1 h-7"
                 >
-                  👑 Admin
+                  Admin
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => navigate('/vendor-portal')}
-                  className="bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-300 text-[10px] font-black uppercase rounded-lg py-1.5 h-8"
+                  className="bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-300 text-[10px] font-black uppercase rounded-lg py-1 h-7"
                 >
-                  🏪 Vendor
+                  Vendor
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => navigate('/buyer-portal')}
-                  className="bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-300 text-[10px] font-black uppercase rounded-lg py-1.5 h-8"
+                  className="bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-300 text-[10px] font-black uppercase rounded-lg py-1 h-7"
                 >
-                  🛒 Buyer
+                  Buyer
                 </Button>
               </div>
             </div>
