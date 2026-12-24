@@ -1,14 +1,39 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   ShoppingCart, Heart, Package, Globe, Shield, Clock, Search, ExternalLink
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function BuyerPortal() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [stats, setStats] = useState({
+    activeOrders: 0,
+    wishlistItems: 0,
+  });
+
+  useEffect(() => {
+    if (!user?.id) return;
+
+    const fetchStats = async () => {
+      const [orders, wishlist] = await Promise.all([
+        supabase.from("sales").select("id").eq("customer_id", user.id),
+        supabase.from("wishlist").select("id").eq("user_id", user.id),
+      ]);
+
+      setStats({
+        activeOrders: orders.data?.length || 0,
+        wishlistItems: wishlist.data?.length || 0,
+      });
+    };
+
+    void fetchStats();
+  }, [user?.id]);
 
   return (
     <div className="min-h-screen bg-[#131c2e] text-[#e8eefc] flex font-sans select-none">
@@ -52,15 +77,6 @@ export default function BuyerPortal() {
           </div>
         </div>
 
-        <div className="text-xs font-bold text-[#8b97b3] mb-3 px-2 uppercase tracking-wider">Quick Switch</div>
-        <div className="space-y-1">
-          <div onClick={() => navigate('/admin-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
-            👑 Admin Portal
-          </div>
-          <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
-            🏪 Vendor Center
-          </div>
-        </div>
       </aside>
 
       {/* MAIN AREA */}
@@ -78,6 +94,9 @@ export default function BuyerPortal() {
           <div className="flex items-center gap-2">
             <Button size="sm" onClick={() => navigate('/catalogue')} className="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl gap-1">
               <Search className="w-4 h-4" /> Explore Marketplace
+            </Button>
+            <Button size="sm" onClick={() => navigate('/vendor-portal')} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl gap-1">
+              🏪 Sell
             </Button>
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center font-bold text-xs text-white ml-2">
               BY
@@ -97,11 +116,11 @@ export default function BuyerPortal() {
               </div>
               <div className="mt-4 flex gap-6">
                 <div>
-                  <div className="text-xl font-black text-white">3</div>
+                  <div className="text-xl font-black text-white">{stats.activeOrders}</div>
                   <div className="text-[10px] text-white/80 font-bold uppercase">Active Orders</div>
                 </div>
                 <div>
-                  <div className="text-xl font-black text-white">8</div>
+                  <div className="text-xl font-black text-white">{stats.wishlistItems}</div>
                   <div className="text-[10px] text-white/80 font-bold uppercase">Wishlist Items</div>
                 </div>
               </div>

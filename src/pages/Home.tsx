@@ -23,6 +23,7 @@ import BrandMarquee from "@/components/BrandMarquee";
 import { getCurrentSale } from "@/lib/currentSale";
 import logo from "@/assets/logo.png";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import SmartSearchBox from "@/components/SmartSearchBox";
 import { useToast } from "@/hooks/use-toast";
 import ParticleNetwork from "@/components/ParticleNetwork";
 
@@ -248,7 +249,28 @@ const Home = () => {
       .eq("status", "available")
       .order("created_at", { ascending: false })
       .limit(8);
-    if (featuredData) setFeaturedCars(featuredData);
+    const { data: marketplaceFeatured } = await (supabase as any)
+      .from("marketplace_listings")
+      .select("*")
+      .eq("status", "approved")
+      .order("is_featured", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(8);
+
+    const normalizedMarketplace = (marketplaceFeatured || []).map((listing: any) => ({
+      id: listing.id,
+      make: listing.listing_type,
+      model: listing.title,
+      year: new Date(listing.created_at).getFullYear(),
+      price: listing.price,
+      yard_location: listing.location,
+      images: Array.isArray(listing.images) ? listing.images : [],
+      is_featured: listing.is_featured,
+      marketplace_category: listing.category,
+      contact_whatsapp: listing.contact_whatsapp,
+    }));
+
+    setFeaturedCars([...(featuredData || []), ...normalizedMarketplace].slice(0, 8));
 
     const { data: available } = await supabase
       .from("cars")
@@ -265,10 +287,9 @@ const Home = () => {
     return imageArray[0] || "/placeholder.svg";
   };
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/catalogue?search=${encodeURIComponent(searchQuery)}`);
+  const handleSearchSubmit = (submittedValue = searchQuery) => {
+    if (submittedValue.trim()) {
+      navigate(`/catalogue?search=${encodeURIComponent(submittedValue)}`);
     } else {
       navigate("/catalogue");
     }
@@ -397,26 +418,18 @@ const Home = () => {
 
       {/* SEARCH CONSOLE */}
       <section className="container mx-auto px-4 py-4">
-        <form
-          onSubmit={handleSearchSubmit}
-          className="p-3 sm:p-4 rounded-3xl md:rounded-full bg-white border-2 border-emerald-300 shadow-[0_10px_30px_rgba(16,185,129,0.15)] max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-3 w-full"
-        >
-          <div className="relative flex-1 w-full flex items-center pl-3">
-            <Search className="w-5 h-5 text-emerald-600 shrink-0 mr-2" />
-            <input
-              type="text"
-              placeholder="Search products, cars, electronics, services..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent border-none text-zinc-900 placeholder-zinc-400 focus:outline-none text-sm font-medium"
-            />
-          </div>
-
+        <div className="p-2 rounded-full bg-white border-2 border-emerald-300 shadow-[0_8px_24px_rgba(16,185,129,0.12)] max-w-xl mx-auto flex flex-col md:flex-row items-center gap-2 w-full">
+          <SmartSearchBox
+            value={searchQuery}
+            onChange={setSearchQuery}
+            onSubmit={handleSearchSubmit}
+            compact
+          />
           <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
             <select
               value={selectedLocation}
               onChange={(e) => setSelectedLocation(e.target.value)}
-              className="w-full sm:w-auto bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-2xl md:rounded-full px-4 py-3 focus:outline-none cursor-pointer"
+              className="w-full sm:w-auto bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-full px-3 py-2 focus:outline-none cursor-pointer"
             >
               <option value="All Kenya">📍 All Kenya</option>
               <option value="Nairobi">Nairobi</option>
@@ -427,13 +440,14 @@ const Home = () => {
             </select>
 
             <Button
-              type="submit"
-              className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-8 py-3 rounded-2xl md:rounded-full shadow-md gap-2 shrink-0"
+              type="button"
+              onClick={handleSearchSubmit}
+              className="w-full sm:w-auto h-9 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-5 rounded-full shadow-md gap-2 shrink-0"
             >
               <Search className="w-4 h-4" /> Search
             </Button>
           </div>
-        </form>
+        </div>
       </section>
 
       {/* ACTION BUTTONS ROW (Market Trends, Apply for job, How to sell, How to buy) */}
@@ -576,7 +590,9 @@ const Home = () => {
             {featuredCars.map((car) => (
               <div
                 key={car.id}
-                onClick={() => navigate(`/car/${car.id}`)}
+                onClick={() => car.marketplace_category
+                  ? navigate(`/catalogue?category=${encodeURIComponent(car.marketplace_category)}`)
+                  : navigate(`/car/${car.id}`)}
                 className="group cursor-pointer bg-white border-2 border-emerald-300 hover:border-amber-400 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 shadow-md hover:shadow-xl flex flex-col relative"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
@@ -603,7 +619,8 @@ const Home = () => {
                       size="sm"
                       onClick={(e) => {
                         e.stopPropagation();
-                        window.open(`https://wa.me/254751555544?text=Hi%20Justice%20Markets,%20I'm%20interested%20in%20${encodeURIComponent(car.make + ' ' + car.model)}`, '_blank');
+                        const phone = car.contact_whatsapp || "254751555544";
+                        window.open(`https://wa.me/${phone}?text=Hi%20Justice%20Markets,%20I'm%20interested%20in%20${encodeURIComponent(car.make + ' ' + car.model)}`, '_blank');
                       }}
                       className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-9 rounded-xl"
                     >

@@ -3,11 +3,11 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import LoadingScreen from "./LoadingScreen";
 import { SuspendedUserModal } from "./SuspendedUserModal";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase } from "@/integrations/supabase/client";
 
 interface ProtectedRouteProps {
   children: ReactNode;
-  requiredRole?: "admin" | "customer" | "staff";
+  requiredRole?: "admin" | "customer" | "vendor" | "staff";
 }
 
 const ADMIN_EMAILS = ["daniwesttechnologies@gmail.com", "justicevincentt@gmail.com"];
@@ -39,7 +39,7 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
 
   const checkAccountStatus = async (userId: string) => {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await authSupabase
         .from("profiles")
         .select("account_status, suspended_reason, suspended_at")
         .eq("user_id", userId)
@@ -86,7 +86,7 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
   // Determine effective role category for access control
   const STAFF_ROLES = ["staff", "hr_manager", "hr_staff", "sales_manager", "sales_rep", "marketing_manager", "marketing_staff", "operations_manager", "ceo", "system_administrator"];
   const isStaffRole = STAFF_ROLES.includes(userRole);
-  const effectiveRole = isAdminEmail ? "admin" : userRole === "admin" ? "admin" : isStaffRole ? "staff" : "customer";
+  const effectiveRole = isAdminEmail ? "admin" : userRole === "admin" ? "admin" : userRole === "vendor" ? "vendor" : isStaffRole ? "staff" : "customer";
 
   // Check if customer account is suspended or blocked
   if (effectiveRole === "customer" && (accountStatus === "suspended" || accountStatus === "blocked")) {
@@ -110,7 +110,13 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
   }
 
   if (requiredRole && effectiveRole !== requiredRole) {
-    const dest = effectiveRole === "admin" ? "/admin-dashboard" : effectiveRole === "staff" ? "/staff-dashboard" : "/customer-dashboard";
+    const dest = effectiveRole === "admin"
+      ? "/admin-dashboard"
+      : effectiveRole === "staff"
+        ? "/staff-dashboard"
+        : effectiveRole === "vendor"
+          ? "/vendor-portal"
+          : "/buyer-portal";
     return <Navigate to={dest} replace />;
   }
 

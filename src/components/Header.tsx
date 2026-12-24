@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { LogoutConfirmModal } from "./LogoutConfirmModal";
 import { CategoryDropdown } from "./CategoryDropdown";
+import SmartSearchBox from "@/components/SmartSearchBox";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -152,16 +153,17 @@ const Header = () => {
             </div>
 
             {/* Center: Search Bar */}
-            <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md items-center bg-white dark:bg-zinc-900 rounded-full px-4 py-1.5 shadow-inner">
-              <Search className="w-4 h-4 text-zinc-400 mr-2 shrink-0" />
-              <input
-                type="text"
-                placeholder="Search in Cars, Products, Properties..."
+            <div className="hidden md:flex flex-1 max-w-sm">
+              <SmartSearchBox
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none"
+                onChange={setSearchQuery}
+                onSubmit={(submittedValue) => {
+                  if (submittedValue.trim()) navigate(`/catalogue?search=${encodeURIComponent(submittedValue)}`);
+                }}
+                placeholder="Search cars, products, properties..."
+                compact
               />
-            </form>
+            </div>
 
             {/* Right: Navigation Links & Actions */}
             <div className="flex items-center gap-2 sm:gap-3">
@@ -227,16 +229,18 @@ const Header = () => {
         {mobileMenuOpen && (
           <div ref={mobileMenuRef} className="lg:hidden absolute top-16 right-4 w-72 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white rounded-2xl shadow-2xl border-2 border-emerald-300 dark:border-emerald-500/30 p-3 space-y-1 z-50 animate-fade-in">
             <div className="p-2 border-b border-zinc-100 dark:border-zinc-800">
-              <form onSubmit={handleSearch} className="flex items-center bg-zinc-100 dark:bg-zinc-800 rounded-full px-3 py-1.5">
-                <Search className="w-3.5 h-3.5 text-zinc-400 mr-2 shrink-0" />
-                <input
-                  type="text"
-                  placeholder="Search market..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-transparent text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none"
-                />
-              </form>
+              <SmartSearchBox
+                value={searchQuery}
+                onChange={setSearchQuery}
+                onSubmit={(submittedValue) => {
+                  if (submittedValue.trim()) {
+                    setMobileMenuOpen(false);
+                    navigate(`/catalogue?search=${encodeURIComponent(submittedValue)}`);
+                  }
+                }}
+                placeholder="Search market..."
+                compact
+              />
             </div>
 
             <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-zinc-800 text-xs font-bold transition-colors">

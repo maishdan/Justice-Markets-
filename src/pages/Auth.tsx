@@ -111,16 +111,35 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const { error } = await authSupabase.auth.signInWithPassword({
+      const { data: sessionData, error } = await authSupabase.auth.signInWithPassword({
         email,
         password
       });
       if (error) throw error;
+
+      const userId = sessionData.user?.id;
+      if (!userId) throw new Error("Unable to identify signed-in user.");
+
+      const [{ data: roleRows, error: roleError }, { data: profile, error: profileError }] = await Promise.all([
+        authSupabase.from("user_roles").select("role").eq("user_id", userId),
+        authSupabase.from("profiles").select("account_type").eq("user_id", userId).maybeSingle(),
+      ]);
+
+      if (roleError) throw roleError;
+      if (profileError) throw profileError;
+
+      const roles = (roleRows || []).map((row) => row.role);
+      const destination = roles.includes("admin")
+        ? "/admin-portal"
+        : roles.includes("vendor") || profile?.account_type === "vendor"
+          ? "/vendor-portal"
+          : "/buyer-portal";
+
       toast({
         title: "Welcome Back! 👋",
         description: "Successfully signed in to Justice Markets Kenya.",
       });
-      navigate("/");
+      navigate(destination, { replace: true });
     } catch (err: any) {
       toast({
         title: "Sign In Error",
@@ -246,39 +265,6 @@ const Auth = () => {
               Access Portal
             </Button>
 
-            {/* Developer Quick-Access Portals */}
-            <div className="w-full pt-2 border-t border-emerald-200 mt-1 space-y-1.5">
-              <p className="text-[9px] font-black uppercase text-zinc-500 tracking-wider">Developer Direct Portal Access</p>
-              <div className="grid grid-cols-3 gap-1">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => navigate('/admin-portal')}
-                  className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300 text-[10px] font-black uppercase rounded-lg py-1 h-7"
-                >
-                  Admin
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => navigate('/vendor-portal')}
-                  className="bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-300 text-[10px] font-black uppercase rounded-lg py-1 h-7"
-                >
-                  Vendor
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => navigate('/buyer-portal')}
-                  className="bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-300 text-[10px] font-black uppercase rounded-lg py-1 h-7"
-                >
-                  Buyer
-                </Button>
-              </div>
-            </div>
           </form>
         </div>
 

@@ -5,6 +5,30 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Search, Heart, TrendingUp, Sparkles, Award, BarChart2, ShieldCheck, CheckCircle, ChevronRight } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+
+const TREND_COLORS = {
+  demand: "#2563EB",
+  search: "#7C3AED",
+  opportunity: "#12945A",
+  competition: "#F59E0B",
+};
+
+const PUBLIC_TREND_DATA = [
+  { month: "Jan", demand: 62, search: 48, opportunity: 56, competition: 38 },
+  { month: "Feb", demand: 68, search: 55, opportunity: 61, competition: 42 },
+  { month: "Mar", demand: 73, search: 63, opportunity: 66, competition: 45 },
+  { month: "Apr", demand: 78, search: 69, opportunity: 72, competition: 49 },
+  { month: "May", demand: 84, search: 76, opportunity: 79, competition: 52 },
+  { month: "Jun", demand: 91, search: 82, opportunity: 86, competition: 57 },
+];
+
+const CATEGORY_SHARE = [
+  { name: "Vehicles", value: 657, color: "#2563EB" },
+  { name: "Electronics", value: 237, color: "#7C3AED" },
+  { name: "Home & Furniture", value: 165, color: "#12945A" },
+  { name: "Repair & Construction", value: 127, color: "#F59E0B" },
+];
 
 const NICHE_ITEMS = [
   { id: 1, name: "jetour", demand: "High demand", competition: "Low competition", category: "Cars", volume: "20K+/mo", score: "9/10", badge: "Top pick", trend: [30, 45, 40, 60, 75, 85, 95] },
@@ -205,6 +229,87 @@ const MarketTrends = () => {
         <p className="text-xs font-bold text-zinc-500 mb-6">
           Showing {filteredItems.length} / 2.7M+ niches
         </p>
+
+        <section className="mb-14">
+          <div className="mb-6">
+            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-emerald-700">Market intelligence</p>
+            <h2 className="text-2xl md:text-3xl font-black uppercase text-zinc-900 mt-1">Public demand overview</h2>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+            <div className="lg:col-span-3 bg-white rounded-3xl border border-zinc-200 shadow-[0_18px_50px_rgba(15,23,42,0.08)] p-5 md:p-6">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <h3 className="font-black text-zinc-900">Trend growth</h3>
+                  <p className="text-xs text-zinc-500">Demand, searches and opportunity index</p>
+                </div>
+                <div className="hidden sm:flex items-center gap-3 text-[10px] font-bold">
+                  <span className="text-blue-600">● Demand</span>
+                  <span className="text-violet-600">● Search</span>
+                  <span className="text-emerald-600">● Opportunity</span>
+                </div>
+              </div>
+              <div className="h-[290px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={PUBLIC_TREND_DATA} margin={{ top: 12, right: 12, left: -18, bottom: 0 }}>
+                    <CartesianGrid stroke="#EEF2F7" strokeDasharray="4 4" vertical={false} />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
+                    <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #E2E8F0", boxShadow: "0 12px 30px rgba(15,23,42,.12)" }} />
+                    <Line type="monotone" dataKey="demand" name="Demand" stroke={TREND_COLORS.demand} strokeWidth={3} dot={{ r: 3, fill: "#fff", strokeWidth: 2 }} activeDot={{ r: 5 }} />
+                    <Line type="monotone" dataKey="search" name="Search" stroke={TREND_COLORS.search} strokeWidth={3} dot={{ r: 3, fill: "#fff", strokeWidth: 2 }} />
+                    <Line type="monotone" dataKey="opportunity" name="Opportunity" stroke={TREND_COLORS.opportunity} strokeWidth={3} dot={{ r: 3, fill: "#fff", strokeWidth: 2 }} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="lg:col-span-2 bg-white rounded-3xl border border-zinc-200 shadow-[0_18px_50px_rgba(15,23,42,0.08)] p-5 md:p-6">
+              <h3 className="font-black text-zinc-900">Category demand share</h3>
+              <p className="text-xs text-zinc-500 mb-2">Search volume by category (K)</p>
+              <div className="h-[245px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie data={CATEGORY_SHARE} dataKey="value" nameKey="name" innerRadius={58} outerRadius={92} paddingAngle={3} stroke="none">
+                      {CATEGORY_SHARE.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
+                    </Pie>
+                    <Tooltip formatter={(value: number) => [`${value}K`, "Searches"]} contentStyle={{ borderRadius: 12, border: "1px solid #E2E8F0" }} />
+                    <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11 }} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+            <div className="lg:col-span-2 bg-white rounded-3xl border border-zinc-200 shadow-[0_18px_50px_rgba(15,23,42,0.08)] p-5 md:p-6">
+              <h3 className="font-black text-zinc-900">Category activity</h3>
+              <p className="text-xs text-zinc-500 mb-4">Search demand compared with competition</p>
+              <div className="h-[280px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={CATEGORY_SHARE.map((item) => ({ name: item.name, demand: item.value, competition: Math.round(item.value * (item.name === "Vehicles" ? 0.58 : 0.42)) }))} margin={{ top: 8, right: 8, left: -18, bottom: 8 }}>
+                    <CartesianGrid stroke="#EEF2F7" strokeDasharray="4 4" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fontSize: 10, fill: "#64748B" }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: "#64748B" }} axisLine={false} tickLine={false} />
+                    <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #E2E8F0" }} />
+                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Bar dataKey="demand" name="Demand" fill={TREND_COLORS.demand} radius={[7, 7, 0, 0]} maxBarSize={42} />
+                    <Bar dataKey="competition" name="Competition" fill={TREND_COLORS.competition} radius={[7, 7, 0, 0]} maxBarSize={42} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            <div className="bg-gradient-to-br from-violet-600 to-indigo-700 rounded-3xl p-6 text-white shadow-[0_18px_50px_rgba(91,33,182,.22)]">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-violet-200">Opportunity pulse</p>
+              <p className="text-5xl font-black mt-5">86</p>
+              <p className="text-sm text-violet-100 mt-2">Strong marketplace opportunity</p>
+              <div className="mt-8 h-2 bg-white/20 rounded-full overflow-hidden"><div className="h-full w-[86%] bg-amber-400 rounded-full" /></div>
+              <div className="grid grid-cols-2 gap-3 mt-8">
+                <div className="rounded-2xl bg-white/10 p-3"><p className="text-xl font-black">657K</p><p className="text-[10px] text-violet-100">Vehicle demand</p></div>
+                <div className="rounded-2xl bg-white/10 p-3"><p className="text-xl font-black">171</p><p className="text-[10px] text-violet-100">Categories</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Niche Items Grid with Sparkline Trend Graphs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">

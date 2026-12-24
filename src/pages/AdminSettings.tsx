@@ -572,6 +572,10 @@ const AdminSettings = () => {
                 Admin Settings
               </span>
             </CardTitle>
+            <Button variant="outline" onClick={() => navigate("/admin/system-settings")} className="gap-2">
+              <Settings className="h-4 w-4" />
+              System Settings
+            </Button>
             
             {/* Mobile Menu Button */}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>

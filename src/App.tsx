@@ -53,6 +53,7 @@ const RentalCarDetails = lazyWithRetry(() => import("./pages/RentalCarDetails"))
 const AddRentalCar = lazyWithRetry(() => import("./pages/AddRentalCar"));
 const RentalManagement = lazyWithRetry(() => import("./pages/RentalManagement"));
 const AdminSettings = lazyWithRetry(() => import("./pages/AdminSettings"));
+const SystemSettings = lazyWithRetry(() => import("./pages/SystemSettings"));
 const Auth = lazyWithRetry(() => import("./pages/Auth"));
 const ResetPassword = lazyWithRetry(() => import("./pages/ResetPassword"));
 const AdminDashboard = lazyWithRetry(() => import("./pages/AdminDashboard"));
@@ -137,6 +138,10 @@ const MarketTrends = lazyWithRetry(() => import("./pages/MarketTrends"));
 const BuyAndSellGuide = lazyWithRetry(() => import("./pages/BuyAndSellGuide"));
 const AdminPortal = lazyWithRetry(() => import("./pages/AdminPortal"));
 const VendorPortal = lazyWithRetry(() => import("./pages/VendorPortal"));
+const VendorInbox = lazyWithRetry(() => import("./pages/VendorInbox"));
+const VendorMarketTrends = lazyWithRetry(() => import("./pages/VendorMarketTrends"));
+const AdminInbox = lazyWithRetry(() => import("./pages/AdminInbox"));
+const AdminAdsManagement = lazyWithRetry(() => import("./pages/AdminAdsManagement"));
 const BuyerPortal = lazyWithRetry(() => import("./pages/BuyerPortal"));
 
 const queryClient = new QueryClient({
@@ -342,12 +347,10 @@ const AppContent = () => {
           <Route path="/catalogue" element={<Layout><Catalogue /></Layout>} />
           <Route path="/market-trends" element={<Layout><MarketTrends /></Layout>} />
           <Route path="/buy-and-sell-guide" element={<Layout><BuyAndSellGuide /></Layout>} />
-          <Route path="/admin-portal" element={<AdminPortal />} />
-          <Route path="/admin-dashboard" element={<AdminPortal />} />
-          <Route path="/vendor-portal" element={<VendorPortal />} />
-          <Route path="/vendor-dashboard" element={<VendorPortal />} />
-          <Route path="/buyer-portal" element={<BuyerPortal />} />
-          <Route path="/customer-dashboard" element={<BuyerPortal />} />
+          <Route path="/vendor-portal" element={<ProtectedRoute requiredRole="vendor"><VendorPortal /></ProtectedRoute>} />
+          <Route path="/vendor/inbox" element={<ProtectedRoute requiredRole="vendor"><VendorInbox /></ProtectedRoute>} />
+          <Route path="/vendor/trends" element={<ProtectedRoute requiredRole="vendor"><VendorMarketTrends /></ProtectedRoute>} />
+          <Route path="/vendor-dashboard" element={<ProtectedRoute requiredRole="vendor"><VendorPortal /></ProtectedRoute>} />
           <Route path="/motorbikes" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike-catalogue" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike/:id" element={<Layout><MotorbikeDetails /></Layout>} />
@@ -376,11 +379,19 @@ const AppContent = () => {
           <Route path="/auth" element={<Layout><Auth /></Layout>} />
           <Route path="/reset-password" element={<ResetPassword />} />
           
+          <Route
+            path="/admin-portal"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminPortal />
+              </ProtectedRoute>
+            }
+          />
           <Route 
             path="/admin-dashboard" 
             element={
               <ProtectedRoute requiredRole="admin">
-                <AdminDashboard />
+                <AdminPortal />
               </ProtectedRoute>
             } 
           />
@@ -392,11 +403,19 @@ const AppContent = () => {
               </ProtectedRoute>
             } 
           />
+          <Route
+            path="/buyer-portal"
+            element={
+              <ProtectedRoute requiredRole="customer">
+                <BuyerPortal />
+              </ProtectedRoute>
+            }
+          />
           <Route 
             path="/customer-dashboard" 
             element={
               <ProtectedRoute requiredRole="customer">
-                <CustomerDashboard />
+                <BuyerPortal />
               </ProtectedRoute>
             } 
           />
@@ -603,9 +622,25 @@ const AppContent = () => {
             path="/admin/settings" 
             element={
               <ProtectedRoute requiredRole="admin">
-                <AdminSettings />
+                <AdminPortal><AdminSettings /></AdminPortal>
               </ProtectedRoute>
             } 
+          />
+          <Route
+            path="/admin/profile"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminPortal><AdminSettings /></AdminPortal>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/system-settings"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminPortal><SystemSettings /></AdminPortal>
+              </ProtectedRoute>
+            }
           />
           <Route 
             path="/admin/social-engagement" 
@@ -643,9 +678,25 @@ const AppContent = () => {
             path="/admin/messages" 
             element={
               <ProtectedRoute requiredRole="admin">
-                <AdminMessages />
+                <AdminPortal><AdminInbox embedded /></AdminPortal>
               </ProtectedRoute>
             } 
+          />
+          <Route
+            path="/admin/inbox"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminPortal><AdminInbox embedded /></AdminPortal>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/ads"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminPortal><AdminAdsManagement embedded /></AdminPortal>
+              </ProtectedRoute>
+            }
           />
           <Route 
             path="/admin/notes" 

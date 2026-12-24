@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { LogoutConfirmModal } from "@/components/LogoutConfirmModal";
+import { ChevronDown, User } from "lucide-react";
 
 // Inline Store Icon fallback to ensure zero reference errors
 const StoreIcon = (props: any) => (
@@ -19,16 +21,84 @@ const StoreIcon = (props: any) => (
   </svg>
 );
 
-export default function AdminPortal() {
+export default function AdminPortal({ children }: { children?: ReactNode }) {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeMenu, setActiveMenu] = useState("ecommerce");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [stats, setStats] = useState({
+    vendors: 0,
+    pendingOrders: 0,
+    platformSales: 0,
+    pendingVerifications: 0,
+  });
+  const [pendingListings, setPendingListings] = useState<any[]>([]);
+  const [featuredListingIds, setFeaturedListingIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      const [profiles, sales, pendingOrders, pendingVerifications] = await Promise.all([
+        supabase.from("profiles").select("user_id, account_type"),
+        supabase.from("sales").select("sale_price"),
+        supabase.from("whitelist_orders").select("id").eq("status", "pending"),
+        supabase.from("profiles").select("id").eq("kyc_status", "unverified"),
+      ]);
+
+      const vendors = profiles.data?.filter((profile) =>
+        ["vendor", "seller"].includes(profile.account_type)
+      ).length || 0;
+      const platformSales = sales.data?.reduce((total, sale) => {
+        const value = typeof sale.sale_price === "number"
+          ? sale.sale_price
+          : Number(sale.sale_price || 0);
+        return total + (Number.isFinite(value) ? value : 0);
+      }, 0) || 0;
+
+      setStats({
+        vendors,
+        pendingOrders: pendingOrders.data?.length || 0,
+        platformSales,
+        pendingVerifications: pendingVerifications.data?.length || 0,
+      });
+    };
+
+    void fetchStats();
+    void fetchPendingListings();
+  }, []);
+
+  const fetchPendingListings = async () => {
+    const { data, error } = await (supabase as any)
+      .from("marketplace_listings")
+      .select("*")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false });
+    if (!error) setPendingListings(data || []);
+  };
+
+  const reviewListing = async (id: string, status: "approved" | "rejected") => {
+    const { error } = await (supabase as any)
+      .from("marketplace_listings")
+      .update({
+        status,
+        is_featured: status === "approved" && featuredListingIds.includes(id),
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", id);
+    if (error) {
+      toast({ title: "Review failed", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: status === "approved" ? "Listing approved" : "Listing rejected" });
+    await fetchPendingListings();
+  };
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     toast({ title: "Signed out successfully" });
+    setShowLogoutModal(false);
     navigate("/");
   };
 
@@ -77,11 +147,16 @@ export default function AdminPortal() {
           <div onClick={() => navigate('/market-trends')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <BarChart3 className="w-4 h-4" /> Analytics & Trends
           </div>
-          <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
-            <StoreIcon className="w-4 h-4" /> Vendor Center
+        </div>
+
+        {/* Quick Switch */}
+        <div className="space-y-1 mb-6">
+          <p className="text-[10px] font-black uppercase text-[#8b97b3] px-2 mb-2">Quick Switch</p>
+          <div onClick={() => navigate('/vendor-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
+            🏪 Vendor Center
           </div>
-          <div onClick={() => navigate('/buyer-portal')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
-            <ShoppingCart className="w-4 h-4" /> Buyer Portal
+          <div onClick={() => navigate('/buyer-portal')} className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[#8b97b3] hover:bg-[#1a243b] hover:text-white text-sm cursor-pointer transition-colors">
+            🛒 Buyer Portal
           </div>
         </div>
 
@@ -113,8 +188,14 @@ export default function AdminPortal() {
         {/* System & Administration */}
         <div className="space-y-1 mb-4">
           <p className="text-[10px] font-black uppercase text-[#8b97b3] px-2 mb-2">System & Administration</p>
-          <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+          <div onClick={() => navigate('/admin/settings')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <Settings className="w-4 h-4" /> Global Settings
+          </div>
+          <div onClick={() => navigate('/admin/inbox')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <MessageSquare className="w-4 h-4" /> Messages & Notifications
+          </div>
+          <div onClick={() => navigate('/admin/ads')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Package className="w-4 h-4" /> Ads Management
           </div>
           <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <Shield className="w-4 h-4" /> Roles & Permissions
@@ -152,11 +233,6 @@ export default function AdminPortal() {
           <div className="flex-1" />
 
           <div className="flex items-center gap-2">
-            {/* Home Icon */}
-            <button onClick={() => navigate('/')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors flex items-center gap-1.5 text-xs font-bold" title="Go to Homepage">
-              <Home className="w-4 h-4" /> <span className="hidden lg:inline">Home</span>
-            </button>
-
             {/* View Storefront Link */}
             <button onClick={() => navigate('/catalogue')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors hidden sm:flex items-center gap-1.5 text-xs font-bold" title="View Storefront">
               <StoreIcon className="w-4 h-4" /> <span className="hidden lg:inline">Storefront</span>
@@ -167,32 +243,59 @@ export default function AdminPortal() {
               👑 Super Admin
             </Badge>
 
-            {/* Messages Icon */}
-            <button onClick={() => navigate('/help-support')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors relative" title="Messages">
-              <MessageSquare className="w-5 h-5" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            </button>
-
-            {/* Notifications Icon */}
-            <button onClick={() => {}} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors relative" title="Notifications">
+            {/* Combined Messages & Notifications */}
+            <button onClick={() => navigate('/admin/inbox')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors relative" title="Messages & Notifications">
               <Bell className="w-5 h-5" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-500" />
             </button>
 
             {/* Settings Icon */}
-            <button onClick={() => navigate('/admin-dashboard')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors" title="Settings">
+            <button onClick={() => navigate('/admin/settings')} className="p-2.5 rounded-xl hover:bg-[#1a243b] text-[#8b97b3] hover:text-white transition-colors" title="Settings">
               <Settings className="w-5 h-5" />
             </button>
 
-            {/* Sign Out Button */}
-            <button onClick={handleSignOut} className="px-3 py-2 rounded-xl hover:bg-rose-500/20 text-rose-400 transition-colors flex items-center gap-1.5 font-bold text-xs" title="Sign Out">
-              <LogOut className="w-4 h-4" /> <span className="hidden md:inline">Sign Out</span>
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => setProfileMenuOpen((open) => !open)}
+                className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-[#1a243b] text-[#e8eefc]"
+                title="Admin profile"
+              >
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center"><User className="w-4 h-4" /></div>
+                <ChevronDown className={`w-4 h-4 text-[#8b97b3] transition-transform ${profileMenuOpen ? "rotate-180" : ""}`} />
+              </button>
+              {profileMenuOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#253252] bg-[#182238] shadow-2xl p-2 z-50">
+                  <div className="px-3 py-2 border-b border-[#253252] mb-1">
+                    <p className="text-xs font-bold text-white">Administrator</p>
+                    <p className="text-[10px] text-[#8b97b3]">Admin account</p>
+                  </div>
+                  <button onClick={() => { setProfileMenuOpen(false); navigate('/admin/profile'); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#e8eefc] hover:bg-[#1a243b]">
+                    <User className="w-4 h-4" /> Profile
+                  </button>
+                  <button onClick={() => { setProfileMenuOpen(false); navigate('/admin/settings'); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#e8eefc] hover:bg-[#1a243b]">
+                    <Settings className="w-4 h-4" /> Account settings
+                  </button>
+                  <button onClick={() => { setProfileMenuOpen(false); setShowLogoutModal(true); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-rose-400 hover:bg-rose-500/10">
+                    <LogOut className="w-4 h-4" /> Logout
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
+        <LogoutConfirmModal
+          isOpen={showLogoutModal}
+          onConfirm={handleSignOut}
+          onCancel={() => setShowLogoutModal(false)}
+        />
+
         {/* CONTENT */}
         <div className="p-6 space-y-6 overflow-y-auto">
+          {children ? (
+            <>{children}</>
+          ) : (
+            <>
 
           {/* HERO STATS ROW */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -203,12 +306,12 @@ export default function AdminPortal() {
               </div>
               <div className="mt-4 flex gap-6">
                 <div>
-                  <div className="text-xl font-black text-white">1,420</div>
+                  <div className="text-xl font-black text-white">{stats.vendors.toLocaleString()}</div>
                   <div className="text-[10px] text-white/80 font-bold uppercase">Active Vendors</div>
                 </div>
                 <div>
-                  <div className="text-xl font-black text-white">128</div>
-                  <div className="text-[10px] text-white/80 font-bold uppercase">Orders Today</div>
+                  <div className="text-xl font-black text-white">{stats.pendingOrders.toLocaleString()}</div>
+                  <div className="text-[10px] text-white/80 font-bold uppercase">Pending Orders</div>
                 </div>
               </div>
             </div>
@@ -219,7 +322,7 @@ export default function AdminPortal() {
                 <Badge className="bg-rose-500/20 text-rose-400 border-none text-[10px] font-bold">+23%</Badge>
               </div>
               <div>
-                <div className="text-2xl font-black text-white mt-2">KSh 12.4M</div>
+                <div className="text-2xl font-black text-white mt-2">KSh {stats.platformSales.toLocaleString()}</div>
                 <div className="text-xs text-[#8b97b3] font-medium mt-1">Total Platform Sales</div>
               </div>
             </div>
@@ -230,7 +333,7 @@ export default function AdminPortal() {
                 <Badge className="bg-purple-500/20 text-purple-400 border-none text-[10px] font-bold">KYC Ready</Badge>
               </div>
               <div>
-                <div className="text-2xl font-black text-white mt-2">434</div>
+                <div className="text-2xl font-black text-white mt-2">{stats.pendingVerifications.toLocaleString()}</div>
                 <div className="text-xs text-[#8b97b3] font-medium mt-1">Pending Verifications</div>
               </div>
             </div>
@@ -246,6 +349,49 @@ export default function AdminPortal() {
               </div>
             </div>
           </div>
+
+          {pendingListings.length > 0 && (
+            <section className="bg-[#1a243b] border border-[#253252] rounded-3xl p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-extrabold text-white uppercase tracking-wider">Vendor Listings Pending Approval</h3>
+                <Badge className="bg-amber-500/20 text-amber-400">{pendingListings.length} pending</Badge>
+              </div>
+              <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {pendingListings.map((listing) => (
+                  <article key={listing.id} className="bg-[#131c2e] border border-[#253252] rounded-2xl overflow-hidden">
+                    <div className="aspect-video bg-[#182238]">
+                      {listing.images?.[0] && <img src={listing.images[0]} alt={listing.title} className="w-full h-full object-cover" />}
+                    </div>
+                    <div className="p-4 space-y-3">
+                      <div>
+                        <h4 className="font-bold text-white">{listing.title}</h4>
+                        <p className="text-xs text-[#8b97b3] mt-1">{listing.category} · {listing.listing_type}</p>
+                      </div>
+                      {listing.price != null && <p className="text-sm font-bold text-emerald-400">KSh {Number(listing.price).toLocaleString()}</p>}
+                      {listing.status === "pending" && (
+                        <label className="flex items-center gap-2 text-xs text-[#8b97b3]">
+                          <input
+                            type="checkbox"
+                            checked={featuredListingIds.includes(listing.id)}
+                            onChange={(event) => setFeaturedListingIds((current) =>
+                              event.target.checked
+                                ? [...current, listing.id]
+                                : current.filter((id) => id !== listing.id)
+                            )}
+                          />
+                          Feature on Home page
+                        </label>
+                      )}
+                      <div className="flex gap-2">
+                        <Button onClick={() => void reviewListing(listing.id, "approved")} className="flex-1 bg-emerald-600 hover:bg-emerald-700">Approve</Button>
+                        <Button onClick={() => void reviewListing(listing.id, "rejected")} variant="outline" className="flex-1 border-red-500/50 text-red-400 hover:bg-red-500/10">Reject</Button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* MAIN GRID */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -303,6 +449,12 @@ export default function AdminPortal() {
 
           </div>
 
+            </>
+          )}
+          <footer className="mt-8 border-t border-[#253252] py-5 text-xs text-[#8b97b3] flex flex-wrap items-center justify-between gap-2">
+            <span>Justice Markets Kenya · Admin Console</span>
+            <span>© {new Date().getFullYear()} Justice Markets Kenya</span>
+          </footer>
         </div>
       </main>
     </div>

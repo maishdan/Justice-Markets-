@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
 
 export interface UserProfile {
@@ -18,7 +18,7 @@ export interface UserProfile {
 }
 
 export interface UserRole {
-  role: "admin" | "customer";
+  role: "admin" | "customer" | "vendor";
 }
 
 const ADMIN_EMAILS = ["daniwesttechnologies@gmail.com", "justicevincentt@gmail.com"];
@@ -42,8 +42,8 @@ export const useAuth = () => {
       try {
         const [{ data: profileData, error: profileError }, { data: roleRows, error: rolesError }] =
           await Promise.all([
-            supabase.from("profiles").select("*").eq("user_id", userId).maybeSingle(),
-            supabase.from("user_roles").select("role").eq("user_id", userId),
+            authSupabase.from("profiles").select("*").eq("user_id", userId).maybeSingle(),
+            authSupabase.from("user_roles").select("role").eq("user_id", userId),
           ]);
 
         if (!isMounted) return;
@@ -59,12 +59,13 @@ export const useAuth = () => {
         const roleList = (roleRows || []).map((row) => String(row.role));
         const hasAdminRole =
           ADMIN_EMAILS.includes(userEmail) || roleList.includes("admin") || roleList.includes("staff");
-
-        const resolvedRole: UserRole = { role: hasAdminRole ? "admin" : "customer" };
+        const resolvedRole: UserRole = {
+          role: hasAdminRole ? "admin" : roleList.includes("vendor") ? "vendor" : "customer",
+        };
 
         // Auto-provision role if missing
         if (!roleRows || roleRows.length === 0) {
-          supabase
+          authSupabase
             .from("user_roles")
             .upsert({ user_id: userId, role: resolvedRole.role }, { onConflict: "user_id,role", ignoreDuplicates: true })
             .then(() => {});
@@ -81,7 +82,7 @@ export const useAuth = () => {
             "User";
           const fallbackEmail = sessionUser.email || "";
 
-          const { data: insertedProfile } = await supabase
+          const { data: insertedProfile } = await authSupabase
             .from("profiles")
             .insert({
               user_id: userId,
@@ -123,7 +124,7 @@ export const useAuth = () => {
     };
 
     // Step 1: Restore session from storage FIRST
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    authSupabase.auth.getSession().then(({ data: { session } }) => {
       if (!isMounted) return;
       const sessionUser = session?.user ?? null;
       setUser(sessionUser);
@@ -139,7 +140,7 @@ export const useAuth = () => {
     // Step 2: Listen for SUBSEQUENT auth changes (sign-in, sign-out, token refresh)
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
+    } = authSupabase.auth.onAuthStateChange((event, session) => {
       if (!isMounted) return;
 
       // Skip TOKEN_REFRESHED - no need to re-fetch
@@ -178,7 +179,7 @@ export const useAuth = () => {
 
   const signOut = async () => {
     fetchingForUserRef.current = null;
-    await supabase.auth.signOut();
+    await authSupabase.auth.signOut();
     setUser(null);
     setProfile(null);
     setRole(null);

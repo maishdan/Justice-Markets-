@@ -22,11 +22,11 @@ export const LogoutConfirmModal = ({ isOpen, onConfirm, onCancel }: LogoutConfir
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <Button variant="outline" onClick={onCancel}>
-            No
+          <Button onClick={onCancel} className="bg-emerald-600 hover:bg-emerald-700 text-white">
+            Cancel
           </Button>
           <Button onClick={onConfirm} className="bg-red-600 hover:bg-red-700 text-white">
-            Yes
+            Yes, logout
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

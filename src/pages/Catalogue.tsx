@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
-import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getCurrentSale } from "@/lib/currentSale";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import BrandMarquee from "@/components/BrandMarquee";
+import SmartSearchBox from "@/components/SmartSearchBox";
 
 const CATEGORY_TABS = [
   { id: "all", label: "All Categories" },
@@ -22,6 +22,24 @@ const CATEGORY_TABS = [
   { id: "realestate", label: "Property & Real Estate" },
   { id: "spares", label: "Spare Parts & Rims" },
   { id: "services", label: "Professional Services" },
+  { id: "home", label: "Home, Furniture & Appliances" },
+  { id: "agriculture", label: "Agriculture & Farm Produce" },
+  { id: "beauty", label: "Health, Beauty & Personal Care" },
+  { id: "baby", label: "Baby & Kids" },
+  { id: "sports", label: "Sports, Outdoor & Fitness" },
+  { id: "books", label: "Books, Stationery & Office Supplies" },
+  { id: "food", label: "Food, Beverages & Catering" },
+  { id: "software", label: "Software & Digital Products" },
+  { id: "industrial", label: "Industrial, Tools & Machinery" },
+  { id: "travel", label: "Travel, Tourism & Events" },
+  { id: "music", label: "Music, Art & Entertainment" },
+  { id: "pets", label: "Pet Supplies & Services" },
+  { id: "security", label: "Security & Safety" },
+  { id: "solar", label: "Solar, Energy & Green Tech" },
+  { id: "education", label: "Education, Training & Coaching" },
+  { id: "religious", label: "Religious & Cultural Items" },
+  { id: "opportunities", label: "Networking & Business Opportunities" },
+  { id: "other", label: "Miscellaneous / Others" },
 ];
 
 const DEMO_PRODUCTS: Record<string, any[]> = {
@@ -93,7 +111,7 @@ const Catalogue = () => {
 
       if (searchQuery) {
         const q = searchQuery.trim().replace(/[,()]/g, " ");
-        query = query.or(`make.ilike.%${q}%,model.ilike.%${q}%,description.ilike.%${q}%`);
+        query = query.or(`make.ilike.%${q}%,model.ilike.%${q}%,description.ilike.%${q}%,yard_location.ilike.%${q}%`);
       }
 
       if (selectedLocation !== "All Kenya") {
@@ -109,21 +127,71 @@ const Catalogue = () => {
 
       let items = data || [];
 
-      // If category is not all or cars, combine or return specific demo items if DB doesn't have them
-      if (selectedCategory !== "all" && selectedCategory !== "cars") {
-        const demos = DEMO_PRODUCTS[selectedCategory] || [];
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          return { items: demos.filter(d => d.model.toLowerCase().includes(q) || d.make.toLowerCase().includes(q)), total: demos.length };
-        }
-        return { items: demos, total: demos.length };
+      let listingsQuery = (supabase as any)
+        .from("marketplace_listings")
+        .select("*")
+        .eq("status", "approved");
+
+      if (selectedCategory !== "all") {
+        listingsQuery = listingsQuery.eq("category", selectedCategory);
+      }
+      if (searchQuery) {
+        const q = searchQuery.trim();
+        listingsQuery = listingsQuery.or(
+          `title.ilike.%${q}%,listing_type.ilike.%${q}%,description.ilike.%${q}%,location.ilike.%${q}%,category.ilike.%${q}%`
+        );
+      }
+      if (selectedLocation !== "All Kenya") {
+        listingsQuery = listingsQuery.ilike("location", `%${selectedLocation}%`);
+      }
+      listingsQuery = listingsQuery
+        .order("boost_tier", { ascending: false })
+        .order("boosted_until", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      const { data: listings, error: listingsError } = await listingsQuery;
+      if (listingsError && listingsError.code !== "PGRST205") {
+        throw listingsError;
       }
 
-      return { items, total: count || 0 };
+      const normalizedListings = (listings || []).map((listing: any) => ({
+        id: listing.id,
+        make: listing.listing_type,
+        model: listing.title,
+        year: new Date(listing.created_at).getFullYear(),
+        price: listing.price,
+        yard_location: listing.location,
+        images: listing.images || [],
+        description: listing.description,
+        marketplace_category: listing.category,
+        website_url: listing.website_url,
+        contact_phone: listing.contact_phone,
+        contact_whatsapp: listing.contact_whatsapp,
+        is_featured: false,
+      }));
+
+      if (selectedCategory === "all") {
+        const demos = Object.values(DEMO_PRODUCTS).flat();
+        return { items: [...items, ...normalizedListings, ...demos], total: (count || 0) + normalizedListings.length + demos.length };
+      }
+      if (selectedCategory === "cars") {
+        return { items: [...items, ...normalizedListings], total: (count || 0) + normalizedListings.length };
+      }
+
+      const demos = DEMO_PRODUCTS[selectedCategory] || [];
+      return { items: [...normalizedListings, ...demos], total: normalizedListings.length + demos.length };
     },
   });
 
   const items = marketData?.items || [];
+
+  const trackListingEvent = async (item: any, eventType: "view" | "dm_click" | "phone_click" | "whatsapp_click" | "website_click") => {
+    if (!item.marketplace_category) return;
+    await (supabase as any).from("marketplace_listing_events").insert({
+      listing_id: item.id,
+      event_type: eventType,
+    });
+  };
 
   const toggleWishlist = async (e: any, itemId: string) => {
     e.preventDefault(); e.stopPropagation();
@@ -169,21 +237,18 @@ const Catalogue = () => {
           </p>
 
           {/* Search Console */}
-          <div className="max-w-3xl mx-auto bg-white border-2 border-emerald-300 rounded-3xl md:rounded-full p-2.5 sm:p-3 shadow-lg flex flex-col md:flex-row items-center gap-2.5 w-full">
-            <div className="relative flex-1 w-full flex items-center pl-3">
-              <Search className="w-4 h-4 text-emerald-700 mr-2 shrink-0" />
-              <Input
-                placeholder="Search cars, electronics, property..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="border-none bg-transparent text-xs font-semibold focus-visible:ring-0 w-full"
-              />
-            </div>
+          <div className="max-w-xl mx-auto bg-white border-2 border-emerald-300 rounded-3xl md:rounded-full p-2 shadow-lg flex flex-col md:flex-row items-center gap-2 w-full">
+            <SmartSearchBox
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search anything: cars, phones, property, services..."
+              compact
+            />
             <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
               <select
                 value={selectedLocation}
                 onChange={(e) => setSelectedLocation(e.target.value)}
-                className="w-full sm:w-auto bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-2xl md:rounded-full px-4 py-3 focus:outline-none cursor-pointer"
+                className="w-full sm:w-auto bg-emerald-50 text-xs font-bold text-zinc-800 border border-emerald-200 rounded-full px-3 py-2 focus:outline-none cursor-pointer"
               >
                 <option value="All Kenya">📍 All Kenya</option>
                 <option value="Nairobi">Nairobi</option>
@@ -191,7 +256,7 @@ const Catalogue = () => {
                 <option value="Kisii">Kisii</option>
                 <option value="Nyeri">Nyeri</option>
               </select>
-              <Button className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-8 py-3 rounded-2xl md:rounded-full shadow-sm shrink-0">
+              <Button type="button" onClick={() => setSearchQuery(searchQuery.trim())} className="w-full sm:w-auto h-9 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase px-5 rounded-full shadow-sm shrink-0">
                 Search
               </Button>
             </div>
@@ -263,7 +328,10 @@ const Catalogue = () => {
               return (
                 <div
                   key={item.id}
-                  onClick={() => navigate(`/car/${item.id}`)}
+                  onMouseEnter={() => void trackListingEvent(item, "view")}
+                  onClick={() => {
+                    if (!item.marketplace_category) navigate(`/car/${item.id}`);
+                  }}
                   className="group cursor-pointer bg-white border-2 border-emerald-300 hover:border-amber-400 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 shadow-md hover:shadow-xl flex flex-col relative"
                 >
                   <div className="relative aspect-[16/11] overflow-hidden bg-zinc-100">
@@ -299,6 +367,19 @@ const Catalogue = () => {
                     </div>
                   </div>
 
+                  {imgs.length > 1 && (
+                    <div className="grid grid-cols-5 gap-1 p-1.5 bg-white border-t border-emerald-100">
+                      {imgs.slice(0, 5).map((image, imageIndex) => (
+                        <img
+                          key={`${item.id}-${imageIndex}`}
+                          src={image}
+                          alt={`${item.model} image ${imageIndex + 1}`}
+                          className="w-full aspect-square object-cover rounded-md border border-emerald-100"
+                        />
+                      ))}
+                    </div>
+                  )}
+
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4 bg-emerald-50/20">
                     <div>
                       <h3 className="font-black text-base uppercase text-zinc-900 tracking-tight group-hover:text-emerald-700 transition-colors">
@@ -317,6 +398,7 @@ const Catalogue = () => {
                         size="sm"
                         onClick={(e) => {
                           e.stopPropagation();
+                          void trackListingEvent(item, "whatsapp_click");
                           window.open(`https://wa.me/254751555544?text=Hi%20Justice%20Markets,%20I'm%20interested%20in%20${encodeURIComponent(item.make + ' ' + item.model)}`, '_blank');
                         }}
                         className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-8 px-3 rounded-xl"
