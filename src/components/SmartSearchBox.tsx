@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase, supabase } from "@/integrations/supabase/client";
 
 type Suggestion = { label: string; category?: string };
 
@@ -32,7 +32,7 @@ export default function SmartSearchBox({
     const load = async () => {
       const [cars, listings] = await Promise.all([
         supabase.from("cars").select("make, model, yard_location").limit(120),
-        (supabase as any).from("marketplace_listings").select("title, category, listing_type, location").eq("status", "approved").limit(120),
+        (authSupabase as any).from("marketplace_listings").select("title, category, listing_type, location").eq("status", "approved").limit(120),
       ]);
       if (!active) return;
       const suggestions: Suggestion[] = [];

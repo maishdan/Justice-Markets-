@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
-export default function VendorInbox() {
+export default function VendorInbox({ embedded = false }: { embedded?: boolean }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
@@ -61,8 +61,8 @@ export default function VendorInbox() {
   ];
 
   return (
-    <div className="h-screen overflow-hidden bg-[#0f1728] text-slate-100 flex">
-      <aside className={`fixed inset-y-0 left-0 z-40 h-screen bg-[#182238] border-r border-slate-700/70 flex flex-col ${sidebarCollapsed ? "w-[74px]" : "w-[280px]"}`}>
+    <div className={embedded ? "text-slate-100" : "h-screen overflow-hidden bg-[#0f1728] text-slate-100 flex"}>
+      {!embedded && <aside className={`fixed inset-y-0 left-0 z-40 h-screen bg-[#182238] border-r border-slate-700/70 flex flex-col ${sidebarCollapsed ? "w-[74px]" : "w-[280px]"}`}>
         <div className="h-[68px] shrink-0 px-4 flex items-center gap-3 border-b border-slate-700/70">
           <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center"><Store className="w-5 h-5" /></div>
           {!sidebarCollapsed && <div><div className="font-black">Vendor Centre</div><div className="text-xs text-slate-400">Marketplace seller</div></div>}
@@ -88,13 +88,13 @@ export default function VendorInbox() {
             <LogOut className="w-5 h-5 shrink-0" /> {!sidebarCollapsed && "Logout"}
           </button>
         </div>
-      </aside>
+      </aside>}
 
       <main
-        className="h-screen min-w-0 overflow-y-scroll overflow-x-hidden"
-        style={{ width: sidebarCollapsed ? "calc(100vw - 74px)" : "calc(100vw - 280px)", marginLeft: sidebarCollapsed ? 74 : 280 }}
+        className={embedded ? "w-full" : "h-screen min-w-0 overflow-y-scroll overflow-x-hidden"}
+        style={embedded ? undefined : { width: sidebarCollapsed ? "calc(100vw - 74px)" : "calc(100vw - 280px)", marginLeft: sidebarCollapsed ? 74 : 280 }}
       >
-        <header
+        {!embedded && <header
           className="h-[68px] border-b border-slate-700/70 px-3 md:px-8 flex items-center fixed top-0 right-0 z-30 bg-[#0f1728]/95 backdrop-blur"
           style={{ left: sidebarCollapsed ? 74 : 280 }}
         >
@@ -106,9 +106,9 @@ export default function VendorInbox() {
             <Button onClick={() => navigate("/vendor-portal")} className="bg-emerald-500 hover:bg-emerald-600"><PlusCircle className="w-4 h-4 md:mr-2" /><span className="hidden md:inline">New listing</span></Button>
             <button onClick={handleSignOut} className="p-2.5 rounded-xl text-red-400 hover:bg-red-500/10" title="Logout"><LogOut className="w-5 h-5" /></button>
           </div>
-        </header>
+        </header>}
 
-        <div className="px-5 md:px-8 pb-10 max-w-5xl mx-auto" style={{ paddingTop: 92 }}>
+        <div className={embedded ? "" : "px-5 md:px-8 pb-10 max-w-5xl mx-auto"} style={embedded ? undefined : { paddingTop: 92 }}>
           <div className="flex gap-2 border-b border-slate-700 mb-5">
             <button onClick={() => setTab("messages")} className={`px-4 py-3 font-bold flex items-center gap-2 border-b-2 ${tab === "messages" ? "border-emerald-500 text-emerald-400" : "border-transparent text-slate-400"}`}>
               <MessageSquare className="w-4 h-4" /> Messages

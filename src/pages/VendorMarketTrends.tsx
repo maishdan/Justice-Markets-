@@ -22,7 +22,7 @@ const DEMO_TIMELINE = [
   { day: "Sun", views: 820, likes: 146, dm: 96, clicks: 205 },
 ];
 
-export default function VendorMarketTrends() {
+export default function VendorMarketTrends({ embedded = false }: { embedded?: boolean }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
@@ -102,8 +102,8 @@ export default function VendorMarketTrends() {
   ];
 
   return (
-    <div className="h-screen overflow-hidden bg-[#0f1728] text-slate-100 flex">
-      <aside className={`fixed inset-y-0 left-0 z-40 h-screen bg-[#182238] border-r border-slate-700/70 flex flex-col ${sidebarCollapsed ? "w-[74px]" : "w-[280px]"}`}>
+    <div className={embedded ? "text-slate-100" : "h-screen overflow-hidden bg-[#0f1728] text-slate-100 flex"}>
+      {!embedded && <aside className={`fixed inset-y-0 left-0 z-40 h-screen bg-[#182238] border-r border-slate-700/70 flex flex-col ${sidebarCollapsed ? "w-[74px]" : "w-[280px]"}`}>
         <div className="h-[68px] shrink-0 px-4 flex items-center gap-3 border-b border-slate-700/70"><div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center"><Store className="w-5 h-5" /></div>{!sidebarCollapsed && <div><div className="font-black">Vendor Centre</div><div className="text-xs text-slate-400">Marketplace seller</div></div>}</div>
         <nav className="p-3 space-y-2 overflow-y-auto flex-1">
           {navItems.map((item) => <button key={item.label} onClick={item.action} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white"><item.icon className="w-5 h-5 shrink-0" />{!sidebarCollapsed && item.label}</button>)}
@@ -112,18 +112,18 @@ export default function VendorMarketTrends() {
           <button onClick={() => navigate("/vendor/inbox")} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white"><MessageSquare className="w-5 h-5 shrink-0" />{!sidebarCollapsed && "Messages & Notifications"}</button>
         </nav>
         <div className="p-3 border-t border-slate-700/70"><button onClick={handleSignOut} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-red-400 hover:bg-red-500/10"><LogOut className="w-5 h-5 shrink-0" />{!sidebarCollapsed && "Logout"}</button></div>
-      </aside>
+      </aside>}
 
-      <main className="h-screen min-w-0 overflow-y-scroll overflow-x-hidden" style={{ width: sidebarCollapsed ? "calc(100vw - 74px)" : "calc(100vw - 280px)", marginLeft: sidebarCollapsed ? 74 : 280 }}>
-        <header className="h-[68px] border-b border-slate-700/70 px-3 md:px-8 flex items-center fixed top-0 right-0 z-30 bg-[#0f1728]/95 backdrop-blur" style={{ left: sidebarCollapsed ? 74 : 280 }}>
+      <main className={embedded ? "w-full" : "h-screen min-w-0 overflow-y-scroll overflow-x-hidden"} style={embedded ? undefined : { width: sidebarCollapsed ? "calc(100vw - 74px)" : "calc(100vw - 280px)", marginLeft: sidebarCollapsed ? 74 : 280 }}>
+        {!embedded && <header className="h-[68px] border-b border-slate-700/70 px-3 md:px-8 flex items-center fixed top-0 right-0 z-30 bg-[#0f1728]/95 backdrop-blur" style={{ left: sidebarCollapsed ? 74 : 280 }}>
           <button onClick={() => setSidebarCollapsed((value) => !value)} className="px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800">☰</button>
           <h1 className="font-black ml-3">Market Trends</h1><div className="flex-1" />
           <button onClick={() => navigate("/vendor/inbox")} className="p-2.5 rounded-xl text-slate-400 hover:bg-slate-800" title="Notifications & Messages"><Bell className="w-5 h-5" /></button>
           <Button onClick={() => navigate("/vendor-portal")} className="bg-emerald-500 hover:bg-emerald-600 ml-1"><PlusCircle className="w-4 h-4 md:mr-2" /><span className="hidden md:inline">New listing</span></Button>
           <button onClick={handleSignOut} className="p-2.5 rounded-xl text-red-400 hover:bg-red-500/10" title="Logout"><LogOut className="w-5 h-5" /></button>
-        </header>
+        </header>}
 
-        <div className="px-5 md:px-8 pb-12 max-w-[1400px] mx-auto" style={{ paddingTop: 92 }}>
+        <div className={embedded ? "" : "px-5 md:px-8 pb-12 max-w-[1400px] mx-auto"} style={embedded ? undefined : { paddingTop: 92 }}>
           <div className="flex flex-wrap gap-3 items-center justify-between mb-6">
             <div><h2 className="text-2xl font-black">Vendor performance</h2><p className="text-sm text-slate-400">Live engagement for your marketplace listings</p></div>
             <div className="flex flex-wrap gap-2">

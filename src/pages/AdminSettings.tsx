@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, authSupabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Save, User, Building, Mail, Phone, Menu, Send, LogOut, Loader2, KeyRound, Database, Users, HardDrive, Clock, CheckCircle, XCircle, AlertTriangle, RefreshCw, Play, Shield, Calendar, Settings, Lock, Download } from "lucide-react";
 import { downloadKillSwitchInvoice } from "@/components/KillSwitchOverlay";
 import { PasswordChangeDialog } from "@/components/PasswordChangeDialog";
@@ -135,7 +135,7 @@ const AdminSettings = () => {
 
   useEffect(() => {
     const init = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await authSupabase.auth.getSession();
       if (!session) {
         navigate("/auth");
         return;
@@ -185,7 +185,7 @@ const AdminSettings = () => {
 
   const toggleKillSwitch = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await authSupabase.auth.getSession();
       const user = session?.user;
       if (!user || !maintenanceId) {
         toast({ title: "Error", description: "No maintenance row found. Toggle maintenance once first.", variant: "destructive" });
@@ -243,7 +243,7 @@ const AdminSettings = () => {
 
   const toggleMaintenance = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await authSupabase.auth.getSession();
       const user = session?.user;
       if (!user) return;
 
@@ -307,7 +307,7 @@ const AdminSettings = () => {
 
   const fetchProfile = async () => {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await authSupabase.auth.getSession();
       if (!session) {
         navigate("/auth");
         return;
@@ -322,7 +322,7 @@ const AdminSettings = () => {
         .eq("user_id", session.user.id);
       setFingerprintDevices(fingerprints || []);
 
-      const { data, error } = await supabase
+      const { data, error } = await authSupabase
         .from("profiles")
         .select("*")
         .eq("user_id", session.user.id)
@@ -334,8 +334,8 @@ const AdminSettings = () => {
           full_name: data.full_name || "",
           email: data.email || "",
           phone: data.phone || "",
-          county_city: data.county_city || "",
-          exact_location: data.exact_location || "",
+          county_city: data.county || data.county_city || "",
+          exact_location: data.sub_county || data.ward || data.exact_location || "",
           theme: (data.theme || "system") as Theme,
         });
         setAvatarUrl(data.avatar_url || null);
@@ -380,12 +380,18 @@ const AdminSettings = () => {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await authSupabase.auth.getSession();
       if (!session) return;
 
-      const { error } = await supabase
+      const { county_city, exact_location, theme, ...profileFields } = profile;
+      const { error } = await authSupabase
         .from("profiles")
-        .update(profile)
+        .update({
+          ...profileFields,
+          county: county_city,
+          sub_county: exact_location,
+          delivery_address: exact_location,
+        })
         .eq("user_id", session.user.id);
 
       if (error) throw error;
@@ -406,7 +412,7 @@ const AdminSettings = () => {
   };
 
   const handleThemeChange = async (newTheme: Theme) => {
-    const session = await supabase.auth.getSession();
+    const session = await authSupabase.auth.getSession();
     if (!session.data.session) return;
 
     try {
@@ -512,7 +518,7 @@ const AdminSettings = () => {
     sonnerToast.info('Starting backup... This may take a few minutes.');
 
     try {
-      const { data: { session } } = await supabase.auth.getSession();
+      const { data: { session } } = await authSupabase.auth.getSession();
       const { data, error } = await supabase.functions.invoke('run-backup', {
         body: { backup_type: 'manual', triggered_by: session?.user?.id }
       });

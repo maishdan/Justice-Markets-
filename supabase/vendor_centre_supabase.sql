@@ -8,6 +8,14 @@
 
 create extension if not exists pgcrypto;
 
+create table if not exists public.user_roles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null,
+  role text not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, role)
+);
+
 create table if not exists public.marketplace_categories (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
@@ -155,7 +163,14 @@ create or replace function public.marketplace_protect_admin_fields()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if tg_op = 'INSERT' then
+    if public.is_marketplace_admin() then
+      return new;
+    end if;
     new.status := 'pending';
+    if not public.is_marketplace_admin()
+      and new.payment_status not in ('not_requested', 'pending') then
+      new.payment_status := 'not_requested';
+    end if;
     new.payment_status := coalesce(new.payment_status, 'not_requested');
     new.payment_amount := null;
     new.paid_at := null;
@@ -363,4 +378,4 @@ grant select, insert, update, delete on public.marketplace_listing_likes to auth
 grant select, insert on public.marketplace_listing_events to anon, authenticated;
 grant select, insert, update, delete on public.custom_subcategory_requests to authenticated;
 grant select, insert, update, delete on public.marketplace_ad_boosts to authenticated;
-grant select, insert, update on public.marketplace_listings to authenticated;
+grant select, insert, update, delete on public.marketplace_listings to authenticated;

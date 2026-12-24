@@ -1,11 +1,15 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
-import { BarChart3, Bell, Globe, LayoutDashboard, LogOut, MessageSquare, Package, PlusCircle, ShoppingCart, Store, Trash2, Upload } from "lucide-react";
+import { authSupabase, supabase } from "@/integrations/supabase/client";
+import { AvatarUpload } from "@/components/AvatarUpload";
+import VendorInbox from "@/pages/VendorInbox";
+import VendorMarketTrends from "@/pages/VendorMarketTrends";
+import { LogoutConfirmModal } from "@/components/LogoutConfirmModal";
+import { BarChart3, Bell, ChevronDown, Globe, LayoutDashboard, LogOut, MessageSquare, Package, PlusCircle, Settings, ShoppingCart, Store, Trash2, Upload, User } from "lucide-react";
 
 const CATEGORIES = [
   { value: "cars", label: "Cars & Vehicles", types: ["Sedan","SUV","Pickup / Double Cab","Hatchback","Crossover","Coupe","Convertible","Station Wagon","Van / Minivan","Electric Vehicles (EV)","Hybrid Vehicles","Luxury Cars","Classic / Vintage Cars","Commercial Trucks","Lorries / Trailers","Tippers","Prime Movers","Buses","Matatus / Minibuses","School Buses","Motorbikes / Boda Boda","Scooters","Tricycles (Tuk Tuk)","Bicycles","E-Bikes","Boats / Speed Boats","Yachts","Canoes","Tractors","Harvesters","Construction Machinery","Car Hire / Rental Vehicles","Driving School Cars","Vehicle Spare Parts & Accessories","Car Audio","Rims & Tyres","Car Care"] },
@@ -75,10 +79,18 @@ const emptyForm = {
 
 export default function VendorPortal() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
   const { user } = useAuth();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [view, setView] = useState<"dashboard" | "listings" | "post">("dashboard");
+  const [view, setView] = useState<"dashboard" | "listings" | "post" | "profile" | "settings" | "inbox" | "trends">(
+    location.pathname.endsWith("/inbox") ? "inbox" : location.pathname.endsWith("/trends") ? "trends" : "dashboard"
+  );
+
+  useEffect(() => {
+    if (location.pathname.endsWith("/inbox")) setView("inbox");
+    if (location.pathname.endsWith("/trends")) setView("trends");
+  }, [location.pathname]);
   const [form, setForm] = useState(emptyForm);
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
@@ -89,13 +101,53 @@ export default function VendorPortal() {
   const [attributes, setAttributes] = useState<Record<string, string>>({});
   const [customType, setCustomType] = useState("");
   const [requestCustomType, setRequestCustomType] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [vendorProfile, setVendorProfile] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    county: "",
+    sub_county: "",
+    ward: "",
+    business_name: "",
+    account_type: "vendor",
+    avatar_url: "" as string | null,
+  });
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      if (!user?.id) return;
+      const { data } = await authSupabase
+        .from("profiles")
+        .select("*")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (data) {
+        setVendorProfile({
+          full_name: data.full_name || "",
+          email: data.email || user.email || "",
+          phone: data.phone || "",
+          county: data.county || data.county_city || "",
+          sub_county: data.sub_county || data.exact_location || "",
+          ward: data.ward || "",
+          business_name: data.business_name || "",
+          account_type: data.account_type || "vendor",
+          avatar_url: data.avatar_url || null,
+        });
+      } else {
+        setVendorProfile((current) => ({ ...current, email: user.email || "" }));
+      }
+    };
+    void loadProfile();
+  }, [user?.id, user?.email]);
 
   const selectedCategory = CATEGORIES.find((category) => category.value === form.category);
 
   const fetchListings = async () => {
     if (!user?.id) return;
     setLoadingListings(true);
-    const { data, error } = await (supabase as any)
+    const { data, error } = await (authSupabase as any)
       .from("marketplace_listings")
       .select("*")
       .eq("user_id", user.id)
@@ -138,7 +190,7 @@ export default function VendorPortal() {
       toast({ title: "Select a boost", description: "Choose a boost duration first." });
       return;
     }
-    const { error } = await (supabase as any)
+    const { error } = await (authSupabase as any)
       .from("marketplace_listings")
       .update({
         boost_hours: hours,
@@ -175,7 +227,7 @@ export default function VendorPortal() {
     setSubmitting(true);
     try {
       const uploadedUrls: string[] = [];
-      const storage = (supabase as any).storage.from("marketplace-images");
+      const storage = (authSupabase as any).storage.from("marketplace-images");
       for (const [index, file] of imageFiles.entries()) {
         const extension = file.name.split(".").pop() || "jpg";
         const path = `${user.id}/${crypto.randomUUID()}-${index}.${extension}`;
@@ -185,7 +237,7 @@ export default function VendorPortal() {
         uploadedUrls.push(data.publicUrl);
       }
 
-      const { error } = await (supabase as any).from("marketplace_listings").insert({
+      const { error } = await (authSupabase as any).from("marketplace_listings").insert({
         user_id: user.id,
         title: form.title,
         category: form.category,
@@ -227,12 +279,36 @@ export default function VendorPortal() {
     { id: "dashboard" as const, label: "Overview", icon: LayoutDashboard },
     { id: "listings" as const, label: "My Listings", icon: Package },
     { id: "post" as const, label: "Post Product or Service", icon: PlusCircle },
+    { id: "profile" as const, label: "Profile", icon: User },
+    { id: "settings" as const, label: "Settings", icon: Settings },
   ];
 
   const handleSignOut = async () => {
+    await authSupabase.auth.signOut();
     await supabase.auth.signOut();
     toast({ title: "Signed out successfully" });
+    setShowLogoutModal(false);
     navigate("/");
+  };
+
+  const saveVendorSettings = async () => {
+    if (!user?.id) return;
+    const { county, sub_county, ward, ...safeFields } = vendorProfile;
+    const { error } = await authSupabase
+      .from("profiles")
+      .update({
+        ...safeFields,
+        county,
+        sub_county,
+        ward,
+        delivery_address: sub_county || ward,
+      })
+      .eq("user_id", user.id);
+    if (error) {
+      toast({ title: "Could not save settings", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Settings saved" });
   };
 
   return (
@@ -251,15 +327,19 @@ export default function VendorPortal() {
           <button onClick={() => navigate("/catalogue")} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white">
             <Globe className="w-5 h-5 shrink-0" /> {!sidebarCollapsed && "View Catalogue"}
           </button>
-          <button onClick={() => navigate("/vendor/trends")} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white">
+          <button onClick={() => setView("trends")} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white">
             <BarChart3 className="w-5 h-5 shrink-0" /> {!sidebarCollapsed && "Market Trends"}
           </button>
-          <button onClick={() => navigate("/vendor/inbox")} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white" title="Messages & Notifications">
+          <button onClick={() => setView("inbox")} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-400 hover:bg-slate-800 hover:text-white" title="Messages & Notifications">
             <MessageSquare className="w-5 h-5 shrink-0" /> {!sidebarCollapsed && "Messages & Notifications"}
           </button>
         </nav>
-        <div className="p-3 border-t border-slate-700/70">
-          <button onClick={handleSignOut} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-red-400 hover:bg-red-500/10" title="Logout">
+        <div className="p-3 border-t border-slate-700/70 space-y-2">
+          <button onClick={() => setView("profile")} className="w-full flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-bold text-slate-300 hover:bg-slate-800" title="Profile">
+            {vendorProfile.avatar_url ? <img src={vendorProfile.avatar_url} alt={vendorProfile.full_name} className="w-9 h-9 rounded-full object-cover" /> : <div className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center"><User className="w-4 h-4" /></div>}
+            {!sidebarCollapsed && <div className="text-left min-w-0"><div className="truncate">{vendorProfile.full_name || "Vendor"}</div><div className="text-[10px] text-slate-400">View profile</div></div>}
+          </button>
+          <button onClick={() => setShowLogoutModal(true)} className="w-full flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-red-400 hover:bg-red-500/10" title="Logout">
             <LogOut className="w-5 h-5 shrink-0" /> {!sidebarCollapsed && "Logout"}
           </button>
         </div>
@@ -277,13 +357,28 @@ export default function VendorPortal() {
           style={{ left: sidebarCollapsed ? 74 : 280 }}
         >
           <button onClick={() => setSidebarCollapsed((value) => !value)} className="px-3 py-2 rounded-lg text-slate-400 hover:bg-slate-800">☰</button>
-          <h1 className="font-black ml-3 truncate">{view === "post" ? "Post a product or service" : view === "listings" ? "My listings" : "Vendor overview"}</h1>
+          <h1 className="font-black ml-3 truncate">
+            {view === "post" ? "Post a product or service" : view === "listings" ? "My listings" : view === "profile" ? "Vendor profile" : view === "settings" ? "Vendor settings" : "Vendor overview"}
+          </h1>
           <div className="flex-1" />
           <div className="flex items-center gap-1 shrink-0">
-            <button onClick={() => navigate("/vendor/inbox")} className="p-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white" title="Notifications & Messages"><Bell className="w-5 h-5" /></button>
+            <button onClick={() => setView("inbox")} className="p-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white" title="Notifications & Messages"><Bell className="w-5 h-5" /></button>
             <Button onClick={() => navigate("/catalogue")} className="bg-blue-600 hover:bg-blue-700"><ShoppingCart className="w-4 h-4 md:mr-2" /><span className="hidden md:inline">Buy</span></Button>
             <Button onClick={() => setView("post")} className="bg-emerald-500 hover:bg-emerald-600"><PlusCircle className="w-4 h-4 md:mr-2" /><span className="hidden md:inline">New listing</span></Button>
-            <button onClick={handleSignOut} className="p-2.5 rounded-xl text-red-400 hover:bg-red-500/10" title="Logout"><LogOut className="w-5 h-5" /></button>
+            <div className="relative">
+              <button onClick={() => setProfileMenuOpen((open) => !open)} className="flex items-center gap-1 p-1 rounded-xl hover:bg-slate-800" title="Vendor profile menu">
+                {vendorProfile.avatar_url ? <img src={vendorProfile.avatar_url} alt={vendorProfile.full_name} className="w-9 h-9 rounded-full object-cover" /> : <div className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center"><User className="w-4 h-4" /></div>}
+                <ChevronDown className={`w-4 h-4 text-slate-400 ${profileMenuOpen ? "rotate-180" : ""}`} />
+              </button>
+              {profileMenuOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-700 bg-[#182238] shadow-2xl p-2 z-50">
+                  <div className="px-3 py-2 border-b border-slate-700 mb-1"><p className="text-xs font-bold">{vendorProfile.full_name || "Vendor"}</p><p className="text-[10px] text-slate-400 truncate">{vendorProfile.email}</p></div>
+                  <button onClick={() => { setProfileMenuOpen(false); setView("profile"); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-slate-800"><User className="w-4 h-4" /> Profile</button>
+                  <button onClick={() => { setProfileMenuOpen(false); setView("settings"); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-slate-800"><Settings className="w-4 h-4" /> Settings</button>
+                  <button onClick={() => { setProfileMenuOpen(false); setShowLogoutModal(true); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-red-400 hover:bg-red-500/10"><LogOut className="w-4 h-4" /> Logout</button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
@@ -331,7 +426,7 @@ export default function VendorPortal() {
                         <input value={customType} onChange={(event) => setCustomType(event.target.value)} placeholder="Proposed type name" className="flex-1 min-w-48 rounded-xl border border-slate-600 bg-[#111827] px-3 py-2" />
                         <Button type="button" onClick={async () => {
                           if (!user || !form.category || !customType.trim()) return;
-                          const { error } = await (supabase as any).from("custom_subcategory_requests").insert({ vendor_id: user.id, category: form.category, proposed_name: customType.trim() });
+                          const { error } = await (authSupabase as any).from("custom_subcategory_requests").insert({ vendor_id: user.id, category: form.category, proposed_name: customType.trim() });
                           if (error) toast({ title: "Request failed", description: error.message, variant: "destructive" });
                           else { toast({ title: "Custom type requested", description: "Sent for admin review." }); setCustomType(""); setRequestCustomType(false); }
                         }}>Send request</Button>
@@ -472,8 +567,54 @@ export default function VendorPortal() {
               )}
             </section>
           )}
+          {view === "inbox" && <VendorInbox embedded />}
+          {view === "trends" && <VendorMarketTrends embedded />}
+          {(view === "profile" || view === "settings") && (
+            <section className="grid lg:grid-cols-[280px_1fr] gap-6 max-w-5xl">
+              <div className="rounded-2xl border border-slate-700 bg-[#182238] p-5 h-fit">
+                {user?.id && (
+                  <AvatarUpload
+                    currentAvatarUrl={vendorProfile.avatar_url}
+                    userId={user.id}
+                    userName={vendorProfile.full_name || "Vendor"}
+                    onUploadComplete={(url) => setVendorProfile((current) => ({ ...current, avatar_url: url }))}
+                  />
+                )}
+                <h2 className="font-black text-center mt-4">{vendorProfile.full_name || "Vendor"}</h2>
+                <p className="text-xs text-slate-400 text-center mt-1">{vendorProfile.business_name || "Vendor account"}</p>
+              </div>
+              <div className="rounded-2xl border border-slate-700 bg-[#182238] p-5 md:p-7 space-y-5">
+                <div>
+                  <h2 className="text-xl font-black">{view === "profile" ? "Vendor profile" : "Vendor settings"}</h2>
+                  <p className="text-sm text-slate-400">Details loaded from your Supabase account.</p>
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <label className="text-sm font-bold">Full name
+                    <input disabled={view === "profile"} value={vendorProfile.full_name} onChange={(event) => setVendorProfile({ ...vendorProfile, full_name: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-600 bg-[#111827] px-4 py-3 disabled:opacity-70" />
+                  </label>
+                  <label className="text-sm font-bold">Email
+                    <input disabled value={vendorProfile.email} className="mt-2 w-full rounded-xl border border-slate-600 bg-[#111827] px-4 py-3 opacity-70" />
+                  </label>
+                  <label className="text-sm font-bold">Phone
+                    <input disabled={view === "profile"} value={vendorProfile.phone} onChange={(event) => setVendorProfile({ ...vendorProfile, phone: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-600 bg-[#111827] px-4 py-3 disabled:opacity-70" />
+                  </label>
+                  <label className="text-sm font-bold">Business name
+                    <input disabled={view === "profile"} value={vendorProfile.business_name} onChange={(event) => setVendorProfile({ ...vendorProfile, business_name: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-600 bg-[#111827] px-4 py-3 disabled:opacity-70" />
+                  </label>
+                  <label className="text-sm font-bold">County
+                    <input disabled={view === "profile"} value={vendorProfile.county} onChange={(event) => setVendorProfile({ ...vendorProfile, county: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-600 bg-[#111827] px-4 py-3 disabled:opacity-70" />
+                  </label>
+                  <label className="text-sm font-bold">Town / Sub-county
+                    <input disabled={view === "profile"} value={vendorProfile.sub_county} onChange={(event) => setVendorProfile({ ...vendorProfile, sub_county: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-600 bg-[#111827] px-4 py-3 disabled:opacity-70" />
+                  </label>
+                </div>
+                {view === "settings" && <Button onClick={() => void saveVendorSettings()} className="bg-emerald-500 hover:bg-emerald-600">Save changes</Button>}
+              </div>
+            </section>
+          )}
         </div>
       </main>
+      <LogoutConfirmModal isOpen={showLogoutModal} onConfirm={handleSignOut} onCancel={() => setShowLogoutModal(false)} />
     </div>
   );
 }

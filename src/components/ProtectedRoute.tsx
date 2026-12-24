@@ -41,7 +41,7 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
     try {
       const { data, error } = await authSupabase
         .from("profiles")
-        .select("account_status, suspended_reason, suspended_at")
+        .select("account_status")
         .eq("user_id", userId)
         .maybeSingle();
 
@@ -58,8 +58,8 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
 
       if (data.account_status === "suspended" || data.account_status === "blocked") {
         setSuspensionDetails({
-          reason: data.suspended_reason,
-          until: data.suspended_at,
+          reason: undefined,
+          until: undefined,
         });
       }
     } catch (error: any) {
@@ -106,6 +106,11 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
 
   // Staff can access admin routes too (they see the same pages)
   if (requiredRole === "admin" && (effectiveRole === "admin" || effectiveRole === "staff")) {
+    return <>{children}</>;
+  }
+
+  // Super admins are allowed to preview/access every role dashboard.
+  if (effectiveRole === "admin") {
     return <>{children}</>;
   }
 

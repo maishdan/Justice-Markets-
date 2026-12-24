@@ -8,7 +8,7 @@ import {
   Bell, MessageSquare, Globe, LogOut, Home, ShieldAlert, TrendingUp,
   Search, FileText, CreditCard, Tag, Shield, Activity, Database, CheckCircle, Layers, Wrench
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, authSupabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { LogoutConfirmModal } from "@/components/LogoutConfirmModal";
 import { ChevronDown, User } from "lucide-react";
@@ -37,6 +37,24 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
   });
   const [pendingListings, setPendingListings] = useState<any[]>([]);
   const [featuredListingIds, setFeaturedListingIds] = useState<string[]>([]);
+  const [adminProfile, setAdminProfile] = useState<{ full_name?: string; avatar_url?: string | null }>({});
+
+  useEffect(() => {
+    const fetchAdminProfile = async () => {
+      const { data: { session } } = await authSupabase.auth.getSession();
+      if (!session?.user) return;
+      const { data } = await authSupabase
+        .from("profiles")
+        .select("full_name, avatar_url")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+      setAdminProfile(data || {
+        full_name: session.user.user_metadata?.full_name || "Administrator",
+        avatar_url: null,
+      });
+    };
+    void fetchAdminProfile();
+  }, []);
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -96,6 +114,7 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
   };
 
   const handleSignOut = async () => {
+    await authSupabase.auth.signOut();
     await supabase.auth.signOut();
     toast({ title: "Signed out successfully" });
     setShowLogoutModal(false);
@@ -103,10 +122,10 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#131c2e] text-[#e8eefc] flex font-sans select-none">
+    <div className="min-h-screen bg-[#131c2e] text-[#e8eefc] flex font-sans">
 
       {/* LEFT ICON RAIL */}
-      <aside className="w-[74px] bg-[#182238] border-r border-[#253252] flex flex-col items-center py-4 gap-2 sticky top-0 h-screen z-30 shrink-0">
+      <aside className="hidden md:flex w-[74px] bg-[#182238] border-r border-[#253252] flex-col items-center py-4 gap-2 sticky top-0 h-screen z-30 shrink-0">
         <div className="w-[42px] h-[42px] rounded-xl bg-gradient-to-br from-[#1ea7ff] to-[#0d6efd] flex items-center justify-center font-extrabold text-lg text-white mb-4">
           JM
         </div>
@@ -126,13 +145,17 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
         <button onClick={() => navigate('/')} className="w-11 h-11 rounded-xl flex items-center justify-center text-[#8b97b3] hover:bg-[#1a243b] hover:text-white transition-colors" title="View Storefront">
           <Globe className="w-5 h-5" />
         </button>
-        <div className="w-[38px] h-[38px] rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center text-xs font-bold text-white">
-          AD
-        </div>
+        {adminProfile.avatar_url ? (
+          <img src={adminProfile.avatar_url} alt={adminProfile.full_name || "Admin"} className="w-[38px] h-[38px] rounded-full object-cover border-2 border-[#7b61ff]" />
+        ) : (
+          <div className="w-[38px] h-[38px] rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center text-xs font-bold text-white">
+            {(adminProfile.full_name || "AD").slice(0, 2).toUpperCase()}
+          </div>
+        )}
       </aside>
 
       {/* FULL ADMIN SIDEBAR */}
-      <aside className={`w-[280px] bg-[#182238] border-r border-[#253252] p-4 sticky top-0 h-screen overflow-y-auto transition-all z-20 shrink-0 custom-scrollbar ${sidebarCollapsed ? "hidden" : ""}`}>
+      <aside className={`hidden lg:block w-[280px] bg-[#182238] border-r border-[#253252] p-4 sticky top-0 h-screen overflow-y-auto transition-all z-20 shrink-0 custom-scrollbar ${sidebarCollapsed ? "lg:hidden" : ""}`}>
         <div className="flex items-center justify-between mb-4 px-2">
           <span className="text-xs font-black uppercase tracking-wider text-emerald-400">Admin Control</span>
           <Badge className="bg-emerald-500/20 text-emerald-400 text-[9px] font-bold">Super Admin</Badge>
@@ -197,6 +220,9 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
           <div onClick={() => navigate('/admin/ads')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <Package className="w-4 h-4" /> Ads Management
           </div>
+          <div onClick={() => navigate('/admin/products')} className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
+            <Package className="w-4 h-4" /> Products
+          </div>
           <div className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-[#8b97b3] hover:bg-[#1a243b] hover:text-white cursor-pointer transition-colors">
             <Shield className="w-4 h-4" /> Roles & Permissions
           </div>
@@ -210,7 +236,7 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
       </aside>
 
       {/* MAIN AREA */}
-      <main className="flex-1 min-w-0 flex flex-col bg-[#131c2e]">
+      <main className="flex-1 min-w-0 w-full flex flex-col bg-[#131c2e]">
 
         {/* FIXED ADMIN HEADER */}
         <header className="h-[68px] flex items-center gap-3 px-6 border-b border-[#253252] sticky top-0 bg-[#131c2e]/90 backdrop-blur-md z-20 shadow-sm">
@@ -219,7 +245,7 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
           </button>
 
           {/* Global Search Bar */}
-          <div className="hidden md:flex items-center bg-[#1a243b] border border-[#253252] rounded-full px-4 py-1.5 w-72">
+          <div className="hidden xl:flex items-center bg-[#1a243b] border border-[#253252] rounded-full px-4 py-1.5 w-72">
             <Search className="w-4 h-4 text-[#8b97b3] mr-2 shrink-0" />
             <input
               type="text"
@@ -260,13 +286,17 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
                 className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-[#1a243b] text-[#e8eefc]"
                 title="Admin profile"
               >
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center"><User className="w-4 h-4" /></div>
+                {adminProfile.avatar_url ? (
+                  <img src={adminProfile.avatar_url} alt={adminProfile.full_name || "Admin"} className="w-8 h-8 rounded-full object-cover" />
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#7b61ff] to-[#1ea7ff] flex items-center justify-center"><User className="w-4 h-4" /></div>
+                )}
                 <ChevronDown className={`w-4 h-4 text-[#8b97b3] transition-transform ${profileMenuOpen ? "rotate-180" : ""}`} />
               </button>
               {profileMenuOpen && (
                 <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#253252] bg-[#182238] shadow-2xl p-2 z-50">
                   <div className="px-3 py-2 border-b border-[#253252] mb-1">
-                    <p className="text-xs font-bold text-white">Administrator</p>
+                    <p className="text-xs font-bold text-white">{adminProfile.full_name || "Administrator"}</p>
                     <p className="text-[10px] text-[#8b97b3]">Admin account</p>
                   </div>
                   <button onClick={() => { setProfileMenuOpen(false); navigate('/admin/profile'); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#e8eefc] hover:bg-[#1a243b]">
@@ -291,7 +321,7 @@ export default function AdminPortal({ children }: { children?: ReactNode }) {
         />
 
         {/* CONTENT */}
-        <div className="p-6 space-y-6 overflow-y-auto">
+        <div className="p-3 sm:p-5 lg:p-6 space-y-6 overflow-x-hidden overflow-y-auto">
           {children ? (
             <>{children}</>
           ) : (

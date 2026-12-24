@@ -4,7 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, Phone, Mail, MessageCircle, Car, Gauge, Settings as SettingsIcon, Heart, Shield, MapPin, Clock, CreditCard, Fuel, TrendingUp, Filter, Check, ShoppingBag, Store } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase, supabase } from "@/integrations/supabase/client";
 import LoadingScreen from "@/components/LoadingScreen";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -127,7 +127,7 @@ const Catalogue = () => {
 
       let items = data || [];
 
-      let listingsQuery = (supabase as any)
+      let listingsQuery = (authSupabase as any)
         .from("marketplace_listings")
         .select("*")
         .eq("status", "approved");

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Ban, Trash2, Edit, CheckCircle, Copy, Shield, User, Search, RefreshCw } from "lucide-react";
 import LoadingScreen from "@/components/LoadingScreen";
 import { 
@@ -66,7 +66,7 @@ const AdminCustomers = () => {
   }, []);
 
   const getCurrentAdmin = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await authSupabase.auth.getSession();
     const user = session?.user ?? null;
     if (user) {
       setCurrentAdminId(user.id);
@@ -75,14 +75,14 @@ const AdminCustomers = () => {
 
   const fetchCustomers = async () => {
     try {
-      const { data: profilesData, error: profilesError } = await supabase
+      const { data: profilesData, error: profilesError } = await authSupabase
         .from("profiles")
         .select("user_id, full_name, email, phone, is_suspended, account_status, activation_code, created_at, is_online, suspended_at, suspended_reason, login_attempts, avatar_url")
         .order("created_at", { ascending: false });
 
       if (profilesError) throw profilesError;
 
-      const { data: rolesData, error: rolesError } = await supabase
+      const { data: rolesData, error: rolesError } = await authSupabase
         .from("user_roles")
         .select("*");
 
@@ -122,7 +122,7 @@ const AdminCustomers = () => {
   const suspendCustomer = async (userId: string) => {
     try {
       // Get user email first
-      const { data: profile } = await supabase
+      const { data: profile } = await authSupabase
         .from("profiles")
         .select("email, full_name")
         .eq("user_id", userId)
@@ -131,7 +131,7 @@ const AdminCustomers = () => {
       // Generate activation code - try RPC first, fallback to random generation
       let activationCode = '';
       try {
-        const { data: codeData, error: rpcError } = await supabase.rpc('generate_activation_code');
+        const { data: codeData, error: rpcError } = await authSupabase.rpc('generate_activation_code');
         if (rpcError) {
           console.error('RPC error:', rpcError);
           activationCode = Math.random().toString(36).substring(2, 10).toUpperCase();
@@ -145,7 +145,7 @@ const AdminCustomers = () => {
 
       console.log('Generated activation code:', activationCode);
 
-      const { error, data: updateData } = await supabase
+      const { error, data: updateData } = await authSupabase
         .from("profiles")
         .update({ 
           is_suspended: true,
@@ -166,7 +166,7 @@ const AdminCustomers = () => {
 
       // Send suspension notification email (without activation code)
       if (profile?.email && profile?.full_name) {
-        await supabase.functions.invoke('send-suspension-notification', {
+        await authSupabase.functions.invoke('send-suspension-notification', {
           body: {
             email: profile.email,
             name: profile.full_name,
@@ -196,7 +196,7 @@ const AdminCustomers = () => {
 
   const activateCustomer = async (userId: string) => {
     try {
-      const { error } = await supabase
+      const { error } = await authSupabase
         .from("profiles")
         .update({ 
           is_suspended: false,
@@ -226,7 +226,7 @@ const AdminCustomers = () => {
 
   const blockCustomer = async (userId: string) => {
     try {
-      const { data: profile } = await supabase
+      const { data: profile } = await authSupabase
         .from("profiles")
         .select("email, full_name")
         .eq("user_id", userId)
@@ -235,7 +235,7 @@ const AdminCustomers = () => {
       // Generate activation code - try RPC first, fallback to random generation
       let activationCode = '';
       try {
-        const { data: codeData, error: rpcError } = await supabase.rpc('generate_activation_code');
+        const { data: codeData, error: rpcError } = await authSupabase.rpc('generate_activation_code');
         if (rpcError) {
           console.error('RPC error:', rpcError);
           activationCode = Math.random().toString(36).substring(2, 10).toUpperCase();
@@ -249,7 +249,7 @@ const AdminCustomers = () => {
 
       console.log('Generated activation code for block:', activationCode);
 
-      const { error, data: updateData } = await supabase
+      const { error, data: updateData } = await authSupabase
         .from("profiles")
         .update({ 
           is_suspended: true,
@@ -270,7 +270,7 @@ const AdminCustomers = () => {
 
       // Send suspension notification email (without activation code)
       if (profile?.email && profile?.full_name) {
-        await supabase.functions.invoke('send-suspension-notification', {
+        await authSupabase.functions.invoke('send-suspension-notification', {
           body: {
             email: profile.email,
             name: profile.full_name,
@@ -308,7 +308,7 @@ const AdminCustomers = () => {
 
   const deleteCustomer = async (userId: string) => {
     try {
-      const { error } = await supabase
+      const { error } = await authSupabase
         .from("profiles")
         .delete()
         .eq("user_id", userId);
@@ -342,7 +342,7 @@ const AdminCustomers = () => {
     if (!editingCustomer) return;
 
     try {
-      const { error } = await supabase
+      const { error } = await authSupabase
         .from("profiles")
         .update(editForm)
         .eq("user_id", editingCustomer.user_id);

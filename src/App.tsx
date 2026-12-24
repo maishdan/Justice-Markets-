@@ -142,6 +142,7 @@ const VendorInbox = lazyWithRetry(() => import("./pages/VendorInbox"));
 const VendorMarketTrends = lazyWithRetry(() => import("./pages/VendorMarketTrends"));
 const AdminInbox = lazyWithRetry(() => import("./pages/AdminInbox"));
 const AdminAdsManagement = lazyWithRetry(() => import("./pages/AdminAdsManagement"));
+const AdminProducts = lazyWithRetry(() => import("./pages/AdminProducts"));
 const BuyerPortal = lazyWithRetry(() => import("./pages/BuyerPortal"));
 
 const queryClient = new QueryClient({
@@ -348,8 +349,8 @@ const AppContent = () => {
           <Route path="/market-trends" element={<Layout><MarketTrends /></Layout>} />
           <Route path="/buy-and-sell-guide" element={<Layout><BuyAndSellGuide /></Layout>} />
           <Route path="/vendor-portal" element={<ProtectedRoute requiredRole="vendor"><VendorPortal /></ProtectedRoute>} />
-          <Route path="/vendor/inbox" element={<ProtectedRoute requiredRole="vendor"><VendorInbox /></ProtectedRoute>} />
-          <Route path="/vendor/trends" element={<ProtectedRoute requiredRole="vendor"><VendorMarketTrends /></ProtectedRoute>} />
+          <Route path="/vendor/inbox" element={<ProtectedRoute requiredRole="vendor"><VendorPortal /></ProtectedRoute>} />
+          <Route path="/vendor/trends" element={<ProtectedRoute requiredRole="vendor"><VendorPortal /></ProtectedRoute>} />
           <Route path="/vendor-dashboard" element={<ProtectedRoute requiredRole="vendor"><VendorPortal /></ProtectedRoute>} />
           <Route path="/motorbikes" element={<Layout><MotorbikeCatalogue /></Layout>} />
           <Route path="/motorbike-catalogue" element={<Layout><MotorbikeCatalogue /></Layout>} />
@@ -695,6 +696,14 @@ const AppContent = () => {
             element={
               <ProtectedRoute requiredRole="admin">
                 <AdminPortal><AdminAdsManagement embedded /></AdminPortal>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/products"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminPortal><AdminProducts embedded /></AdminPortal>
               </ProtectedRoute>
             }
           />

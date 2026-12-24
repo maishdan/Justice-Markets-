@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Camera, Upload } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -46,26 +46,26 @@ export const AvatarUpload = ({ currentAvatarUrl, userId, userName, onUploadCompl
       // Delete old avatar if exists
       if (currentAvatarUrl) {
         const oldPath = currentAvatarUrl.split('/').slice(-2).join('/');
-        await supabase.storage.from("profile-avatars").remove([oldPath]);
+        await authSupabase.storage.from("profile-avatars").remove([oldPath]);
       }
 
       // Upload new avatar
       const fileExt = file.name.split('.').pop();
       const fileName = `${userId}/avatar.${fileExt}`;
       
-      const { error: uploadError, data } = await supabase.storage
+      const { error: uploadError } = await authSupabase.storage
         .from("profile-avatars")
         .upload(fileName, file, { upsert: true });
 
       if (uploadError) throw uploadError;
 
       // Get public URL
-      const { data: { publicUrl } } = supabase.storage
+      const { data: { publicUrl } } = authSupabase.storage
         .from("profile-avatars")
         .getPublicUrl(fileName);
 
       // Update profile
-      const { error: updateError } = await supabase
+      const { error: updateError } = await authSupabase
         .from("profiles")
         .update({ avatar_url: publicUrl })
         .eq("user_id", userId);

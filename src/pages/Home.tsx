@@ -24,6 +24,7 @@ import { getCurrentSale } from "@/lib/currentSale";
 import logo from "@/assets/logo.png";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import SmartSearchBox from "@/components/SmartSearchBox";
+import { authSupabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import ParticleNetwork from "@/components/ParticleNetwork";
 
@@ -249,7 +250,7 @@ const Home = () => {
       .eq("status", "available")
       .order("created_at", { ascending: false })
       .limit(8);
-    const { data: marketplaceFeatured } = await (supabase as any)
+    const { data: marketplaceFeatured } = await (authSupabase as any)
       .from("marketplace_listings")
       .select("*")
       .eq("status", "approved")
