@@ -4,7 +4,7 @@ import { Menu, X, Sun, Moon, User, LogOut, Heart, Bell, Mail, Search, Store, Hel
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import logo from "@/assets/logo.png";
-import { supabase } from "@/integrations/supabase/client";
+import { authSupabase, supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { LogoutConfirmModal } from "./LogoutConfirmModal";
 import { CategoryDropdown } from "./CategoryDropdown";
@@ -42,7 +42,7 @@ const Header = () => {
     checkAuth();
     fetchCounts();
     
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    const { data: { subscription } } = authSupabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" && session) {
         setIsAuthenticated(true);
         fetchUserRole(session.user.id);
@@ -72,7 +72,7 @@ const Header = () => {
   }, []);
 
   const fetchCounts = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await authSupabase.auth.getSession();
     const user = session?.user ?? null;
     if (user) {
       const { count: wCount } = await supabase
@@ -87,13 +87,13 @@ const Header = () => {
   };
 
   const checkAuth = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await authSupabase.auth.getSession();
     setIsAuthenticated(!!session);
     if (session) fetchUserRole(session.user.id);
   };
 
   const fetchUserRole = async (userId: string) => {
-    const { data } = await supabase
+    const { data } = await authSupabase
       .from("user_roles")
       .select("role")
       .eq("user_id", userId)
@@ -102,6 +102,7 @@ const Header = () => {
   };
 
   const handleSignOut = async () => {
+    await authSupabase.auth.signOut();
     await supabase.auth.signOut();
     setIsAuthenticated(false);
     setUserRole(null);
@@ -183,7 +184,13 @@ const Header = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => navigate(userRole === "admin" ? "/admin-dashboard" : "/customer-dashboard")}
+                    onClick={() => navigate(
+                      userRole === "admin"
+                        ? "/admin-dashboard"
+                        : userRole === "vendor"
+                          ? "/vendor-portal"
+                          : "/buyer-portal"
+                    )}
                     className="text-white hover:bg-emerald-700 text-xs font-bold"
                   >
                     Dashboard
